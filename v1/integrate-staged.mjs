@@ -1,0 +1,7 @@
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {join} from 'node:path';import {fileURLToPath} from 'node:url';
+const [input,output]=process.argv.slice(2);if(!input||!output||input===output)throw Error('Usage: node v1/integrate-staged.mjs <input.fig> <new-output.fig>');
+const base=fileURLToPath(new URL('../assets/staged/',import.meta.url));const ids=[['1675660942:182','orchard'],['1675660942:231','conversation'],['1675660942:294','exchange']];const assets=Object.fromEntries(['orchard','conversation','exchange','mango'].map(name=>[name,readFileSync(join(base,name+'.svg'),'utf8')]));
+const code=`await figma.loadAllPagesAsync?.();const assets=${JSON.stringify(assets)},ids=${JSON.stringify(ids)};const page=figma.createPage();page.name='Visual staging · recovered assets';let x=0;for(const [name,svg] of Object.entries(assets)){const n=figma.createNodeFromSvg(svg);page.appendChild(n);n.name='Recovered visual / '+name;n.x=x;n.y=0;x+=n.width+40;}for(const [id,name] of ids){const parent=figma.getNodeById(id);if(!parent)throw Error('Missing '+id);const n=figma.createNodeFromSvg(assets[name]);parent.appendChild(n);n.name='Staged refinement / '+name;n.x=0;n.y=0;n.resize(parent.width,parent.height);}return {assets:Object.keys(assets)};`;
+const result=execFileSync('openpencil',['eval',input,'--stdin','-o',output],{input:code,encoding:'utf8',maxBuffer:5*1024*1024});console.log(result);

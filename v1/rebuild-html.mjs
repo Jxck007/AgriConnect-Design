@@ -1,0 +1,12 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {applicationHtml} from './app-shell.mjs';
+const [source,mapPath,target]=process.argv.slice(2);
+if(!source||!mapPath||!target)throw Error('Usage: node v1/rebuild-html.mjs <existing-html> <prototype-map.json> <new-html>');
+const html=readFileSync(source,'utf8'),map=JSON.parse(readFileSync(mapPath,'utf8'));
+const fragments=Object.fromEntries([...html.matchAll(/<section class="screen" data-view="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)].map(m=>[m[1],m[2]]));
+for(const [key,controls] of Object.entries(map.controls))for(const control of controls)if(!fragments[key]?.includes('data-open-pencil-node-id="'+control.id+'"'))throw Error(`Missing hotspot ${key}/${control.label}`);
+delete map.sourceOnboarding;
+const stagedMango=new URL('../assets/staged/mango.svg',import.meta.url);
+if(map.app?.photos?.length)map.app.photos[0]='data:image/svg+xml;base64,'+readFileSync(stagedMango).toString('base64');
+const views=Object.fromEntries(Object.keys(fragments).map(key=>[key,map.steps[key]?.nodeId??key]));
+writeFileSync(target,applicationHtml(views,fragments,map));

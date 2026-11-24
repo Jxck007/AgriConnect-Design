@@ -4,6 +4,7 @@ import {existsSync,readFileSync} from 'node:fs';
 
 const fontPath=new URL('../assets/Manrope.ttf',import.meta.url);
 const headingFont=existsSync(fontPath)?readFileSync(fontPath).toString('base64'):'';
+const stagedArt=Object.fromEntries(['orchard','conversation','exchange'].map(name=>{const file=new URL('../assets/staged/'+name+'.svg',import.meta.url);return [name,existsSync(file)?'data:image/svg+xml;base64,'+readFileSync(file).toString('base64'):''];}));
 
 export function assemblePrototype(views, controls, fragments, map=null) {
   const labels = {
@@ -36,6 +37,7 @@ main {width:390px;overflow:auto}
 @keyframes arrive {from {opacity:.4;transform:translateY(5px)} to {opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.screen:not([hidden]){animation:none}}
 [role=button],[role=radio] {cursor:pointer}
+.screen [role=button],.screen [role=radio] {min-width:52px;min-height:52px}
 [role=button]:focus-visible,[role=radio]:focus-visible {outline:3px solid #24558a;outline-offset:-3px}
 [aria-checked=true].language-option {box-shadow:inset 0 0 0 2px #18543c;background:#e5f0e8!important;border-radius:12px}
 [aria-checked=false].language-option {background:#fff!important;border-color:#77867b!important}
@@ -163,11 +165,23 @@ dialog button {background:#18543c;color:white;border:0;border-radius:12px;min-he
       if (control.option!=='') node.setAttribute('aria-checked',String(Number(control.option)===Number(view.split('-')[1]??0)));
       node.addEventListener('click',()=>activate(control,node));
       node.addEventListener('keydown',event=>{
+        if (radio && ['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].includes(event.key)) {
+          event.preventDefault();
+          const options=[...node.parentElement.querySelectorAll('[role=radio]')];
+          const direction=['ArrowDown','ArrowRight'].includes(event.key)?1:-1;
+          const next=options[(options.indexOf(node)+direction+options.length)%options.length];
+          next?.focus();next?.click();return;
+        }
         if (event.key!==' '&&event.key!=='Enter') return;
         event.preventDefault();
         activate(control,node);
       });
     }
+  }
+  const stagedArt=${JSON.stringify(stagedArt)};
+  for (const [id,asset] of Object.entries({'1675660942:182':'orchard','1675660942:231':'conversation','1675660942:294':'exchange'})) {
+    const node=document.querySelector('[data-open-pencil-node-id="'+id+'"]');
+    if(node&&stagedArt[asset]){const img=document.createElement('img');img.alt='';img.src=stagedArt[asset];Object.assign(img.style,{display:'block',width:'100%',height:'100%',objectFit:'contain',objectPosition:'top'});node.replaceChildren(img);}
   }
   chooseLanguage(language);
 })();

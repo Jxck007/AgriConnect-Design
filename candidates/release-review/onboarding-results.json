@@ -1,0 +1,380 @@
+[
+  {
+    "width": 360,
+    "key": "welcome",
+    "view": "welcome",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "key": "language",
+    "view": "language",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "key": "preference",
+    "view": "preference",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "key": "introduction",
+    "view": "introduction",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "key": "otp",
+    "view": "otp",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "key": "mobile",
+    "view": "mobile",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "key": "aadhaar",
+    "view": "aadhaar",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "key": "business",
+    "view": "business",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "key": "pan",
+    "view": "pan",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "key": "review",
+    "view": "review",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "key": "bank",
+    "view": "bank",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "key": "pending",
+    "view": "pending",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "key": "approved",
+    "view": "approved",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "key": "correction",
+    "view": "correction",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "key": "welcome",
+    "view": "welcome",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "key": "language",
+    "view": "language",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "key": "preference",
+    "view": "preference",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "key": "introduction",
+    "view": "introduction",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "key": "otp",
+    "view": "otp",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "key": "mobile",
+    "view": "mobile",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "key": "aadhaar",
+    "view": "aadhaar",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "key": "business",
+    "view": "business",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "key": "pan",
+    "view": "pan",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "key": "review",
+    "view": "review",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "key": "bank",
+    "view": "bank",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "key": "pending",
+    "view": "pending",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "key": "approved",
+    "view": "approved",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "key": "correction",
+    "view": "correction",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "key": "welcome",
+    "view": "welcome",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "key": "language",
+    "view": "language",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "key": "preference",
+    "view": "preference",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "key": "introduction",
+    "view": "introduction",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "key": "otp",
+    "view": "otp",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "key": "mobile",
+    "view": "mobile",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "key": "aadhaar",
+    "view": "aadhaar",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "key": "business",
+    "view": "business",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "key": "pan",
+    "view": "pan",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "key": "review",
+    "view": "review",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "key": "bank",
+    "view": "bank",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "key": "pending",
+    "view": "pending",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "key": "approved",
+    "view": "approved",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "key": "correction",
+    "view": "correction",
+    "overflow": false,
+    "small": [],
+    "unnamed": [],
+    "errors": []
+  }
+]

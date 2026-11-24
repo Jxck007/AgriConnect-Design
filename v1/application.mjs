@@ -10,7 +10,7 @@ export function mountApplication(map, model) {
   const home=()=>s.role==='Grower'?'grower-home':'buyer-home';
   const index=()=>s.role==='Grower'?'inventory':'market';
   const bids=()=>s.role==='Grower'?'incoming':'active-bids';
-  let current=s.route, selectedLot=s.selectedLot??'M01', selected=s.selected??'', draft=s.draft??{}, pendingPlan=s.pendingPlan??'', returnAfterPlan=s.returnAfterPlan??'', paymentStatus=s.payment?.status??'', bankAttempts=s.bankAttempts??0, counterRate=0, growing=false, nextAfterAuth='', marketReview=false;
+  let current=s.route, selectedLot=s.selectedLot??'M01', selected=s.selected??'', draft=s.draft??{}, pendingPlan=s.pendingPlan??'', returnAfterPlan=s.returnAfterPlan??'', paymentStatus=s.payment?.status??'', bankAttempts=s.bankAttempts??0, counterRate=s.counterRate??0, growing=false, nextAfterAuth='', marketReview=false;
   const l=()=>model.lot(s,selectedLot)??s.lots[0];
   const b=()=>model.get(s,selected);
   const d=()=>s.deals.find(item=>item.id===selected);
@@ -48,7 +48,7 @@ export function mountApplication(map, model) {
   }
   function go(target,record=true){
     if(!map.catalog[target])return;
-    current=target;Object.assign(s,{route:target,selected,selectedLot,draft,pendingPlan,returnAfterPlan});save();
+    current=target;Object.assign(s,{route:target,selected,selectedLot,draft,pendingPlan,returnAfterPlan,counterRate});save();
     if(record)history.pushState({trade:target},'');
     onboarding.hidden=true;shell.hidden=false;render();
     window.scrollTo(0,0);host.focus({preventScroll:true});

@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="844" viewBox="0 0 390 844">
+  <defs>
+    <clipPath id="clip0">
+      <rect width="390" height="844"/>
+    </clipPath>
+    <clipPath id="clip1">
+      <rect width="17" height="17"/>
+    </clipPath>
+    <clipPath id="clip2">
+      <rect width="20" height="20"/>
+    </clipPath>
+    <clipPath id="clip3">
+      <path d="M12 0L36 0A12 12 0 0 1 48 12L48 36A12 12 0 0 1 36 48L12 48A12 12 0 0 1 0 36L0 12A12 12 0 0 1 12 0Z"/>
+    </clipPath>
+    <clipPath id="clip4">
+      <rect width="24" height="24"/>
+    </clipPath>
+    <clipPath id="clip5">
+      <path d="M16 0L334 0A16 16 0 0 1 350 16L350 112A16 16 0 0 1 334 128L16 128A16 16 0 0 1 0 112L0 16A16 16 0 0 1 16 0Z"/>
+    </clipPath>
+    <clipPath id="clip6">
+      <rect width="350" height="128"/>
+    </clipPath>
+    <clipPath id="clip7">
+      <path d="M12 0L338 0A12 12 0 0 1 350 12L350 64A12 12 0 0 1 338 76L12 76A12 12 0 0 1 0 64L0 12A12 12 0 0 1 12 0Z"/>
+    </clipPath>
+    <clipPath id="clip8">
+      <path d="M0 10A10 10 0 1 1 20 10A10 10 0 1 1 0 10Z"/>
+    </clipPath>
+    <clipPath id="clip9">
+      <rect width="14" height="14"/>
+    </clipPath>
+    <clipPath id="clip10">
+      <path d="M12 0L338 0A12 12 0 0 1 350 12L350 64A12 12 0 0 1 338 76L12 76A12 12 0 0 1 0 64L0 12A12 12 0 0 1 12 0Z"/>
+    </clipPath>
+    <clipPath id="clip11">
+      <path d="M0 10A10 10 0 1 1 20 10A10 10 0 1 1 0 10Z"/>
+    </clipPath>
+    <clipPath id="clip12">
+      <path d="M12 0L338 0A12 12 0 0 1 350 12L350 64A12 12 0 0 1 338 76L12 76A12 12 0 0 1 0 64L0 12A12 12 0 0 1 12 0Z"/>
+    </clipPath>
+    <clipPath id="clip13">
+      <path d="M0 10A10 10 0 1 1 20 10A10 10 0 1 1 0 10Z"/>
+    </clipPath>
+  </defs>
+  <g>
+    <rect width="390" height="844" fill="#F8F8F3"/>
+    <g clip-path="url(#clip0)">
+      <g transform="translate(20, 8)">
+        <g transform="translate(0, 3)">
+          <text font-family="Noto Sans" font-size="14" font-weight="600" fill="#17251E" xml:space="preserve"><tspan x="0" y="15.43">9:41</tspan></text>
+        </g>
+        <g transform="translate(304, 2)">
+          <g transform="translate(0, 2.5)">
+            <g clip-path="url(#clip1)">
+              <g transform="translate(2.13, 3.35)">
+                <path d="M0 2.33C3.68 -0.77 9.06 -0.77 12.75 2.33M2.12 5.16C4.54 3 8.2 3 10.62 5.16M4.25 7.99C4.78 7.38 5.56 7.03 6.37 7.03C7.18 7.03 7.96 7.38 8.5 7.99M6.37 10.82L6.38 10.82" fill="none" stroke="#17251E" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(26, 1)">
+            <g clip-path="url(#clip2)">
+              <g transform="translate(1.67, 5)">
+                <path d="M0 0L15 0L15 10L0 10L0 0ZM2.5 2.5L12.5 2.5L12.5 7.5L2.5 7.5L2.5 2.5Z" fill="none" stroke="#17251E" stroke-width="1.46" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16.66 3.33L16.66 6.67" fill="none" stroke="#17251E" stroke-width="1.46" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(143, 834)" opacity="0.75">
+        <path d="M2 0L102 0A2 2 0 0 1 104 2L104 2A2 2 0 0 1 102 4L2 4A2 2 0 0 1 0 2L0 2A2 2 0 0 1 2 0Z" fill="#77867B"/>
+      </g>
+      <g transform="translate(20, 40)">
+        <g>
+          <path d="M12 0L36 0A12 12 0 0 1 48 12L48 36A12 12 0 0 1 36 48L12 48A12 12 0 0 1 0 36L0 12A12 12 0 0 1 12 0Z" fill="#FFFFFF"/>
+          <path d="M12 0L36 0A12 12 0 0 1 48 12L48 36A12 12 0 0 1 36 48L12 48A12 12 0 0 1 0 36L0 12A12 12 0 0 1 12 0Z" fill="none" stroke="#DCE3DB" stroke-width="2" clip-path="url(#clip3)"/>
+          <g transform="translate(12, 12)">
+            <g clip-path="url(#clip4)">
+              <g transform="translate(5, 5)">
+                <path d="M7 14L0 7L7 0M0 7L14 7" fill="none" stroke="#18543C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(64, 18)">
+          <g transform="translate(0, 4)">
+            <path d="M2 0L98.5 0A2 2 0 0 1 100.5 2L100.5 2A2 2 0 0 1 98.5 4L2 4A2 2 0 0 1 0 2L0 2A2 2 0 0 1 2 0Z" fill="#18543C"/>
+          </g>
+          <g transform="translate(104.5, 4)">
+            <path d="M2 0L98.5 0A2 2 0 0 1 100.5 2L100.5 2A2 2 0 0 1 98.5 4L2 4A2 2 0 0 1 0 2L0 2A2 2 0 0 1 2 0Z" fill="#DCE3DB"/>
+          </g>
+        </g>
+        <g transform="translate(285, 14.5)">
+          <text font-family="Noto Sans" font-size="13" fill="#526158" xml:space="preserve"><tspan x="0" y="14.54">Step 1 of 2</tspan></text>
+        </g>
+      </g>
+      <g transform="translate(20, 104)">
+        <g>
+          <g>
+            <text font-family="Manrope" font-size="28" font-weight="700" fill="#17251E" letter-spacing="-0.56" xml:space="preserve"><tspan x="0" y="28.72">Choose a language</tspan></text>
+          </g>
+          <g transform="translate(0, 40)">
+            <text font-family="Noto Sans" font-size="16" fill="#526158" xml:space="preserve"><tspan x="0" y="18.21">Trade in the language you’re comfortable </tspan><tspan x="0" y="42.21">using.</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(0, 104)">
+          <path d="M16 0L334 0A16 16 0 0 1 350 16L350 112A16 16 0 0 1 334 128L16 128A16 16 0 0 1 0 112L0 16A16 16 0 0 1 16 0Z" fill="#E5F0E8"/>
+          <g clip-path="url(#clip5)">
+            <g>
+              <rect width="350" height="128" fill="#E5F0E8"/>
+              <g clip-path="url(#clip6)">
+                <g transform="translate(-40, 0)">
+                  <path d="M0 92C58 65 112 60 163 78C241 103 312 111 430 53L430 128L0 128L0 92Z" fill="#CADFD0"/>
+                  <path d="M0 110C63 83 109 80 157 93C249 120 325 123 430 75M0 124C70 99 109 97 151 108C192 119 213 123 236 128" fill="none" stroke="#79A88C" stroke-width="1.5"/>
+                </g>
+                <g transform="translate(242, 13)">
+                  <ellipse cx="28" cy="28" rx="28" ry="28" fill="#EBC36B"/>
+                </g>
+                <path d="M86 29L184 29C193.33 29 198 33.67 198 43L198 64C198 73.33 193.33 78 184 78L123 78L104 91L104 78L86 78C76.67 78 72 73.33 72 64L72 43C72 33.67 76.67 29 86 29Z" fill="#F8F8F3" stroke="#18543C" stroke-width="2"/>
+                <path d="M93 47L153 47M93 59L132 59" fill="none" stroke="#41775A" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M179 53L254 53C263.33 53 268 57.67 268 67L268 83C268 92.33 263.33 97 254 97L243 97L243 108L227 97L179 97C169.67 97 165 92.33 165 83L165 67C165 57.67 169.67 53 179 53Z" fill="#18543C"/>
+                <path d="M185 75L192 82L204 68" fill="none" stroke="#EBC36B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M221 70L248 70M221 81L240 81" fill="none" stroke="#A8CBB5" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(0, 248)">
+          <g>
+            <path d="M12 0L338 0A12 12 0 0 1 350 12L350 64A12 12 0 0 1 338 76L12 76A12 12 0 0 1 0 64L0 12A12 12 0 0 1 12 0Z" fill="#E5F0E8"/>
+            <path d="M12 0L338 0A12 12 0 0 1 350 12L350 64A12 12 0 0 1 338 76L12 76A12 12 0 0 1 0 64L0 12A12 12 0 0 1 12 0Z" fill="none" stroke="#18543C" stroke-width="4" clip-path="url(#clip7)"/>
+            <g transform="translate(16, 16)">
+              <path d="M12 0L32 0A12 12 0 0 1 44 12L44 32A12 12 0 0 1 32 44L12 44A12 12 0 0 1 0 32L0 12A12 12 0 0 1 12 0Z" fill="#FFFFFF"/>
+              <g transform="translate(12, 10)">
+                <text font-family="Noto Sans" font-size="16" font-weight="600" fill="#18543C" xml:space="preserve"><tspan x="0" y="18.21">En</tspan></text>
+              </g>
+            </g>
+            <g transform="translate(72, 15.5)">
+              <g>
+                <text font-family="Noto Sans" font-size="16" font-weight="600" fill="#17251E" xml:space="preserve"><tspan x="0" y="18.21">English</tspan></text>
+              </g>
+              <g transform="translate(0, 28)">
+                <text font-family="Noto Sans" font-size="13" fill="#526158" xml:space="preserve"><tspan x="0" y="14.54">App language</tspan></text>
+              </g>
+            </g>
+            <g transform="translate(314, 28)">
+              <g>
+                <ellipse cx="10" cy="10" rx="10" ry="10" fill="#18543C"/>
+                <path d="M0 10A10 10 0 1 1 20 10A10 10 0 1 1 0 10Z" fill="none" stroke="#18543C" stroke-width="2" clip-path="url(#clip8)"/>
+              </g>
+              <g transform="translate(3, 3)">
+                <g clip-path="url(#clip9)">
+                  <g transform="translate(2.92, 3.5)">
+                    <path d="M0 3.5L2.33 5.83L8.16 0" fill="none" stroke="#FFFFFF" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 84)">
+            <path d="M12 0L338 0A12 12 0 0 1 350 12L350 64A12 12 0 0 1 338 76L12 76A12 12 0 0 1 0 64L0 12A12 12 0 0 1 12 0Z" fill="#FFFFFF"/>
+            <path d="M12 0L338 0A12 12 0 0 1 350 12L350 64A12 12 0 0 1 338 76L12 76A12 12 0 0 1 0 64L0 12A12 12 0 0 1 12 0Z" fill="none" stroke="#77867B" stroke-width="2" clip-path="url(#clip10)"/>
+            <g transform="translate(16, 16)">
+              <path d="M12 0L32 0A12 12 0 0 1 44 12L44 32A12 12 0 0 1 32 44L12 44A12 12 0 0 1 0 32L0 12A12 12 0 0 1 12 0Z" fill="#E5F0E8"/>
+              <g transform="translate(11.5, 8)">
+                <text font-family="Noto Sans Tamil" font-size="18" fill="#18543C" xml:space="preserve"><tspan x="0" y="18.5">அ</tspan></text>
+              </g>
+            </g>
+            <g transform="translate(72, 13.5)">
+              <g>
+                <text font-family="Noto Sans Tamil" font-size="18" fill="#17251E" xml:space="preserve"><tspan x="0" y="18.5">தமிழ்</tspan></text>
+              </g>
+              <g transform="translate(0, 32)">
+                <text font-family="Noto Sans" font-size="13" fill="#526158" xml:space="preserve"><tspan x="0" y="14.54">Tamil</tspan></text>
+              </g>
+            </g>
+            <g transform="translate(314, 28)">
+              <path d="M0 10A10 10 0 1 1 20 10A10 10 0 1 1 0 10Z" fill="none" stroke="#77867B" stroke-width="2" clip-path="url(#clip11)"/>
+            </g>
+          </g>
+          <g transform="translate(0, 168)">
+            <path d="M12 0L338 0A12 12 0 0 1 350 12L350 64A12 12 0 0 1 338 76L12 76A12 12 0 0 1 0 64L0 12A12 12 0 0 1 12 0Z" fill="#FFFFFF"/>
+            <path d="M12 0L338 0A12 12 0 0 1 350 12L350 64A12 12 0 0 1 338 76L12 76A12 12 0 0 1 0 64L0 12A12 12 0 0 1 12 0Z" fill="none" stroke="#77867B" stroke-width="2" clip-path="url(#clip12)"/>
+            <g transform="translate(16, 16)">
+              <path d="M12 0L32 0A12 12 0 0 1 44 12L44 32A12 12 0 0 1 32 44L12 44A12 12 0 0 1 0 32L0 12A12 12 0 0 1 12 0Z" fill="#E5F0E8"/>
+              <g transform="translate(15, 8)">
+                <text font-family="Noto Sans Devanagari" font-size="18" fill="#18543C" xml:space="preserve"><tspan x="0" y="18.39">अ</tspan></text>
+              </g>
+            </g>
+            <g transform="translate(72, 13.5)">
+              <g>
+                <text font-family="Noto Sans Devanagari" font-size="18" fill="#17251E" xml:space="preserve"><tspan x="0" y="18.39">हिन्दी</tspan></text>
+              </g>
+              <g transform="translate(0, 32)">
+                <text font-family="Noto Sans" font-size="13" fill="#526158" xml:space="preserve"><tspan x="0" y="14.54">Hindi</tspan></text>
+              </g>
+            </g>
+            <g transform="translate(314, 28)">
+              <path d="M0 10A10 10 0 1 1 20 10A10 10 0 1 1 0 10Z" fill="none" stroke="#77867B" stroke-width="2" clip-path="url(#clip13)"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(20, 756)">
+        <g>
+          <path d="M12 0L338 0A12 12 0 0 1 350 12L350 44A12 12 0 0 1 338 56L12 56A12 12 0 0 1 0 44L0 12A12 12 0 0 1 12 0Z" fill="#18543C"/>
+          <g transform="translate(139, 16)">
+            <text font-family="Noto Sans" font-size="16" font-weight="600" fill="#FFFFFF" xml:space="preserve"><tspan x="0" y="18.21">Continue</tspan></text>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
