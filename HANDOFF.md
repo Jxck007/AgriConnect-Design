@@ -21,3 +21,11 @@ Review Buyer market and lot details, Grower listing photo and review, then Trade
 ## Isolated implementation update
 
 Worktree `/tmp/agriconnect-implementation`, branch `codex/agriconnect-completion`, was created from `codex/product-refinement`; the original modified artifacts remain untouched. See `docs/SCREEN_INVENTORY.md` for the six-module comparison and repeated live nodes. The prototype model now reserves the single free connection while a deal awaits contact unlock, preventing another acceptance from using the same allowance; this remains a provisional treatment of product decision D4. Offline model and QA checks pass. The isolated onboarding upload cancellation, focus and navigation changes need browser validation before release. The available browser host was unavailable during this session.
+
+## Candidate rebuild and browser checks
+
+A separate candidate copy was rebuilt from the latest isolated source without overwriting the original modified FIGs. `candidates/product-refinement/` contains its combined editable FIG, self-contained HTML, and contact sheet. The six module pages are present in the combined candidate; the canonical name comparison is `docs/SCREEN_INVENTORY.md`.
+
+Existing local Playwright and sandboxed Chromium passed OTP wrong-code/autofill, expiry/resend, upload cancellation/retry and replacement preservation, Buyer bid → Grower counter → Buyer acceptance → contact unlock, wallet recharge and subscription activation. At 360, 390 and 430 px the tested subscription view had no horizontal overflow or visible buttons below 48 px. This is not a complete accessibility or visual review. Offline QA passed with 262 legacy lint findings and no errors.
+
+The four staged visual refinements and their 360/390/430 variants were identified on the live staging page. CLI JSX/HTML export from a live tab was unavailable, and the existing discovery endpoint stopped responding during read-only extraction. They have not been transferred or reconciled into the candidate; preserve the live frames and complete that work when the existing connection is available. Do not treat the candidate as client-ready until that transfer and full design review are complete.

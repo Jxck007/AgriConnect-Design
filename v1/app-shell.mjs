@@ -20,7 +20,7 @@ export function applicationHtml(views,fragments,map) {
 .trade-primary,#action-sheet .trade-primary{background:var(--color-primary);color:#fff;border-color:var(--color-primary);min-height:56px}
 .trade-icon{padding:0 7px;min-width:48px;background:transparent;font-size:13px;border-color:var(--color-border)}
 .trade-actions{display:grid;gap:8px;padding:10px 20px;border-top:1px solid var(--color-border)}
-.trade-nav{display:grid;grid-template-columns:repeat(4,1fr);padding:3px 12px 9px;gap:3px;background:white;border-top:1px solid var(--color-border)}
+.trade-nav{display:grid;grid-template-columns:repeat(4,1fr);padding:3px 12px max(9px,env(safe-area-inset-bottom));gap:3px;background:white;border-top:1px solid var(--color-border)}
 .trade-nav-button{border:0;font-size:13px}
 .trade-row{appearance:none;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:62px;padding:9px 0;border:0;border-bottom:1px solid var(--color-border);background:transparent;color:var(--color-text);font:16px "Noto Sans",sans-serif}
 button.trade-row{cursor:pointer}
@@ -35,7 +35,8 @@ button.trade-row{cursor:pointer}
 .trade-amount-block{display:grid;gap:4px;padding:16px;background:var(--color-selected);border-radius:12px;text-align:left}
 .trade-amount-block>strong{font:750 32px/1.2 Manrope,sans-serif;color:var(--color-primary)}
 .trade-error{color:var(--color-error);background:var(--color-error-soft);padding:12px;border-radius:8px;margin:0}
-.trade-shell button:focus-visible{outline:2px solid #24558a;outline-offset:2px}
+.trade-nav-button[aria-current=page]{background:var(--color-selected);font-weight:750}
+.trade-shell :is(button,input,select):focus-visible{outline:2px solid #24558a;outline-offset:2px}
 </style>
 <section id="trade-app" hidden class="trade-shell" aria-label="Trading workspace">
 <div class="trade-status"><span>9:41</span><span>● ◒ ▰</span></div>
