@@ -31,13 +31,14 @@ ${headingFont?'@font-face {font-family:Manrope;font-style:normal;font-weight:200
   --size-action:56px;--size-base:16px;--size-card:16px;--size-md:12px;
   --size-round:12px;--size-sm:8px;--size-xl:24px;--size-xs:4px}
 body {margin:0;display:grid;place-items:start center}
-main {width:390px;overflow:auto}
+main {width:390px;min-height:100dvh}
 [hidden] {display:none!important}
 .screen:not([hidden]) {animation:arrive .16s ease-out}
 @keyframes arrive {from {opacity:.4;transform:translateY(5px)} to {opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.screen:not([hidden]){animation:none}}
 [role=button],[role=radio] {cursor:pointer}
 .screen [role=button],.screen [role=radio] {min-width:52px;min-height:52px}
+.screen [role=button][aria-label="Back"] {background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 [role=button]:focus-visible,[role=radio]:focus-visible {outline:3px solid #24558a;outline-offset:-3px}
 [aria-checked=true].language-option {box-shadow:inset 0 0 0 2px #18543c;background:#e5f0e8!important;border-radius:12px}
 [aria-checked=false].language-option {background:#fff!important;border-color:#77867b!important}
@@ -52,7 +53,7 @@ input[aria-invalid=true] {outline:2px solid #a52a31;outline-offset:-2px}
 [data-tone=info]:not(:empty) {color:#24558a;background:#e9f1fa}
 [aria-busy=true] {opacity:.65;cursor:wait}
 [aria-disabled=true] {opacity:.62;cursor:default}
-.otp-tools,.document-tools {position:absolute;left:20px;width:350px;box-sizing:border-box}
+.identity-tools{position:absolute;top:330px;left:20px;width:350px;box-sizing:border-box}.identity-tools h2{font:700 18px Manrope,sans-serif;margin:0 0 8px}.identity-tools p{font:14px/1.5 "Noto Sans",sans-serif;color:#526158;margin:0 0 10px}.identity-pick{min-height:52px;background:#fff;border:1px solid #77867b;border-radius:12px;padding:0 14px;color:#18543c;font:600 15px "Noto Sans",sans-serif}.otp-tools,.document-tools {position:absolute;left:20px;width:350px;box-sizing:border-box}
 .otp-tools {top:334px}.document-tools {top:420px}
 .otp-tools p,.document-tools p {font-size:14px;color:#526158;margin:0 0 8px}
 .text-button {min-height:48px;border:0;background:transparent;color:#18543c;padding:0;font:700 15px "Noto Sans",sans-serif;cursor:pointer}
@@ -68,7 +69,7 @@ input[aria-invalid=true] {outline:2px solid #a52a31;outline-offset:-2px}
 .faint-document {color:#77867b}
 .sheet-input {height:56px;border:1px solid #77867b;border-radius:12px;margin-bottom:10px}
 .market-empty {margin:16px 0;color:#526158}
-.screen>div {margin-inline:auto}
+.screen>div {margin-inline:auto;overflow:visible!important}
 dialog::backdrop {background:#17251eb3}
 dialog h2 {font-size:22px;margin:0 0 10px}
 dialog button {background:#18543c;color:white;border:0;border-radius:12px;min-height:48px;width:100%;font:inherit}
@@ -95,6 +96,7 @@ dialog button {background:#18543c;color:white;border:0;border-radius:12px;min-he
   window.agriOnboarding=next=>show(next);
   const fit=()=>{document.querySelector('main').style.zoom=Math.min(1,window.innerWidth/390);};
   window.addEventListener('resize',fit);fit();
+  document.querySelector('main').addEventListener('focusin',e=>{if(e.target.matches('input,select,textarea'))requestAnimationFrame(()=>e.target.scrollIntoView({block:'nearest'}));});
   history.replaceState({view:'welcome'},'');
   window.addEventListener('popstate',event=>show(event.state?.view??'welcome',false,false));
 

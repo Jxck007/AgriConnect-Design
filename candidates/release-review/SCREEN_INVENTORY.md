@@ -12,3 +12,7 @@ Compared the six committed module snapshots with the active `AgriConnect-Master`
 | Account | 5 | 5 | 5 | Names match. |
 
 The product flow matrix describes additional states that are not necessarily separate routes or frames. Name coverage does not establish functional coverage. The current snapshots contain the listed frames even where `openpencil pages` reports a zero node count; use `openpencil tree --page` to inspect. The shared master remains authoritative for editable design and was not changed during this comparison.
+
+## Feedback 01 · onboarding
+
+The normal verification route now combines PAN and Aadhaar on the `pan` screen before bank details. The separate `aadhaar` route remains as a correction and replacement state. Welcome, language, preference, mobile, personal details, bank and review remain separate; the requested full stage consolidation and preference placement are not yet complete.

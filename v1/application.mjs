@@ -70,7 +70,7 @@ export function mountApplication(map, model) {
   const amount=(label,value,detail)=>{const n=make('div',null,'trade-amount-block');n.append(make('span',label),make('strong',value),make('small',detail));return n;};
   function dynamic(key){
     const lot=l(), bid=b(), deal=d();
-    const list=(title,empty)=>{const p=make('div',null,'trade-list');if(title)p.append(make('h2',title));if(empty)p.append(make('p',empty,'trade-note'));return p;};
+    const list=(title,empty)=>{const p=make('div',null,'trade-list');if(title)p.append(make('h2',title));if(empty){const box=make('div',null,'trade-empty');const icon=make('span','◇','trade-empty-icon');icon.setAttribute('aria-hidden','true');box.append(icon,make('h2',key==='notifications'?'No notifications yet':'Nothing here yet'),make('p',empty));p.append(box);}return p;};
     const group=(...children)=>{const p=list();p.append(...children.filter(Boolean));return p;};
     const term=(item)=>amount('Agreed value',money(item.quantity*item.rate),item.quantity+' kg × '+money(item.rate)+'/kg');
     const stock=()=>row('Available stock',lot.region,lot.stock+' kg');
@@ -137,7 +137,7 @@ export function mountApplication(map, model) {
       return group(amount('Recharge '+(paymentStatus==='success'?'successful':'unsuccessful'),money(draft.paymentAmount??0),paymentStatus==='success'?'Funds added to your wallet':'Your wallet balance is unchanged'),button(paymentStatus==='success'?'Continue':'Try again',paymentStatus==='success'?'@afterPayment':'payu','trade-primary'),button('View wallet','wallet'));
     }
     if(key==='profile')return group(row('Business',s.profile,''),row('Verification',s.verified?'Verified':'Verification required',''),row('Bank account','Account ending •••• 0105',''));
-    if(key==='notifications')return s.alerts.length?group(...s.alerts.map(n=>row(n.copy,n.detail+' · '+when(n.at),'',()=>{if(n.id){const target=n.target==='@incoming'?(s.role==='Grower'?'grower-bid':'bid-detail'):n.target==='@counter'?(s.role==='Grower'?'grower-bid':'bid-detail'):n.target;chooseBid(n.id,target);}else go(n.target);} ))):list('', 'You’re up to date.');
+    if(key==='notifications')return s.alerts.length?group(...s.alerts.map(n=>row(n.copy,n.detail+' · '+when(n.at),'',()=>{if(n.id){const target=n.target==='@incoming'?(s.role==='Grower'?'grower-bid':'bid-detail'):n.target==='@counter'?(s.role==='Grower'?'grower-bid':'bid-detail'):n.target;chooseBid(n.id,target);}else go(n.target);} ))):list('', 'Updates about bids, deals and your account will appear here.');
     return list();
   }
   function values(key){
@@ -158,9 +158,9 @@ export function mountApplication(map, model) {
     const heading=market?l().name:spec.title;
     const sub=market?l().region+' · Lot '+l().id:spec.copy;
     const nav=shell.querySelector('.trade-nav');
-    nav.replaceChildren(...[['Home','@home'],[s.role==='Grower'?'Inventory':'Market','@index'],['Deals','@bids'],['Account','account']].map(([key,to])=>{const n=button(key,to,'trade-nav-button');if((to==='@home'&&current===home())||(to==='@index'&&current===index())||(to==='@bids'&&current===bids())||(to==='account'&&current==='account'))n.setAttribute('aria-current','page');return n;}));
+    nav.replaceChildren(...[['Home','@home'],[s.role==='Grower'?'Inventory':'Market','@index'],['Deals','@bids'],['Account','account']].map(([key,to])=>{const n=button('',to,'trade-nav-button');const icon=make('span',({'Home':'⌂','Market':'⌕','Inventory':'▤','Deals':'⇄','Account':'○'})[key],'trade-nav-icon');icon.setAttribute('aria-hidden','true');n.append(icon,make('span',key));if((to==='@home'&&current===home())||(to==='@index'&&current===index())||(to==='@bids'&&current===bids())||(to==='account'&&current==='account'))n.setAttribute('aria-current','page');return n;}));
     const header=shell.querySelector('.trade-header');
-    header.replaceChildren(button('‹ Back','@back','trade-icon'),make('strong','AgriConnect'),button(s.role+' ⇄','@switch','trade-icon'),button('Alerts','notifications','trade-icon'));
+    header.replaceChildren(button('‹ Back','@back','trade-icon'),make('span','','trade-header-spacer'),button(s.role+' ⇄','@switch','trade-icon'),button('Alerts','notifications','trade-icon'));
     host.replaceChildren(make('h1',heading),make('p',sub,'trade-intro'));
     if(spec.photo!==undefined&&current!=='listing-detail')host.append(img(l().photo));
     for(const [title,detail,to] of spec.items??[])host.append(row(title,detail,'',()=>route(to)));

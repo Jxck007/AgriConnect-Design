@@ -13,3 +13,9 @@ The prototype has English interface copy with native-script language choices; se
 `prototype-map.json` records the build mapping used for this candidate. To reproduce the targeted HTML update, invoke `v1/rebuild-html.mjs` with the prior generated HTML, that mapping, and a new output path. To add recovered SVG layers to a fresh FIG copy, use `v1/integrate-staged.mjs` with separate input and output paths. The master and pre-existing modified snapshots must remain untouched.
 
 For local review, `Review-index.html` links the 52 demo routes and five static interaction-state references. Serve this folder on loopback port 8765 for the index and on 8766 for the standalone `Prototype.html`; separate origins keep index fixtures from resetting the standalone prototype's stored progress. The `Interaction-states` link refers to the committed `previews/v1` images in this repository.
+
+## User feedback 01
+
+Trading headers use borderless 48 px Back, role and Alerts controls, and bottom navigation includes labeled icons and active states. The prototype has a purposeful Notifications empty state and a shared treatment for empty lists. PAN and Aadhaar are combined on the normal identity-verification step; the standalone Aadhaar screen remains available for correction. OTP and identity input visibility were tested at 360×800, 390×844, 430×932 and 360×600, including a reduced viewport simulating a keyboard. The editable FIG includes the matching header and identity changes; the new empty-state treatment is currently HTML-only.
+
+The requested complete onboarding consolidation is not finished: initial preference remains before authentication, and the remaining stages have not yet been combined. The contact sheet and screenshot archive above reflect the earlier review baseline, not this feedback update.

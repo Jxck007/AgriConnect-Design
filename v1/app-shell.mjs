@@ -4,10 +4,10 @@ import {tradeModel} from './trade-model.mjs';
 export function applicationHtml(views,fragments,map) {
   const intact=assemblePrototype(views,map.controls,fragments,map);
   const content=`<style>
-.trade-shell {width:min(100vw,390px);height:100dvh;max-height:900px;min-height:0;display:flex;flex-direction:column;background:var(--color-canvas);color:var(--color-text);margin:auto;box-sizing:border-box}
+.trade-shell {width:min(100vw,390px);height:100dvh;min-height:0;display:flex;flex-direction:column;background:var(--color-canvas);color:var(--color-text);margin:auto;box-sizing:border-box}
 .trade-shell *,#action-sheet *{box-sizing:border-box}
 .trade-status{height:30px;padding:6px 20px 2px;display:flex;justify-content:space-between;font:600 13px "Noto Sans",sans-serif}
-.trade-header{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:62px;padding:0 12px;border-bottom:1px solid var(--color-border)}
+.trade-header{display:flex;align-items:center;gap:4px;min-height:56px;padding:0 12px}.trade-header-spacer{flex:1}
 .trade-header strong{font:750 17px Manrope,"Noto Sans",sans-serif;color:var(--color-primary)}
 .trade-body{flex:1;min-height:0;overflow:auto;padding:18px 20px 24px;display:flex;flex-direction:column;gap:12px;outline:0}
 .trade-body h1{margin:0;font:750 30px/1.21 Manrope,"Noto Sans",sans-serif;letter-spacing:-.4px}
@@ -18,10 +18,10 @@ export function applicationHtml(views,fragments,map) {
 .trade-field input,.trade-field select{height:56px;width:100%;border:1px solid var(--color-control);border-radius:12px;background:white;padding:0 14px;color:var(--color-text);font:16px "Noto Sans",sans-serif}
 .trade-primary,.trade-secondary,.trade-icon,.trade-nav-button{min-height:48px;padding:0 12px;border:1px solid var(--color-control);border-radius:12px;background:#fff;color:var(--color-primary);font:650 15px "Noto Sans",sans-serif;cursor:pointer}
 .trade-primary,#action-sheet .trade-primary{background:var(--color-primary);color:#fff;border-color:var(--color-primary);min-height:56px}
-.trade-icon{padding:0 7px;min-width:48px;background:transparent;font-size:13px;border-color:var(--color-border)}
+.trade-icon{padding:0 10px;min-width:48px;background:transparent;font-size:14px;border:0;border-radius:0}.trade-icon:first-child{font-size:16px}
 .trade-actions{display:grid;gap:8px;padding:10px 20px;border-top:1px solid var(--color-border)}
 .trade-nav{display:grid;grid-template-columns:repeat(4,1fr);padding:3px 12px max(9px,env(safe-area-inset-bottom));gap:3px;background:white;border-top:1px solid var(--color-border)}
-.trade-nav-button{border:0;font-size:13px}
+.trade-nav-button{border:0;font-size:12px;display:grid;place-content:center;gap:2px}.trade-nav-icon{font-size:19px;line-height:20px}.trade-empty{padding:36px 4px;text-align:center;color:var(--color-secondary)}.trade-empty-icon{font-size:28px;color:var(--color-primary)}.trade-empty h2{color:var(--color-text);margin:12px 0 4px}.trade-empty p{margin:0;line-height:1.5}
 .trade-row{appearance:none;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:62px;padding:9px 0;border:0;border-bottom:1px solid var(--color-border);background:transparent;color:var(--color-text);font:16px "Noto Sans",sans-serif}
 button.trade-row{cursor:pointer}
 .trade-row-text{display:grid;gap:5px;min-width:0}

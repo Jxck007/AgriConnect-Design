@@ -12,3 +12,7 @@ Compared the six committed module snapshots with the active `AgriConnect-Master`
 | Account | 5 | 5 | 5 | Names match. |
 
 The product flow matrix describes additional states that are not necessarily separate routes or frames. Name coverage does not establish functional coverage. The current snapshots contain the listed frames even where `openpencil pages` reports a zero node count; use `openpencil tree --page` to inspect. The shared master remains authoritative for editable design and was not changed during this comparison.
+
+## User feedback 01
+
+The normal identity route combines PAN and Aadhaar upload on `pan`, then proceeds to bank details. The standalone `aadhaar` route remains for corrections and replacement. The review index labels those roles accordingly. Full consolidation of the remaining onboarding steps and moving the preference choice to review remain open.

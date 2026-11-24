@@ -1,4 +1,7 @@
 export function onboardingClient(map, show, current, preferences) {
+  map.steps.pan.primary[1]='bank';
+  map.controls.pan.find(c=>c.label==='Continue').aim='bank';
+  map.controls.bank.find(c=>c.label==='Action / Back').aim='pan';
   const byId=id=>document.querySelector('[data-open-pencil-node-id="'+id+'"]');
   const step=key=>map.steps[key];
   const slot=(key,name)=>byId(step(key)?.slots[name]);
@@ -104,6 +107,14 @@ export function onboardingClient(map, show, current, preferences) {
   }
   notification.querySelector('.sms-use').addEventListener('click',activateAutofill);
   notification.querySelector('.sms-close').addEventListener('click',()=>{notification.hidden=true;});
+  const identityTools=element('div','','identity-tools');
+  const identityHeading=element('h2','Aadhaar document');
+  const identityHint=element('p','Choose a clear image or PDF with all details visible.');
+  const identityStatus=element('p','No document attached');identityStatus.setAttribute('role','status');
+  const identityPick=action('Choose document',()=>chooseDocument(),'identity-pick');
+  const identityCancel=action('Cancel upload',()=>cancelUpload.click(),'text-button');
+  identityTools.append(identityHeading,identityHint,identityStatus,identityPick,identityCancel);
+  document.querySelector('[data-view="pan"]').firstElementChild.append(identityTools);
   const documentTools=element('div','','document-tools');
   const meter=element('progress');meter.max=100;meter.setAttribute('aria-label','Upload progress');
   const docStatus=element('p');docStatus.setAttribute('role','status');
@@ -117,7 +128,10 @@ export function onboardingClient(map, show, current, preferences) {
     meter.value=progress;
     viewFile.hidden=!documentFile;
     const uploading=progress>0&&progress<100;
-    cancelUpload.hidden=!uploading;
+    cancelUpload.hidden=!uploading;identityCancel.hidden=!uploading;
+    identityStatus.textContent=documentFile?documentFile.name:uploading?'Uploading · '+progress+'%':'No document attached';
+    identityPick.textContent=documentFile?'Replace document':uploadCancelled?'Retry upload':'Choose document';identityPick.disabled=uploading;
+    byId(map.controls.pan.find(c=>c.aim===step('pan').primary[1]).id).setAttribute('aria-disabled',String(uploading));
     const next=byId(map.controls.aadhaar.find(c=>c.aim===step('aadhaar').primary[1]).id);
     next.setAttribute('aria-disabled',String(uploading));
     docStatus.textContent=documentFile?documentFile.kind+' · '+documentFile.size:progress?'Uploading · '+progress+'%':'';
@@ -200,12 +214,13 @@ export function onboardingClient(map, show, current, preferences) {
         note(key,'Check your '+label.toLowerCase()+'.');return false;
       }
     }
+    if(key==='pan'&&!documentFile){note(key,progress?'Wait for the upload to finish.':'Choose an Aadhaar document to continue.');return false;}
     return true;
   }
   function showStep(key){
     if(key!=='otp')notification.hidden=true;
     if(key==='otp')otpTick();
-    if(key==='aadhaar')drawDocument();
+    if(key==='aadhaar'||key==='pan')drawDocument();
     if(key==='review'&&documentFile)slot(key,'summary:aadhaar').textContent=documentFile.name;
     if(key==='approved')slot(key,'preference-summary').textContent='Trading preference · '+['Buy produce','Sell produce','Buy and sell'][preferences().goal];
   }
