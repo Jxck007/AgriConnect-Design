@@ -3,9 +3,21 @@
 Read this before touching anything in this repository. These rules apply equally
 to human contributors and to coding agents (Hermes, Codex, etc.).
 
-## Source of truth
+## Source of truth — live Cloud document first
 
-- **`design.js` is the design source.** It generates `AgriConnect.fig`,
+- The authoritative editable design is the shared **OpenPencil Cloud** document
+  (`AgriConnect-Master.fig`), edited live in the desktop editor / web app. Agents
+  edit that live document through the local MCP bridge, not by regenerating a
+  headless `.fig` file.
+- Never overwrite the live document from `design.js`, `build.mjs` or
+  `build-onboarding.mjs`. Generator scripts are **backup/prototype tooling only**;
+  their `.fig` outputs are snapshots, not the source of truth.
+- GitHub remains backup storage and the source of interactive prototype code.
+  Commit live-document exports there only as reviewed snapshots.
+
+## Legacy generator source (backup tooling)
+
+- **`design.js` is the legacy design source.** It generates `AgriConnect.fig`,
   `previews/*.png` and `Prototype.html` via `node build.mjs`.
 - Never hand-edit `AgriConnect.fig`, `Prototype.html`, `previews/` or anything
   under `public/` — they are build artifacts and will be overwritten.
