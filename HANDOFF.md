@@ -1,0 +1,19 @@
+# Handoff
+
+## Current state
+
+- Branch: `codex/product-refinement`. The live tab identifies itself as `AgriConnect-Master` and lists onboarding, interaction states, Buyer, Grower, Trade, Monetization and Account pages. Local tab identity is confirmed; current remote synchronization and share-room exclusivity have not been independently verified. No live edit was made.
+- The pre-existing modified FIGs and onboarding client, plus `_mcp_live_test.fig`, were copied to `/tmp/agriconnect-preservation` before inspection. This is temporary storage, not a durable backup. The originals remain untouched.
+- Compared with HEAD, the onboarding FIG structural diff reports one added text node (`done` on Benchmark screens); all other pages are structurally unchanged. The prototype FIG structural diff reports no node-tree change, although its binary differs. These comparisons cannot establish what earlier unsaved or overwritten edits existed before the build, or detect every non-structural difference.
+- The existing onboarding client contains uncommitted OTP expiry labeling and upload cancellation/progress changes. They remain uncommitted and require interaction testing, including cancellation, retry, replacement, expiry and resend. No build was run: `v1/build.mjs` writes directly to the modified FIG, prototype and module outputs. Run generation only in a separate worktree or isolated copy.
+- Offline QA passed: route and trade-model assertions, JavaScript syntax, and snapshot lint (262 findings, zero errors). This is not a browser or live-design review.
+
+## Inventory and open work
+
+The source catalog defines 38 Buyer, Grower, Trade, Monetization and Account routes; onboarding and benchmark routes are separate. The six module snapshots exist, and the live tab lists corresponding pages, but individual frame-by-frame parity, duplicates and remote sync remain unverified. Do not delete duplicate-looking frames until their content and collaborator history have been compared. Existing `v1` source includes listing, bidding, counter, acceptance, contacts, wallet and account flows; this does not establish that every journey works end to end.
+
+Complete the requested canonical inventory by comparing each module snapshot's frame names with its live page and `v1/catalog.mjs` plus onboarding routes. Recover absent frames from existing sources only after confirming Cloud synchronization and no concurrent editor. Complete interaction, accessibility, responsive and browser regression checks before treating these flows as finished.
+
+## Next visual review batch
+
+Review Buyer market and lot details, Grower listing photo and review, then Trade acceptance and contact states at 360 × 800, 390 × 844 and 430 × 932. Inspect editable layers, crop and contrast, focus states, 48 px targets, localization wrapping and safe areas. Use `ASSET_BRIEF.md` for existing images and container targets; confirm live dimensions before placement. Keep reusable components and any collaborator edits intact.
