@@ -1,4 +1,4 @@
-import {readFileSync, openSync, closeSync, mkdtempSync, writeFileSync, rmSync} from 'node:fs';
+import {readFileSync, openSync, closeSync, mkdtempSync, writeFileSync, rmSync, existsSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -6,6 +6,9 @@ import {fileURLToPath} from 'node:url';
 import {assemblePrototype} from './prototype.mjs';
 
 const workspace = fileURLToPath(new URL('.', import.meta.url));
+if(existsSync(join(workspace,'prototype-map.json'))){
+  throw new Error('The approved benchmark is the seed for Phase 2. Run build-onboarding.mjs to regenerate the onboarding exports.');
+}
 const temp = mkdtempSync(join(tmpdir(), 'agriconnect-build-'));
 const run = (args, input) => {
   const script = input ? join(temp, 'eval.js') : null;

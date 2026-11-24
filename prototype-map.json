@@ -1,0 +1,788 @@
+{
+  "entry": "welcome",
+  "steps": {
+    "otp": {
+      "title": "Enter the demo code",
+      "phase": 2,
+      "back": "mobile",
+      "copy": "Enter the six-digit demo code to continue. No message was sent.",
+      "fields": [
+        [
+          "otp",
+          "Verification code",
+          "000000",
+          "numeric",
+          6
+        ]
+      ],
+      "primary": [
+        "Verify code",
+        "business"
+      ],
+      "secondary": [
+        "Resend demo code",
+        "@resend"
+      ],
+      "nodeId": "989915087:101",
+      "slots": {
+        "otp": "989915087:127",
+        "feedback": "989915087:133"
+      },
+      "preview": "previews/onboarding/06-otp.png"
+    },
+    "mobile": {
+      "title": "Verify your mobile",
+      "phase": 2,
+      "back": "introduction",
+      "copy": "Use the sample number to preview mobile verification.",
+      "fields": [
+        [
+          "mobile",
+          "Mobile number",
+          "00000 00000",
+          "tel",
+          12
+        ]
+      ],
+      "primary": [
+        "Send demo code",
+        "otp"
+      ],
+      "secondary": [
+        "Use sample number",
+        "@sample"
+      ],
+      "nodeId": "989915087:66",
+      "slots": {
+        "mobile": "989915087:92",
+        "feedback": "989915087:95"
+      },
+      "preview": "previews/onboarding/05-mobile.png"
+    },
+    "introduction": {
+      "title": "See how a deal works",
+      "phase": 1,
+      "back": "preference",
+      "copy": "Find a lot, agree on a rate and connect directly with the other business.",
+      "primary": [
+        "Continue to verification",
+        "mobile"
+      ],
+      "secondary": [
+        "Explore sample market",
+        "marketplace"
+      ],
+      "nodeId": "989915087:7",
+      "slots": {},
+      "preview": "previews/onboarding/04-introduction.png"
+    },
+    "aadhaar": {
+      "title": "Add an Aadhaar document",
+      "phase": 3,
+      "back": "pan",
+      "copy": "Preview the document step with a built-in sample.",
+      "primary": [
+        "Continue",
+        "bank"
+      ],
+      "secondary": [
+        "Use sample document",
+        "@upload"
+      ],
+      "nodeId": "989915087:217",
+      "slots": {
+        "upload-status": "989915087:245",
+        "feedback": "989915087:247"
+      },
+      "preview": "previews/onboarding/09-aadhaar.png"
+    },
+    "business": {
+      "title": "Business details",
+      "phase": 3,
+      "back": "otp",
+      "copy": "Add the name and location you use for trade.",
+      "fields": [
+        [
+          "name",
+          "Trading name",
+          "Demo Trading Co.",
+          "text",
+          40
+        ],
+        [
+          "address",
+          "Business address",
+          "Sample Market Road",
+          "text",
+          55
+        ],
+        [
+          "pin",
+          "PIN code",
+          "000000",
+          "numeric",
+          6
+        ]
+      ],
+      "primary": [
+        "Continue",
+        "pan"
+      ],
+      "secondary": [
+        "Use sample details",
+        "@sample"
+      ],
+      "nodeId": "989915087:139",
+      "slots": {
+        "name": "989915087:165",
+        "address": "989915087:169",
+        "pin": "989915087:173",
+        "feedback": "989915087:176"
+      },
+      "preview": "previews/onboarding/07-business.png"
+    },
+    "pan": {
+      "title": "Add your PAN",
+      "phase": 3,
+      "back": "business",
+      "copy": "This step shows how PAN fits into verification. Use the sample identifier.",
+      "fields": [
+        [
+          "pan",
+          "PAN",
+          "PAN-DEMO",
+          "text",
+          10
+        ]
+      ],
+      "primary": [
+        "Continue",
+        "aadhaar"
+      ],
+      "secondary": [
+        "Use sample PAN",
+        "@sample"
+      ],
+      "nodeId": "989915087:182",
+      "slots": {
+        "pan": "989915087:208",
+        "feedback": "989915087:211"
+      },
+      "preview": "previews/onboarding/08-pan.png"
+    },
+    "review": {
+      "title": "Review your details",
+      "phase": 4,
+      "back": "bank",
+      "copy": "Check your information before sending it for review.",
+      "primary": [
+        "Submit for review",
+        "pending"
+      ],
+      "nodeId": "989915087:297",
+      "slots": {
+        "summary:mobile": "989915087:325",
+        "summary:business": "989915087:332",
+        "summary:pan": "989915087:339",
+        "summary:aadhaar": "989915087:346",
+        "summary:bank": "989915087:353",
+        "feedback": "989915087:360"
+      },
+      "preview": "previews/onboarding/11-review.png"
+    },
+    "bank": {
+      "title": "Bank details",
+      "phase": 3,
+      "back": "aadhaar",
+      "copy": "Review the sample account information before submitting your setup.",
+      "fields": [
+        [
+          "holder",
+          "Account holder",
+          "Demo Trading Co.",
+          "text",
+          40
+        ],
+        [
+          "account",
+          "Account number",
+          "000000000000",
+          "numeric",
+          12
+        ],
+        [
+          "ifsc",
+          "IFSC",
+          "DEMO0000000",
+          "text",
+          11
+        ]
+      ],
+      "primary": [
+        "Continue",
+        "review"
+      ],
+      "secondary": [
+        "Use sample bank details",
+        "@sample"
+      ],
+      "nodeId": "989915087:253",
+      "slots": {
+        "holder": "989915087:279",
+        "account": "989915087:283",
+        "ifsc": "989915087:287",
+        "feedback": "989915087:291"
+      },
+      "preview": "previews/onboarding/10-bank.png"
+    },
+    "pending": {
+      "title": "Verification pending",
+      "phase": 4,
+      "back": "review",
+      "copy": "Your demo details are ready for review. Trading is available once the account is approved.",
+      "primary": [
+        "Preview approval",
+        "approved"
+      ],
+      "secondary": [
+        "Preview correction request",
+        "correction"
+      ],
+      "nodeId": "989915087:364",
+      "slots": {},
+      "preview": "previews/onboarding/12-pending.png"
+    },
+    "approved": {
+      "title": "Your account is ready",
+      "phase": 4,
+      "back": "pending",
+      "copy": "Verification is complete in this demo. Your chosen trading preference is saved.",
+      "primary": [
+        "Explore buyer marketplace",
+        "marketplace"
+      ],
+      "secondary": [
+        "Back to status",
+        "pending"
+      ],
+      "nodeId": "989915087:454",
+      "slots": {
+        "preference-summary": "989915087:494"
+      },
+      "preview": "previews/onboarding/14-approved.png"
+    },
+    "correction": {
+      "title": "Document needs a clearer copy",
+      "phase": 4,
+      "back": "pending",
+      "copy": "The sample document was too faint to review. Replace it and submit again.",
+      "primary": [
+        "Replace sample document",
+        "aadhaar"
+      ],
+      "secondary": [
+        "Back to status",
+        "pending"
+      ],
+      "nodeId": "989915087:409",
+      "slots": {},
+      "preview": "previews/onboarding/13-correction.png"
+    }
+  },
+  "controls": {
+    "welcome": [
+      {
+        "id": "1675660942:206",
+        "label": "Get started",
+        "aim": "language",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "1675660942:208",
+        "label": "Explore the sample market",
+        "aim": "marketplace",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "language": [
+      {
+        "id": "1675660942:220",
+        "label": "Action / Back",
+        "aim": "welcome",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "1675660942:244",
+        "label": "English",
+        "aim": "",
+        "option": "",
+        "language": "en"
+      },
+      {
+        "id": "1675660942:254",
+        "label": "தமிழ்",
+        "aim": "",
+        "option": "",
+        "language": "ta"
+      },
+      {
+        "id": "1675660942:262",
+        "label": "हिन्दी",
+        "aim": "",
+        "option": "",
+        "language": "hi"
+      },
+      {
+        "id": "1675660942:271",
+        "label": "Continue",
+        "aim": "preference",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "preference": [
+      {
+        "id": "1675660942:283",
+        "label": "Action / Back",
+        "aim": "language",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "1675660942:307",
+        "label": "Buy produce",
+        "aim": "",
+        "option": "0",
+        "language": ""
+      },
+      {
+        "id": "1675660942:318",
+        "label": "Sell produce",
+        "aim": "",
+        "option": "1",
+        "language": ""
+      },
+      {
+        "id": "1675660942:327",
+        "label": "Buy and sell",
+        "aim": "",
+        "option": "2",
+        "language": ""
+      },
+      {
+        "id": "1675660942:337",
+        "label": "Continue",
+        "aim": "introduction",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "preference-1": [
+      {
+        "id": "1675660942:350",
+        "label": "Action / Back",
+        "aim": "language",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "1675660942:374",
+        "label": "Buy produce",
+        "aim": "",
+        "option": "0",
+        "language": ""
+      },
+      {
+        "id": "1675660942:383",
+        "label": "Sell produce",
+        "aim": "",
+        "option": "1",
+        "language": ""
+      },
+      {
+        "id": "1675660942:394",
+        "label": "Buy and sell",
+        "aim": "",
+        "option": "2",
+        "language": ""
+      },
+      {
+        "id": "1675660942:404",
+        "label": "Continue",
+        "aim": "introduction",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "preference-2": [
+      {
+        "id": "1675660942:416",
+        "label": "Action / Back",
+        "aim": "language",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "1675660942:440",
+        "label": "Buy produce",
+        "aim": "",
+        "option": "0",
+        "language": ""
+      },
+      {
+        "id": "1675660942:449",
+        "label": "Sell produce",
+        "aim": "",
+        "option": "1",
+        "language": ""
+      },
+      {
+        "id": "1675660942:458",
+        "label": "Buy and sell",
+        "aim": "",
+        "option": "2",
+        "language": ""
+      },
+      {
+        "id": "1675660942:470",
+        "label": "Continue",
+        "aim": "introduction",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "marketplace": [
+      {
+        "id": "1675660942:508",
+        "label": "Produce lot / Alphonso mangoes",
+        "aim": "bidding",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "bidding": [
+      {
+        "id": "1675660942:550",
+        "label": "Action / Back to market",
+        "aim": "marketplace",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "1675660942:594",
+        "label": "Review ₹50/kg counter",
+        "aim": "review",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "1675660942:596",
+        "label": "Send a counter quote",
+        "aim": "counter",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "otp": [
+      {
+        "id": "989915087:111",
+        "label": "Action / Back",
+        "aim": "mobile",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:135",
+        "label": "Verify code",
+        "aim": "business",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:137",
+        "label": "Resend demo code",
+        "aim": "@resend",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "mobile": [
+      {
+        "id": "989915087:76",
+        "label": "Action / Back",
+        "aim": "introduction",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:97",
+        "label": "Send demo code",
+        "aim": "otp",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:99",
+        "label": "Use sample number",
+        "aim": "@sample",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "introduction": [
+      {
+        "id": "989915087:17",
+        "label": "Action / Back",
+        "aim": "preference",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:62",
+        "label": "Continue to verification",
+        "aim": "mobile",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:64",
+        "label": "Explore sample market",
+        "aim": "marketplace",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "aadhaar": [
+      {
+        "id": "989915087:227",
+        "label": "Action / Back",
+        "aim": "pan",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:249",
+        "label": "Continue",
+        "aim": "bank",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:251",
+        "label": "Use sample document",
+        "aim": "@upload",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "business": [
+      {
+        "id": "989915087:149",
+        "label": "Action / Back",
+        "aim": "otp",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:178",
+        "label": "Continue",
+        "aim": "pan",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:180",
+        "label": "Use sample details",
+        "aim": "@sample",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "pan": [
+      {
+        "id": "989915087:192",
+        "label": "Action / Back",
+        "aim": "business",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:213",
+        "label": "Continue",
+        "aim": "aadhaar",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:215",
+        "label": "Use sample PAN",
+        "aim": "@sample",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "review": [
+      {
+        "id": "989915087:307",
+        "label": "Action / Back",
+        "aim": "bank",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:326",
+        "label": "Edit Mobile",
+        "aim": "mobile",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:333",
+        "label": "Edit Business",
+        "aim": "business",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:340",
+        "label": "Edit PAN",
+        "aim": "pan",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:347",
+        "label": "Edit Aadhaar",
+        "aim": "aadhaar",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:354",
+        "label": "Edit Bank",
+        "aim": "bank",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:362",
+        "label": "Submit for review",
+        "aim": "pending",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "bank": [
+      {
+        "id": "989915087:263",
+        "label": "Action / Back",
+        "aim": "aadhaar",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:293",
+        "label": "Continue",
+        "aim": "review",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:295",
+        "label": "Use sample bank details",
+        "aim": "@sample",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "pending": [
+      {
+        "id": "989915087:374",
+        "label": "Action / Back",
+        "aim": "review",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:405",
+        "label": "Preview approval",
+        "aim": "approved",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:407",
+        "label": "Preview correction request",
+        "aim": "correction",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "approved": [
+      {
+        "id": "989915087:464",
+        "label": "Action / Back",
+        "aim": "pending",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:496",
+        "label": "Explore buyer marketplace",
+        "aim": "marketplace",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:498",
+        "label": "Back to status",
+        "aim": "pending",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "correction": [
+      {
+        "id": "989915087:419",
+        "label": "Action / Back",
+        "aim": "pending",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:450",
+        "label": "Replace sample document",
+        "aim": "aadhaar",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "989915087:452",
+        "label": "Back to status",
+        "aim": "pending",
+        "option": "",
+        "language": ""
+      }
+    ]
+  },
+  "selectionTargets": {
+    "0": "preference",
+    "1": "preference-1",
+    "2": "preference-2"
+  },
+  "browserActions": {
+    "sample": "@sample",
+    "resend": "@resend",
+    "upload": "@upload",
+    "reviewCounter": "review",
+    "composeCounter": "counter"
+  },
+  "previewRoutes": {
+    "correctionDocumentReturn": "review",
+    "reviewFieldReturn": "review",
+    "marketFromIntroductionReturn": "introduction"
+  }
+}
