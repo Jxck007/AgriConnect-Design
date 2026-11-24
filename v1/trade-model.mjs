@@ -12,7 +12,7 @@ export function tradeModel() {
   const get=(s,id)=>s.bids.find(b=>b.id===id);
   const lot=(s,id)=>s.lots.find(l=>l.id===id);
   const active=(b,now=Date.now())=>!!b&&['open','countered'].includes(b.status)&&now<b.at+12*hour;
-  const eligible=(s,now=Date.now())=>s.free||(s.plan&&s.planEnds>now);
+  const eligible=(s,now=Date.now())=>(s.free&&!s.deals.some(d=>!d.unlocked))||Boolean(s.plan&&s.planEnds>now);
   function bid(s,lotId,quantity,rate,now=Date.now()){
     const l=lot(s,lotId);
     if(!l||!Number.isInteger(quantity)||quantity<1||quantity>l.stock||!Number.isFinite(rate)||rate<=0)throw Error('Enter a valid rate and a quantity within available stock.');

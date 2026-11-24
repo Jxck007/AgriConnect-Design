@@ -115,7 +115,7 @@ export function mountApplication(map, model) {
     }
     if(key==='listingDraft')return group(img(draft.photoIndex??0),row(draft.name,draft.region+' · '+draft.stock+' kg',money(draft.ask)+'/kg'),note(draft.notes||''));
     if(key==='counterTerms')return group(stock(),row('Current rate',bid?.quantity+' kg',money(bid?.rate)+'/kg'));
-    if(key==='acceptance')return group(term(bid??{rate:50,quantity:100}),row('Stock after acceptance','For this lot',Math.max(0,lot.stock-(bid?.quantity??0))+' kg'),note(s.free?'Your first contact unlock is included.':model.eligible(s)?'Your subscription covers this connection.':'Choose a subscription to complete this connection.'));
+    if(key==='acceptance')return group(term(bid??{rate:50,quantity:100}),row('Stock after acceptance','For this lot',Math.max(0,lot.stock-(bid?.quantity??0))+' kg'),note(s.free&&model.eligible(s)?'Your first contact unlock is included.':model.eligible(s)?'Your subscription covers this connection.':'Choose a subscription to complete this connection.'));
     if(key==='accepted'||key==='dealHistory'){
       if(!deal)return list('', 'No deal selected.');
       const p=group(term(deal),row('Remaining stock',model.lot(s,deal.lot).name,deal.remaining+' kg'));
@@ -158,7 +158,7 @@ export function mountApplication(map, model) {
     const heading=market?l().name:spec.title;
     const sub=market?l().region+' · Lot '+l().id:spec.copy;
     const nav=shell.querySelector('.trade-nav');
-    nav.replaceChildren(...[['Home','@home'],[s.role==='Grower'?'Inventory':'Market','@index'],['Deals','@bids'],['Account','account']].map(([key,to])=>button(key,to,'trade-nav-button')));
+    nav.replaceChildren(...[['Home','@home'],[s.role==='Grower'?'Inventory':'Market','@index'],['Deals','@bids'],['Account','account']].map(([key,to])=>{const n=button(key,to,'trade-nav-button');if((to==='@home'&&current===home())||(to==='@index'&&current===index())||(to==='@bids'&&current===bids())||(to==='account'&&current==='account'))n.setAttribute('aria-current','page');return n;}));
     const header=shell.querySelector('.trade-header');
     header.replaceChildren(button('‹ Back','@back','trade-icon'),make('strong','AgriConnect'),button(s.role+' ⇄','@switch','trade-icon'),button('Alerts','notifications','trade-icon'));
     host.replaceChildren(make('h1',heading),make('p',sub,'trade-intro'));

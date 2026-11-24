@@ -17,3 +17,7 @@ Complete the requested canonical inventory by comparing each module snapshot's f
 ## Next visual review batch
 
 Review Buyer market and lot details, Grower listing photo and review, then Trade acceptance and contact states at 360 × 800, 390 × 844 and 430 × 932. Inspect editable layers, crop and contrast, focus states, 48 px targets, localization wrapping and safe areas. Use `ASSET_BRIEF.md` for existing images and container targets; confirm live dimensions before placement. Keep reusable components and any collaborator edits intact.
+
+## Isolated implementation update
+
+Worktree `/tmp/agriconnect-implementation`, branch `codex/agriconnect-completion`, was created from `codex/product-refinement`; the original modified artifacts remain untouched. See `docs/SCREEN_INVENTORY.md` for the six-module comparison and repeated live nodes. The prototype model now reserves the single free connection while a deal awaits contact unlock, preventing another acceptance from using the same allowance; this remains a provisional treatment of product decision D4. Offline model and QA checks pass. The isolated onboarding upload cancellation, focus and navigation changes need browser validation before release. The available browser host was unavailable during this session.
