@@ -36,6 +36,11 @@ to human contributors and to coding agents (Hermes, Codex, etc.).
 5. Push and open a PR. No force pushes, no `--no-verify`, no direct pushes to
    `main`. Destructive git needs explicit human approval.
 
+6. Use [docs/AI_WORKSPACE.md](docs/AI_WORKSPACE.md) for the agent prompts,
+   transport fallback, review gates and backup contract. Run
+   `./scripts/qa-offline.sh` before committing documentation or prototype
+   changes.
+
 ## Parallel work
 
 - Use separate branches and worktrees (`git worktree add ../agriconnect-<topic> -b <topic>`);

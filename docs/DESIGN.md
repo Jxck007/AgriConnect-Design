@@ -71,6 +71,15 @@ components:
     backgroundColor: '{colors.surface}'
     rounded: '{rounded.card}'
     padding: '{spacing.base}'
+
+## QA contract
+
+Review every journey at 360×800, 390×844 and 430×932. Use 48 px minimum
+interactive targets (56 px for primary actions), WCAG AA contrast, visible
+focus, keyboard-safe scrolling, reduced motion, and native-script wrapping.
+Run `./scripts/qa-offline.sh` for functional regression, JavaScript syntax and
+snapshot lint. Live Cloud edits require an additional OpenPencil lint and
+visual inspection; see `docs/AI_WORKSPACE.md`.
 ---
 # AgriConnect / Harvest Ledger
 
