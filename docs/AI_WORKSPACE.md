@@ -41,6 +41,12 @@ openpencil documents list --json
 openpencil tool call list_pages --document-id <discovered-id> --json --args '{}'
 ```
 
+Do not use `openpencil documents save --path` for Cloud backup: v0.17.0
+repoints the active tab to the local snapshot. The guarded
+`scripts/snapshot-live.sh` fails closed until a non-repointing export operation
+is available. Restore a tab showing `AgriConnect-Master` from the desktop share
+room before future edits.
+
 ## Review gates
 
 Every design change requires: live read, scoped edit, live lint, visual review,

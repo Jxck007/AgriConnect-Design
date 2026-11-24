@@ -39,7 +39,8 @@ to human contributors and to coding agents (Hermes, Codex, etc.).
 6. Use [docs/AI_WORKSPACE.md](docs/AI_WORKSPACE.md) for the agent prompts,
    transport fallback, review gates and backup contract. Run
    `./scripts/qa-offline.sh` before committing documentation or prototype
-   changes.
+   changes. The portable prompt and skill kit lives in `ai-config/`; use
+   `SETUP-DESKTOP.md` for exact manual setup.
 
 ## Parallel work
 
