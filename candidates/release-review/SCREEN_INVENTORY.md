@@ -16,3 +16,7 @@ The product flow matrix describes additional states that are not necessarily sep
 ## Feedback 01 · onboarding
 
 The normal verification route now combines PAN and Aadhaar on the `pan` screen before bank details. The separate `aadhaar` route remains as a correction and replacement state. Welcome, language, preference, mobile, personal details, bank and review remain separate; the requested full stage consolidation and preference placement are not yet complete.
+
+## Simplified onboarding · current journey
+
+Welcome → language → mobile → OTP → trading preference → personal details → PAN and Aadhaar → bank details → review and submit → verification status. The introduction and standalone Aadhaar frames remain as reference and correction states; they are not mandatory steps in the normal journey. The review index lists the normal order first and keeps the recovery/reference routes available.

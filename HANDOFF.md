@@ -39,3 +39,7 @@ The screen matrix exercised 38 trading routes and 14 onboarding routes at 360×8
 ## User feedback 01
 
 The local review URL now serves a targeted update: simpler trading and onboarding back controls, labeled bottom-navigation icons, purposeful empty states, PAN and Aadhaar in one normal identity step, and focus/overflow adjustments. The editable candidate contains corresponding header and grouped identity changes. OTP/identity viewport and upload/back preservation tests passed. Full onboarding consolidation, moving the initial preference to review, and editable FIG empty-state parity remain unfinished. Previous contact-sheet captures predate this update.
+
+## Simplified onboarding pass
+
+The normal journey is welcome, language, mobile, OTP, preference, personal details, PAN and Aadhaar, bank, review and verification. Required fields use format validation and retain their values when navigating back; correction retains the old attachment until replacement succeeds. Five editable empty-state variants are on Review · Empty states. Existing reference and correction screens remain in the index. Contact sheet and screenshot archives predate this pass.

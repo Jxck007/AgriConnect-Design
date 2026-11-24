@@ -1,4 +1,14 @@
 export function onboardingClient(map, show, current, preferences) {
+  map.controls.language.find(c=>c.label==='Continue').aim='mobile';
+  map.controls.mobile.find(c=>c.label==='Action / Back').aim='language';
+  map.steps.otp.primary[1]='preference';
+  map.controls.otp.find(c=>c.label==='Verify code').aim='preference';
+  for(const key of ['preference','preference-1','preference-2']){
+    const items=map.controls[key];if(!items)continue;
+    const next=items.find(c=>c.label==='Continue');if(next)next.aim='business';
+    const back=items.find(c=>c.label==='Action / Back');if(back)back.aim='otp';
+  }
+  map.controls.business.find(c=>c.label==='Action / Back').aim='preference';
   map.steps.pan.primary[1]='bank';
   map.controls.pan.find(c=>c.label==='Continue').aim='bank';
   map.controls.bank.find(c=>c.label==='Action / Back').aim='pan';
@@ -9,7 +19,7 @@ export function onboardingClient(map, show, current, preferences) {
   const service=map.service;
   const overlay=document.querySelector('#action-sheet');
   const notification=document.querySelector('#sms-notification');
-  let code='', expires=0, resendAt=0, arrived=false, codeTimer=0, generation=0;
+  let code='', expires=0, resendAt=0, arrived=false, otpVerified=false, codeTimer=0, generation=0;
   let documentFile=null, previousFile=null, progress=0, reviewResult='', reviewedAt=0, reviewTimer=0, uploadTimer=0, uploadCancelled=false;
   let returnToReview=false, replacing=false, busy=false, notificationTimer=0;
   const files=[
@@ -77,7 +87,7 @@ export function onboardingClient(map, show, current, preferences) {
     label.textContent=left?'Resend code in '+otpMode(left):code&&!valid?'Request a new code':'Resend code';
     resendNode.setAttribute('aria-label',label.textContent);
     resendNode.setAttribute('aria-disabled',String(Boolean(left)));
-    expiryText.textContent=!code?'Waiting for a text message':valid?'Code expires in '+otpMode(valid):'Code expired. Request a new code.';
+    expiryText.textContent=otpVerified?'Mobile verified. Continue to your preference.':!code?'Waiting for a text message':valid?'Code expires in '+otpMode(valid):'Code expired. Request a new code.';
     autofill.hidden=!(arrived&&valid);
     if(!valid)notification.hidden=true;
   }
@@ -89,7 +99,7 @@ export function onboardingClient(map, show, current, preferences) {
     const sent=++generation;
     expires=Date.now()+service.otpLifetimeMs;
     resendAt=Date.now()+service.resendMs;
-    arrived=false;
+    arrived=false;otpVerified=false;
     fields.otp.otp.value='';
     fields.otp.otp.removeAttribute('aria-invalid');
     note('otp','');
@@ -197,6 +207,7 @@ export function onboardingClient(map, show, current, preferences) {
   }
   function validate(key){
     if(key==='otp'){
+      if(otpVerified)return true;
       if(!code||Date.now()>=expires){note(key,'This code has expired. Request a new one.');return false;}
       if(fields.otp.otp.value!==code){
         fields.otp.otp.setAttribute('aria-invalid','true');fields.otp.otp.focus();
@@ -209,7 +220,9 @@ export function onboardingClient(map, show, current, preferences) {
     }
     for(const [id,label,value] of step(key)?.fields??[]){
       const input=fields[key][id];
-      if(input.value.trim()!==value){
+      const entered=input.value.trim();
+      const rules={mobile:v=>/^\d{10}$/.test(v.replace(/\s/g,'')),name:v=>v.length>=2,address:v=>v.length>=3,pin:v=>/^\d{6}$/.test(v),pan:v=>/^[A-Z]{5}\d{4}[A-Z]$/i.test(v),holder:v=>v.length>=2,account:v=>/^\d{9,18}$/.test(v),ifsc:v=>/^[A-Z]{4}0[A-Z0-9]{6}$/i.test(v)};
+      if(!entered||!(rules[id]?.(entered)??true)){
         input.setAttribute('aria-invalid','true');input.focus();
         note(key,'Check your '+label.toLowerCase()+'.');return false;
       }
@@ -221,7 +234,13 @@ export function onboardingClient(map, show, current, preferences) {
     if(key!=='otp')notification.hidden=true;
     if(key==='otp')otpTick();
     if(key==='aadhaar'||key==='pan')drawDocument();
-    if(key==='review'&&documentFile)slot(key,'summary:aadhaar').textContent=documentFile.name;
+    if(key==='review'){
+      if(documentFile)slot(key,'summary:aadhaar').textContent=documentFile.name;
+      const business=slot(key,'summary:business');if(business)business.textContent=fields.business.name.value;
+      const mobile=slot(key,'summary:mobile');if(mobile)mobile.textContent='+91 ••••• •'+fields.mobile.mobile.value.replace(/\D/g,'').slice(-4);
+      const pan=slot(key,'summary:pan');if(pan)pan.textContent=fields.pan.pan.value.slice(0,5)+'••••'+fields.pan.pan.value.slice(-1);
+      const bank=slot(key,'summary:bank');if(bank)bank.textContent='Account ending •••• '+fields.bank.account.value.slice(-4);
+    }
     if(key==='approved')slot(key,'preference-summary').textContent='Trading preference · '+['Buy produce','Sell produce','Buy and sell'][preferences().goal];
   }
   function route(key,control,node){
@@ -235,8 +254,9 @@ export function onboardingClient(map, show, current, preferences) {
     if(dest==='@upload'){chooseDocument();return true;}
     if(dest==='@status'){pending(node,'Checking status…',checkStatus);return true;}
     if(key==='review'&&control.label.startsWith('Edit ')){returnToReview=true;show(dest);return true;}
-    if(key==='correction'&&dest==='aadhaar'){replacing=true;documentFile=null;progress=0;show(dest);return true;}
+    if(key==='correction'&&dest==='aadhaar'){replacing=true;show(dest);return true;}
     if(control.label==='Action / Back'){
+      if(replacing&&key==='aadhaar'){replacing=false;show('correction');return true;}
       if(returnToReview){returnToReview=false;show('review');}
       else show(dest);
       return true;
@@ -253,10 +273,11 @@ export function onboardingClient(map, show, current, preferences) {
         [action('Submit',()=>{overlay.close();pending(node,'Submitting…',submit);}),action('Keep editing',()=>overlay.close(),'secondary')]);
       return true;
     }
-    const next=returnToReview||replacing?'review':dest;
+    const reviewReturn=returnToReview||replacing;
+    const next=reviewReturn?'review':dest;
     if(next==='review'){returnToReview=false;replacing=false;}
     if(key==='otp'){
-      pending(node,'Verifying…',()=>{code='';expires=0;clearInterval(codeTimer);notification.hidden=true;if(key==='otp'&&window.agriSession?.().returning&&!returnToReview){window.agriOpen('authenticated');}else show(next);});return true;
+      pending(node,'Verifying…',()=>{otpVerified=true;code='';expires=0;clearInterval(codeTimer);notification.hidden=true;if(key==='otp'&&window.agriSession?.().returning&&!reviewReturn){window.agriOpen('authenticated');}else show(next);});return true;
     }
     show(next);return true;
   }

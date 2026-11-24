@@ -16,3 +16,7 @@ The product flow matrix describes additional states that are not necessarily sep
 ## User feedback 01
 
 The normal identity route combines PAN and Aadhaar upload on `pan`, then proceeds to bank details. The standalone `aadhaar` route remains for corrections and replacement. The review index labels those roles accordingly. Full consolidation of the remaining onboarding steps and moving the preference choice to review remain open.
+
+## Simplified onboarding · current journey
+
+Welcome → language → mobile → OTP → trading preference → personal details → PAN and Aadhaar → bank details → review and submit → verification status. The introduction and standalone Aadhaar frames remain as reference and correction states; they are not mandatory steps in the normal journey. The review index lists the normal order first and keeps the recovery/reference routes available.
