@@ -1,0 +1,244 @@
+export function onboardingClient(map, show, current, preferences) {
+  const byId=id=>document.querySelector('[data-open-pencil-node-id="'+id+'"]');
+  const step=key=>map.steps[key];
+  const slot=(key,name)=>byId(step(key)?.slots[name]);
+  const fields={};
+  const service=map.service;
+  const overlay=document.querySelector('#action-sheet');
+  const notification=document.querySelector('#sms-notification');
+  let code='', expires=0, resendAt=0, arrived=false, codeTimer=0, generation=0;
+  let documentFile=null, progress=0, reviewResult='', reviewedAt=0, reviewTimer=0;
+  let returnToReview=false, replacing=false, busy=false, notificationTimer=0;
+  const files=[
+    {name:'aadhaar-front.pdf',size:'248 KB',kind:'PDF',readable:true},
+    {name:'aadhaar-photo.jpg',size:'1.2 MB',kind:'JPG',readable:false}
+  ];
+  const element=(tag,copy,cls)=>{
+    const n=document.createElement(tag);
+    if(copy)n.textContent=copy;
+    if(cls)n.className=cls;
+    return n;
+  };
+  function note(key,copy,tone='error'){
+    const box=slot(key,'feedback');
+    if(!box)return;
+    box.textContent=copy;
+    box.dataset.tone=tone;
+    box.setAttribute('role',tone==='error'?'alert':'status');
+  }
+  function action(label,run,cls=''){
+    const button=element('button',label,cls);
+    button.type='button';
+    button.addEventListener('click',run);
+    return button;
+  }
+  function sheet(title,body,actions=[]){
+    overlay.querySelector('h2').textContent=title;
+    overlay.querySelector('.sheet-body').replaceChildren(...body);
+    overlay.querySelector('.sheet-actions').replaceChildren(...actions);
+    if(!overlay.open)overlay.showModal();
+  }
+  function pending(node,copy,done,delay=550){
+    if(busy)return;
+    busy=true;
+    const label=node.querySelector('span'), original=label?.textContent;
+    if(label)label.textContent=copy;
+    node.setAttribute('aria-busy','true');node.setAttribute('aria-disabled','true');
+    const origin=current();
+    setTimeout(()=>{
+      busy=false;
+      if(label)label.textContent=original;
+      node.removeAttribute('aria-busy');node.removeAttribute('aria-disabled');
+      if(origin===current())done();
+    },delay);
+  }
+  function activateAutofill(){
+    if(!arrived||Date.now()>=expires)return;
+    fields.otp.otp.value=code;
+    fields.otp.otp.removeAttribute('aria-invalid');
+    notification.hidden=true;
+    note('otp','Code filled from Messages.','info');
+    fields.otp.otp.focus();
+  }
+  const otpExtras=element('div','', 'otp-tools');
+  const expiryText=element('p');
+  const autofill=action('Use code from Messages',activateAutofill,'text-button');
+  otpExtras.append(expiryText,autofill);
+  document.querySelector('[data-view="otp"]').firstElementChild.append(otpExtras);
+  const resendNode=byId(map.controls.otp.find(c=>c.aim==='@resend').id);
+  const otpMode=format=>String(Math.floor(format/60)).padStart(2,'0')+':'+String(format%60).padStart(2,'0');
+  function otpTick(){
+    const left=Math.max(0,Math.ceil((resendAt-Date.now())/1000));
+    const valid=Math.max(0,Math.ceil((expires-Date.now())/1000));
+    const label=resendNode.querySelector('span');
+    label.textContent=left?'Resend code in '+otpMode(left):'Resend code';
+    resendNode.setAttribute('aria-label',label.textContent);
+    resendNode.setAttribute('aria-disabled',String(Boolean(left)));
+    expiryText.textContent=!code?'Waiting for a text message':valid?'Code expires in '+otpMode(valid):'Code expired. Request a new code.';
+    autofill.hidden=!(arrived&&valid);
+    if(!valid)notification.hidden=true;
+  }
+  function issueCode(){
+    const digits=new Uint32Array(1);
+    crypto.getRandomValues(digits);
+    const next=String(100000+digits[0]%900000);
+    code=next===code?String(100000+(digits[0]+1)%900000):next;
+    const sent=++generation;
+    expires=Date.now()+service.otpLifetimeMs;
+    resendAt=Date.now()+service.resendMs;
+    arrived=false;
+    fields.otp.otp.value='';
+    fields.otp.otp.removeAttribute('aria-invalid');
+    note('otp','');
+    notification.hidden=true;
+    clearTimeout(notificationTimer);
+    clearInterval(codeTimer);codeTimer=setInterval(otpTick,200);otpTick();
+    notificationTimer=setTimeout(()=>{
+      if(sent!==generation)return;
+      arrived=true;otpTick();
+      if(current()!=='otp')return;
+      notification.querySelector('.sms-copy').textContent=code+' is your AgriConnect verification code.';
+      notification.hidden=false;
+      setTimeout(()=>{if(sent===generation)notification.hidden=true;},service.notificationMs);
+    },service.deliveryMs);
+  }
+  notification.querySelector('.sms-use').addEventListener('click',activateAutofill);
+  notification.querySelector('.sms-close').addEventListener('click',()=>{notification.hidden=true;});
+  const documentTools=element('div','','document-tools');
+  const meter=element('progress');meter.max=100;meter.setAttribute('aria-label','Upload progress');
+  const docStatus=element('p');docStatus.setAttribute('role','status');
+  const viewFile=action('View attachment',()=>viewDocument(documentFile),'text-button');
+  documentTools.append(meter,docStatus,viewFile);
+  document.querySelector('[data-view="aadhaar"]').firstElementChild.append(documentTools);
+  function drawDocument(){
+    slot('aadhaar','upload-status').textContent=documentFile?documentFile.name:progress?'Uploading document…':'No document attached';
+    meter.hidden=!(progress>0&&progress<100);
+    meter.value=progress;
+    viewFile.hidden=!documentFile;
+    docStatus.textContent=documentFile?documentFile.kind+' · '+documentFile.size:progress?'Uploading · '+progress+'%':'';
+    const pick=byId(map.controls.aadhaar.find(c=>c.aim==='@upload').id);
+    pick.querySelector('span').textContent=documentFile?'Replace document':'Choose document';
+    pick.setAttribute('aria-label',pick.querySelector('span').textContent);
+  }
+  function upload(file){
+    overlay.close();
+    documentFile=null;progress=1;drawDocument();
+    const start=Date.now();
+    const timer=setInterval(()=>{
+      progress=Math.min(100,Math.round((Date.now()-start)*100/service.uploadMs));
+      if(progress===100){clearInterval(timer);documentFile=file;}
+      drawDocument();
+    },90);
+  }
+  function viewDocument(file){
+    if(!file)return;
+    const card=element('div','','document-paper');
+    card.append(element('strong','Identity document'),element('p','Name · K. Rao'),element('p','Document number · •••• •••• 0105'),element('p','Address · Ratnagiri, Maharashtra'));
+    if(!file.readable)card.classList.add('faint-document');
+    sheet(file.name,[card,element('p',file.kind+' · '+file.size)],
+      [action('Close',()=>overlay.close())]);
+  }
+  function chooseDocument(){
+    if(progress>0&&progress<100)return;
+    const choices=files.map(file=>action(file.name+' · '+file.size,()=>{
+      sheet(file.name,[element('p','Attach this file to your verification request?')],
+        [action('Attach file',()=>upload(file)),action('Choose another file',chooseDocument,'secondary')]);
+    },'file-choice'));
+    sheet('Choose a document',[element('p','Recent files'),...choices],[action('Cancel',()=>overlay.close(),'secondary')]);
+  }
+  function checkStatus(){
+    if(reviewResult&&Date.now()>=reviewedAt){show(reviewResult);return;}
+    const status=slot('pending','verification-status');
+    if(status)status.textContent='Still under review';
+  }
+  function submit(){
+    reviewResult=documentFile.readable?map.serviceRoutes.verified:map.serviceRoutes.unreadable;
+    reviewedAt=Date.now()+service.reviewMs;
+    clearTimeout(reviewTimer);
+    reviewTimer=setTimeout(()=>{if(current()==='pending')checkStatus();},service.reviewMs);
+    show('pending');
+  }
+  for(const [key,d] of Object.entries(map.steps)){
+    fields[key]={};
+    for(const [id,label,value,mode,max] of d.fields??[]){
+      const holder=slot(key,id);
+      const input=element('input');
+      input.value=value;input.inputMode=mode;input.maxLength=max;
+      input.autocomplete=key==='otp'?'one-time-code':'off';input.spellcheck=false;
+      if(key==='bank'&&id==='account')input.type='password';
+      input.setAttribute('aria-label',label);
+      input.addEventListener('input',()=>{input.removeAttribute('aria-invalid');note(key,'');});
+      input.addEventListener('keydown',e=>{
+        if(e.key!=='Enter')return;
+        e.preventDefault();
+        byId(map.controls[key].find(c=>c.aim===d.primary[1]).id).click();
+      });
+      holder.replaceChildren(input);fields[key][id]=input;
+    }
+  }
+  function validate(key){
+    if(key==='otp'){
+      if(!code||Date.now()>=expires){note(key,'This code has expired. Request a new one.');return false;}
+      if(fields.otp.otp.value!==code){
+        fields.otp.otp.setAttribute('aria-invalid','true');fields.otp.otp.focus();
+        note(key,'That code doesn’t match. Check Messages and try again.');return false;
+      }
+      return true;
+    }
+    if(key==='aadhaar'&&!documentFile){
+      note(key,progress?'Wait for the upload to finish.':'Choose a document to continue.');return false;
+    }
+    for(const [id,label,value] of step(key)?.fields??[]){
+      const input=fields[key][id];
+      if(input.value.trim()!==value){
+        input.setAttribute('aria-invalid','true');input.focus();
+        note(key,'Check your '+label.toLowerCase()+'.');return false;
+      }
+    }
+    return true;
+  }
+  function showStep(key){
+    if(key!=='otp')notification.hidden=true;
+    if(key==='otp')otpTick();
+    if(key==='aadhaar')drawDocument();
+    if(key==='review'&&documentFile)slot(key,'summary:aadhaar').textContent=documentFile.name;
+    if(key==='approved')slot(key,'preference-summary').textContent='Trading preference · '+['Buy produce','Sell produce','Buy and sell'][preferences().goal];
+  }
+  function route(key,control,node){
+    if(!step(key))return false;
+    if(busy)return true;
+    const dest=control.aim;
+    if(dest==='@resend'){
+      if(Date.now()>=resendAt)pending(node,'Sending code…',issueCode);
+      return true;
+    }
+    if(dest==='@upload'){chooseDocument();return true;}
+    if(dest==='@status'){pending(node,'Checking status…',checkStatus);return true;}
+    if(key==='review'&&control.label.startsWith('Edit ')){returnToReview=true;show(dest);return true;}
+    if(key==='correction'&&dest==='aadhaar'){replacing=true;documentFile=null;progress=0;show(dest);return true;}
+    if(control.label==='Action / Back'){
+      if(returnToReview){returnToReview=false;show('review');}
+      else show(dest);
+      return true;
+    }
+    if(dest!==step(key).primary[1])return false;
+    if(!validate(key))return true;
+    note(key,'');
+    if(key==='mobile'){
+      pending(node,'Sending code…',()=>{show('otp');issueCode();});return true;
+    }
+    if(key==='review'){
+      if(!documentFile){show('aadhaar');return true;}
+      sheet('Submit for verification?',[element('p','We’ll review your account details and uploaded document.')],
+        [action('Submit',()=>{overlay.close();pending(node,'Submitting…',submit);}),action('Keep editing',()=>overlay.close(),'secondary')]);
+      return true;
+    }
+    const next=returnToReview||replacing?'review':dest;
+    if(next==='review'){returnToReview=false;replacing=false;}
+    if(key==='otp'){
+      pending(node,'Verifying…',()=>{code='';expires=0;clearInterval(codeTimer);notification.hidden=true;if(key==='otp'&&window.agriSession?.().returning&&!returnToReview){window.agriOpen('authenticated');}else show(next);});return true;
+    }
+    show(next);return true;
+  }
+  return {route,showStep};
+}

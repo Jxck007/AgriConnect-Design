@@ -102,3 +102,13 @@ desktop app → share button → **Share this file** → send the
 `cloud.openpencil.dev/rooms/<room-id>` link. No account or server; collaborators
 get live cursors, follow mode, comments and voice. The room ties to the shared
 tab/file, so keep a backup branch pushed before a long session.
+
+## Accelerated prototype v1
+
+- [Consolidated editable design](AgriConnect-Prototype-v1.fig)
+- [Interactive browser prototype](Prototype.html)
+- [Independent editable modules](modules/)
+- [Application contact sheet](previews/AgriConnect-v1-contact-sheet.png)
+- [Customer journey](docs/JOURNEY-V1.md) and [QA report](docs/QA-V1.md)
+
+Run `node build.mjs` to regenerate v1 with OpenPencil CLI and ImageMagick. Run `node v1/test.mjs` to verify the trade model and route definitions.

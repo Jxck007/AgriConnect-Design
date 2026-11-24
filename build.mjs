@@ -6,6 +6,10 @@ import {fileURLToPath} from 'node:url';
 import {assemblePrototype} from './prototype.mjs';
 
 const workspace = fileURLToPath(new URL('.', import.meta.url));
+if(existsSync(join(workspace,'prototype-map.json'))&&JSON.parse(readFileSync(join(workspace,'prototype-map.json'),'utf8')).app){
+  await import('./v1/build.mjs');
+  process.exit(0);
+}
 if(existsSync(join(workspace,'prototype-map.json'))){
   throw new Error('The approved benchmark is the seed for Phase 2. Run build-onboarding.mjs to regenerate the onboarding exports.');
 }
