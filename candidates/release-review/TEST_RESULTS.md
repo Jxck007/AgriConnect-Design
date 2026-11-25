@@ -18,6 +18,8 @@
 
 ## Unverified
 
-- The Penpot connected-instance preflight did not succeed, so the 13-page migration visual spot-check and any shared design edits were not performed. No Penpot page was modified.
-- The Penpot MCP tool reports no connected instance in this Codex session, so collaborator boards and component IDs could not be verified; no Penpot page was modified. The independent browser host also reported unavailable during inventory; the supplied Tailscale URLs are retained but not independently confirmed from this session.
+- Penpot MCP identity is now verified as `AgriConnect-Shared-Master-Candidate` at file ID `7d3e61e0-34c6-81f6-8009-0002743b7462`. All 13 pages were accessible read-only, and the listed collaborator boards were compared against the tested HTML behavior. No screen layers or TAVI assets/placements were changed.
+- Penpot PNG export for `41-contacts` repeats the “View trade history” label although the component instance text layers contain “Copy Number” and “Call Number”. A page comment requests collaborator verification and ownership handoff. The export mismatch on board `13a` also needs verification in the Penpot editor.
+- The existing local Tailscale-serving directory at `/tmp/agriconnect-review-site/` contains byte-identical prototype and review-index files to this candidate. The hosted HTTPS URLs were not independently fetched in this session.
+- No independent second-editor visual review or Penpot design edits were performed; overlapping board ownership is awaiting collaborator confirmation.
 - Simulated OTP, files and payment are prototype behavior only. No real authentication, verification, payment, notification delivery or backend stock concurrency is implemented.
