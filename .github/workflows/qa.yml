@@ -1,0 +1,22 @@
+name: AgriConnect offline QA
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run functional and syntax checks
+        run: |
+          chmod +x scripts/qa-offline.sh
+          ./scripts/qa-offline.sh
