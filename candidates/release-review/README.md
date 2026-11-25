@@ -1,8 +1,9 @@
 # AgriConnect review candidate
 
 - `AgriConnect-Editable.fig`: isolated editable design candidate, with original benchmark layers retained and recovered artwork added. It is a snapshot, not the shared Cloud master.
-- `Prototype.html`: self-contained interactive demo using fictional data, local storage, simulated OTP, upload, wallet and payment.
-- `Contact-sheet.png`, `Screenshots.zip`: browser captures of 38 trading and 14 onboarding routes at 360×800, 390×844 and 430×932. Matrix screenshots use seeded demo state; they do not prove every recovery path.
+- `Prototype.html`: self-contained interactive demo using fictional data, local storage, simulated OTP and document upload. Membership payment is simulated; no wallet or real payment exists.
+- `screenshots/feedback/`: current mobile captures from the subscription-only and authentication regression run.
+- `feedback-test-results.json`: passing Playwright 1.64.0 / Hermes Chromium 1248 results, including viewport sizes and tested journeys.
 - `results.json`, `onboarding-results.json`: automated screen checks. See `docs/LINT_TRIAGE.md` and `docs/SCREEN_INVENTORY.md` for the design findings and canonical inventory.
 - `staged-references/`: four read-only vector exports of the 390 px live staging screens, preserved as visual references.
 
@@ -12,7 +13,9 @@ The prototype has English interface copy with native-script language choices; se
 
 `prototype-map.json` records the build mapping used for this candidate. To reproduce the targeted HTML update, invoke `v1/rebuild-html.mjs` with the prior generated HTML, that mapping, and a new output path. To add recovered SVG layers to a fresh FIG copy, use `v1/integrate-staged.mjs` with separate input and output paths. The master and pre-existing modified snapshots must remain untouched.
 
-For local review, `Review-index.html` links the 52 demo routes and five static interaction-state references. Serve this folder on loopback port 8765 for the index and on 8766 for the standalone `Prototype.html`; separate origins keep index fixtures from resetting the standalone prototype's stored progress. The `Interaction-states` link refers to the committed `previews/v1` images in this repository.
+For local review, `Review-index.html` links 48 customer screens and five review states, including empty lists and an open bid eligible for withdrawal. Regenerate it with `node scripts/build-review-index.mjs`. It embeds `Prototype.html` using review-only route fixtures and contains no developer controls in the customer-facing app. Direct links open their selected onboarding state while ordinary visits still resume an unfinished verification draft.
+
+`scripts/package-review-site.mjs` creates a deploy-only bundle containing the self-contained prototype, review index, mobile screenshots and test report. The bundle excludes editable FIGs, source maps, repository documentation and credentials. Cloudflare Pages deployment is guarded by a repository variable confirming that a server-side Access policy is already enabled; deployment cannot run until the private Pages project, Access email allowlist and scoped Pages secrets are configured. Configure `codex/agriconnect-completion` as the Pages production branch to get a stable project URL. Cloudflare requires tightening the Access application hostname to the exact project hostname to protect the stable `*.pages.dev` domain as well as preview URLs.
 
 ## User feedback 01
 

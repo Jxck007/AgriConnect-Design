@@ -17,10 +17,14 @@ export function onboardingClient(map, show, current, preferences) {
   const slot=(key,name)=>byId(step(key)?.slots[name]);
   const fields={};
   const service=map.service;
+  const draftStore='agriconnect-onboarding-demo';
+  let saved={};try{saved=JSON.parse(localStorage.getItem(draftStore))??{};}catch{}
+  saved.values=saved.values??{};let signinMode=Boolean(saved.signinMode);
+  const persist=()=>{try{saved.values=Object.fromEntries(Object.entries(fields).map(([key,items])=>[key,Object.fromEntries(Object.entries(items).map(([id,input])=>[id,input.value]))]));saved.documentFile=documentFile;saved.signinMode=signinMode;localStorage.setItem(draftStore,JSON.stringify(saved));}catch{}};
   const overlay=document.querySelector('#action-sheet');
   const notification=document.querySelector('#sms-notification');
   let code='', expires=0, resendAt=0, arrived=false, otpVerified=false, codeTimer=0, generation=0;
-  let documentFile=null, previousFile=null, progress=0, reviewResult='', reviewedAt=0, reviewTimer=0, uploadTimer=0, uploadCancelled=false;
+  let documentFile=saved.documentFile??null, previousFile=null, progress=0, reviewResult=saved.reviewResult??'', reviewedAt=saved.reviewedAt??0, reviewTimer=0, uploadTimer=0, uploadCancelled=false;
   let returnToReview=false, replacing=false, busy=false, notificationTimer=0;
   const files=[
     {name:'aadhaar-front.pdf',size:'248 KB',kind:'PDF',readable:true},
@@ -129,7 +133,7 @@ export function onboardingClient(map, show, current, preferences) {
   const meter=element('progress');meter.max=100;meter.setAttribute('aria-label','Upload progress');
   const docStatus=element('p');docStatus.setAttribute('role','status');
   const viewFile=action('View attachment',()=>viewDocument(documentFile),'text-button');
-  const cancelUpload=action('Cancel upload',()=>{clearInterval(uploadTimer);progress=0;documentFile=previousFile;previousFile=null;uploadCancelled=true;drawDocument();note('aadhaar',documentFile?'Upload cancelled. Your previous attachment is still selected.':'Upload cancelled. Choose a document to retry.','info');},'text-button');
+  const cancelUpload=action('Cancel upload',()=>{clearInterval(uploadTimer);progress=0;documentFile=previousFile;previousFile=null;uploadCancelled=true;drawDocument();persist();const message=documentFile?'Upload cancelled. Your previous attachment is still selected.':'Upload cancelled. Choose a document to retry.';identityStatus.textContent=documentFile?`${documentFile.name} · ${message}`:message;note('aadhaar',message,'info');},'text-button');
   documentTools.append(meter,docStatus,viewFile,cancelUpload);
   document.querySelector('[data-view="aadhaar"]').firstElementChild.append(documentTools);
   function drawDocument(){
@@ -155,7 +159,7 @@ export function onboardingClient(map, show, current, preferences) {
     const start=Date.now();
     uploadTimer=setInterval(()=>{
       progress=Math.min(100,Math.round((Date.now()-start)*100/service.uploadMs));
-      if(progress===100){clearInterval(uploadTimer);documentFile=file;previousFile=null;}
+      if(progress===100){clearInterval(uploadTimer);documentFile=file;previousFile=null;persist();}
       drawDocument();
     },90);
   }
@@ -183,6 +187,7 @@ export function onboardingClient(map, show, current, preferences) {
   function submit(){
     reviewResult=documentFile.readable?map.serviceRoutes.verified:map.serviceRoutes.unreadable;
     reviewedAt=Date.now()+service.reviewMs;
+    saved.reviewResult=reviewResult;saved.reviewedAt=reviewedAt;persist();
     clearTimeout(reviewTimer);
     reviewTimer=setTimeout(()=>{if(current()==='pending')checkStatus();},service.reviewMs);
     show('pending');
@@ -193,10 +198,11 @@ export function onboardingClient(map, show, current, preferences) {
       const holder=slot(key,id);
       const input=element('input');
       input.value=value;input.inputMode=mode;input.maxLength=max;
+      if(saved.values?.[key]?.[id]!==undefined)input.value=saved.values[key][id];
       input.autocomplete=key==='otp'?'one-time-code':'off';input.spellcheck=false;
       if(key==='bank'&&id==='account')input.type='password';
       input.setAttribute('aria-label',label);
-      input.addEventListener('input',()=>{input.removeAttribute('aria-invalid');note(key,'');});
+      input.addEventListener('input',()=>{input.removeAttribute('aria-invalid');note(key,'');persist();});
       input.addEventListener('keydown',e=>{
         if(e.key!=='Enter')return;
         e.preventDefault();
@@ -205,6 +211,22 @@ export function onboardingClient(map, show, current, preferences) {
       holder.replaceChildren(input);fields[key][id]=input;
     }
   }
+  document.querySelector('#signin-back')?.addEventListener('click',()=>show('welcome'));
+  document.querySelector('#signin-create')?.addEventListener('click',()=>{
+    if(saved.resumeStep){show(saved.resumeStep);return;}
+    signinMode=false;saved.signinMode=false;localStorage.removeItem(draftStore);show('language');
+  });
+  document.querySelector('#signin-send')?.addEventListener('click',()=>{
+    const mobile=document.querySelector('#signin-mobile'), feedback=document.querySelector('#signin-error');
+    const entered=(mobile?.value??'').replace(/\D/g,'');
+    const known=(fields.mobile.mobile.value||step('mobile').fields[0][2]).replace(/\D/g,'');
+    const hasAccount=Boolean(window.agriSession?.().returning||saved.resumeStep);
+    feedback.hidden=true;feedback.textContent='';
+    if(!/^\d{10}$/.test(entered)){feedback.textContent='Enter a 10-digit mobile number.';feedback.hidden=false;mobile?.focus();return;}
+    if(!hasAccount){feedback.textContent='No saved demo account was found. Choose Create account to register.';feedback.hidden=false;return;}
+    if(entered!==known){feedback.textContent='Use the mobile number saved with this demo account.';feedback.hidden=false;mobile?.focus();return;}
+    signinMode=true;saved.signinMode=true;fields.mobile.mobile.value=mobile.value;persist();show('mobile');
+  });
   function validate(key){
     if(key==='otp'){
       if(otpVerified)return true;
@@ -231,9 +253,17 @@ export function onboardingClient(map, show, current, preferences) {
     return true;
   }
   function showStep(key){
+    if(key==='signin'||key==='welcome')return;
+    saved.current=key;
+    if(key==='approved'){saved.complete=true;saved.resumeStep='';}
+    else if(!(signinMode&&['mobile','otp'].includes(key))){saved.complete=false;saved.resumeStep=key==='otp'?'mobile':key;}
     if(key!=='otp')notification.hidden=true;
     if(key==='otp')otpTick();
     if(key==='aadhaar'||key==='pan')drawDocument();
+    if(key==='pan'||key==='bank'){
+      const issue=window.agriVerificationIssues?.()[key];
+      if(issue?.reason)note(key,issue.reason,'error');
+    }
     if(key==='review'){
       if(documentFile)slot(key,'summary:aadhaar').textContent=documentFile.name;
       const business=slot(key,'summary:business');if(business)business.textContent=fields.business.name.value;
@@ -242,6 +272,7 @@ export function onboardingClient(map, show, current, preferences) {
       const bank=slot(key,'summary:bank');if(bank)bank.textContent='Account ending •••• '+fields.bank.account.value.slice(-4);
     }
     if(key==='approved')slot(key,'preference-summary').textContent='Trading preference · '+['Buy produce','Sell produce','Buy and sell'][preferences().goal];
+    persist();
   }
   function route(key,control,node){
     if(!step(key))return false;
@@ -264,6 +295,7 @@ export function onboardingClient(map, show, current, preferences) {
     if(dest!==step(key).primary[1])return false;
     if(!validate(key))return true;
     note(key,'');
+    if(key==='pan'||key==='bank')window.agriResolveVerificationIssue?.(key);
     if(key==='mobile'){
       pending(node,'Sending code…',()=>{show('otp');issueCode();});return true;
     }
@@ -277,9 +309,10 @@ export function onboardingClient(map, show, current, preferences) {
     const next=reviewReturn?'review':dest;
     if(next==='review'){returnToReview=false;replacing=false;}
     if(key==='otp'){
-      pending(node,'Verifying…',()=>{otpVerified=true;code='';expires=0;clearInterval(codeTimer);notification.hidden=true;if(key==='otp'&&window.agriSession?.().returning&&!reviewReturn){window.agriOpen('authenticated');}else show(next);});return true;
+      pending(node,'Verifying…',()=>{otpVerified=true;code='';expires=0;clearInterval(codeTimer);notification.hidden=true;if(signinMode){signinMode=false;saved.signinMode=false;persist();if(window.agriSession?.().returning&&!reviewReturn){window.agriOpen('authenticated');return;}if(saved.resumeStep){const resume=saved.resumeStep;show(resume);return;}show('signin');const feedback=document.querySelector('#signin-error');if(feedback){feedback.textContent='This account needs registration. Choose Create account to continue.';feedback.hidden=false;}return;}if(window.agriSession?.().returning&&!reviewReturn){window.agriOpen('authenticated');}else show(next);});return true;
     }
     show(next);return true;
   }
-  return {route,showStep};
+  function resume(){return !saved.complete&&saved.resumeStep&&document.querySelector('[data-view="'+saved.resumeStep+'"]')?saved.resumeStep:'';}
+  return {route,showStep,resume};
 }

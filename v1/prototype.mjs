@@ -13,7 +13,9 @@ export function assemblePrototype(views, controls, fragments, map=null) {
     marketplace:'Buyer marketplace', bidding:'Bidding and counter-offer',
     ...Object.fromEntries(Object.entries(map?.steps??{}).map(([key,value])=>[key,value.title]))
   };
-  const pages = Object.keys(views).map(key =>
+  // Sign in is a dedicated responsive HTML form below. Omit any legacy canvas
+  // placeholder with the same route key to avoid two competing sign-in screens.
+  const pages = Object.keys(views).filter(key=>key!=='signin').map(key =>
     '<section class="screen" data-view="'+key+'" aria-label="'+labels[key]+'" '+(key==='welcome'?'':'hidden')+'>'+fragments[key]+'</section>').join('\n');
   return `<!doctype html>
 <html lang="en">
@@ -69,12 +71,27 @@ input[aria-invalid=true] {outline:2px solid #a52a31;outline-offset:-2px}
 .faint-document {color:#77867b}
 .sheet-input {height:56px;border:1px solid #77867b;border-radius:12px;margin-bottom:10px}
 .market-empty {margin:16px 0;color:#526158}
+.auth-entry{min-height:100dvh;box-sizing:border-box;padding:28px 20px;display:flex;flex-direction:column;gap:16px;background:#f8f8f3;color:#17251e}.auth-entry h1{font:750 30px/1.2 Manrope,"Noto Sans",sans-serif;margin:28px 0 0}.auth-entry p{margin:0;color:#526158;line-height:1.5}.auth-entry label{font-weight:650;font-size:14px}.auth-phone{height:56px;border:1px solid #77867b;border-radius:12px;background:white}.auth-entry button{min-height:52px;border:1px solid #77867b;border-radius:12px;padding:0 16px;background:white;color:#18543c;font:650 16px "Noto Sans",sans-serif}.auth-entry #signin-send{background:#18543c;color:#fff;border-color:#18543c}.auth-entry .auth-back{align-self:flex-start;border:0;background:transparent;padding-inline:0}.auth-entry [role=alert]{color:#a52a31}
 .screen>div {margin-inline:auto;overflow:visible!important}
 dialog::backdrop {background:#17251eb3}
 dialog h2 {font-size:22px;margin:0 0 10px}
 dialog button {background:#18543c;color:white;border:0;border-radius:12px;min-height:48px;width:100%;font:inherit}
 </style>
-<main>${pages}</main>
+<main>${pages}
+<section class="screen" data-view="signin" aria-label="Sign in" hidden>
+  <div class="auth-entry">
+    <button class="auth-back" id="signin-back" type="button">‹ Back</button>
+    <h1>Sign in</h1>
+    <p>Use the mobile number linked to your AgriConnect account. Your existing profile and trading activity will be restored.</p>
+    <label for="signin-mobile">Mobile number</label>
+    <div class="auth-phone"><input id="signin-mobile" type="tel" inputmode="tel" autocomplete="tel" value="90000 00105" aria-describedby="signin-help"></div>
+    <p id="signin-help">Demo account only · use 90000 00105 and code 000000.</p>
+    <p id="signin-error" role="alert" hidden></p>
+    <button id="signin-send" type="button">Continue with mobile</button>
+    <button id="signin-create" type="button">Create account</button>
+  </div>
+</section>
+</main>
 <aside id="sms-notification" hidden aria-label="Messages notification">
   <strong>Messages · now</strong><p class="sms-copy" role="status"></p>
   <button class="sms-use">Copy and fill code</button><button class="sms-close">Dismiss</button>
@@ -92,6 +109,10 @@ dialog button {background:#18543c;color:white;border:0;border-radius:12px;min-he
   const activePreference = () => map?.selectionTargets[goal]??(goal ? 'preference-'+goal : 'preference');
   let active='welcome';
   const onboarding = map?.service ? (${onboardingClient.toString()})(map,show,()=>active,()=>({goal,language})) : null;
+  const createControl=map?.controls?.welcome?.find(control=>control.label==='Get started');
+  if(createControl){createControl.label='Create account';const node=document.querySelector('[data-open-pencil-node-id="'+createControl.id+'"]');node?.setAttribute('aria-label','Create account');const text=[...(node?.querySelectorAll('span')??[])].find(span=>span.textContent.trim()==='Get started');if(text)text.textContent='Create account';}
+  const signinControl=map?.controls?.welcome?.find(control=>control.label==='Browse produce');
+  if(signinControl){signinControl.label='Sign in';signinControl.aim='signin';const node=document.querySelector('[data-open-pencil-node-id="'+signinControl.id+'"]');node?.setAttribute('aria-label','Sign in');const text=[...(node?.querySelectorAll('span')??[])].find(span=>span.textContent.trim()==='Browse produce');if(text)text.textContent='Sign in';}
   const market = map?.marketControls ? (${marketClient.toString()})(map,show) : null;
   window.agriOnboarding=next=>show(next);
   const fit=()=>{document.querySelector('main').style.zoom=Math.min(1,window.innerWidth/390);};
@@ -186,6 +207,11 @@ dialog button {background:#18543c;color:white;border:0;border-radius:12px;min-he
     if(node&&stagedArt[asset]){const img=document.createElement('img');img.alt='';img.src=stagedArt[asset];Object.assign(img.style,{display:'block',width:'100%',height:'100%',objectFit:'contain',objectPosition:'top'});node.replaceChildren(img);}
   }
   chooseLanguage(language);
+  const reviewScreen=new URLSearchParams(location.search).get('review');
+  const reviewScreens=['welcome','signin','language','preference','preference-1','preference-2','introduction','mobile','otp','business','pan','aadhaar','bank','review','pending','approved','correction'];
+  const resume=onboarding?.resume?.();
+  if(reviewScreens.includes(reviewScreen))show(reviewScreen,false,false);
+  else if(resume)show(resume,false,false);
 })();
 </script>
 </html>`;
