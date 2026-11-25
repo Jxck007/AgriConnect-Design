@@ -24,8 +24,7 @@ const result={};
 const entries={quantity:'100',rate:'48',query:'Mango',minimum:'100',name:'Alphonso mangoes',region:'Ratnagiri',stock:'500',ask:'55',notes:'Whole fruit · ventilated crates',amount:'600'};
 const special={
   'bid-detail':[['Review acceptance','acceptance'],['Send a counter quote','counter']],
-  'grower-bid':[['Review acceptance','acceptance'],['Send a counter quote','counter']],
-  'payment-status':[['Continue','@afterPayment']]
+  'grower-bid':[['Review acceptance','acceptance'],['Send a counter quote','counter']]
 };
 const keys=Object.keys(groups);
 let i=17;
@@ -60,7 +59,7 @@ for(const [group,items] of Object.entries(groups)){
    const item=instance(row,fieldMaster,label+' input');item.children[0].characters=options?.[0]??entries[field]??'';
   }
   const sample=samples[spec.dynamic]??[];
-  if(['acceptance','accepted','counterReview','terms','wallet','payment','paymentStatus'].includes(spec.dynamic)&&sample.length){
+  if(['acceptance','accepted','counterReview','terms'].includes(spec.dynamic)&&sample.length){
    const [label,detail,value]=sample[0];
    const card=auto(body,label,350,105,'VERTICAL',{bg:'selected',gap:'xs',padding:{Top:'md',Left:'base',Right:'base'}});
    corners(card);txt(card,label,'label','primary');txt(card,value||detail,'number','primary');if(value)txt(card,detail,'caption','secondary');

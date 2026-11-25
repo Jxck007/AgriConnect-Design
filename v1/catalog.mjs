@@ -9,7 +9,7 @@ export const parent={
  'listing-media':'listing-create','listing-review':'listing-media','listing-detail':'inventory','listing-edit':'listing-detail',
  incoming:'grower-home','grower-bid':'incoming',counter:'@bidBack','counter-review':'counter',
  acceptance:'@bidBack','deal-accepted':'history','contact-pending':'deal-accepted',contacts:'deal-accepted','deal-history':'history',
- plans:'subscription',subscription:'account',wallet:'account',recharge:'wallet',payu:'recharge','payment-status':'wallet',
+ plans:'subscription',subscription:'account','confirm-plan':'plans','payment-redirect':'confirm-plan','payment-processing':'payment-redirect','payment-success':'subscription','payment-failure':'payment-redirect','payment-pending':'subscription',
  profile:'account',notifications:'@home','language-settings':'account',help:'account'
 };
 export const samples={
@@ -34,10 +34,14 @@ export const samples={
  contacts:[['Business','Konkan Orchard Trading',''],['Phone','+91 ••••• •0105',''],['Business address','12 Market Lane, Ratnagiri','']],
  history:[['Alphonso mangoes','Accepted · 100 kg','₹5,000']],
  dealHistory:[['Alphonso mangoes','100 kg × ₹50/kg','₹5,000'],['Contact access','Unlocked','']],
- subscription:[['Connection allowance','First contact unlock included',''],['Subscription','Monthly or annual access','']],
- wallet:[['Available balance','₹600',''],['Wallet recharge','Debit or credit activity','+₹600']],
- payment:[['Wallet recharge','Total payable','₹600']],
- paymentStatus:[['Recharge','Wallet credited','₹600']],
+ subscription:[['Free allowance','One contact unlock per account',''],['Membership','Monthly or annual access','']],
+ plans:[['Monthly Membership','Billing period: Monthly','Price not configured'],['Annual Membership','Billing period: Annual','Price not configured']],
+ confirmPlan:[['Selected membership','Price not configured',''],['Billing terms','Not configured','']],
+ paymentRedirect:[['Payment provider','External provider handoff','Simulated']],
+ paymentProcessing:[['Payment status','Awaiting provider confirmation','']],
+ paymentSuccess:[['Membership','Activated after confirmed payment','']],
+ paymentFailure:[['Payment status','Unsuccessful','']],
+ paymentPending:[['Payment status','Confirmation outstanding','']],
  profile:[['Business','Konkan Orchard Trading',''],['Verification','Verified',''],['Bank account','Account ending •••• 0105','']],
  notifications:[['Counter quote received','Alphonso mangoes · ₹50/kg',''],['Bid received','Buyer 01 · ₹48/kg','']]
 };

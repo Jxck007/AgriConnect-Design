@@ -34,6 +34,19 @@ button.trade-row{cursor:pointer}
 .trade-lot.featured{grid-template-columns:1fr}.trade-lot.featured img{height:165px}
 .trade-amount-block{display:grid;gap:4px;padding:16px;background:var(--color-selected);border-radius:12px;text-align:left}
 .trade-amount-block>strong{font:750 32px/1.2 Manrope,sans-serif;color:var(--color-primary)}
+.plan-card{display:grid;gap:8px;width:100%;min-height:92px;padding:16px;border:1px solid var(--color-control);border-radius:16px;background:#fff;color:var(--color-text);text-align:left;font:16px/1.5 "Noto Sans",sans-serif;cursor:pointer}
+.plan-card strong{font:700 18px/1.35 Manrope,"Noto Sans",sans-serif}
+.plan-card b{font-size:14px;color:var(--color-secondary)}
+.plan-card.selected{border:2px solid var(--color-primary);background:var(--color-selected)}
+.plan-card:focus-visible{outline:3px solid #24558a;outline-offset:2px}
+.trade-body img.tavi-state{display:block;width:120px;height:120px;aspect-ratio:1;max-height:120px;object-fit:contain;align-self:center;margin:4px auto}
+.payment-result{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font:700 28px Manrope,sans-serif}
+.payment-result svg{width:27px;height:27px}
+.success-icon{background:var(--color-success-soft,#e5f0e8);color:var(--color-success)}
+.failure-icon{background:var(--color-error-soft);color:var(--color-error)}
+.payment-spinner{display:grid;place-items:center;width:44px;height:44px;border:4px solid var(--color-border);border-top-color:var(--color-primary);border-radius:50%;font-size:0;animation:payment-spin .8s linear infinite;align-self:center}
+@keyframes payment-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.payment-spinner{animation:none;border-top-color:var(--color-primary)}}
 .trade-error{color:var(--color-error);background:var(--color-error-soft);padding:12px;border-radius:8px;margin:0}
 .trade-shell button:focus-visible{outline:2px solid #24558a;outline-offset:2px}
 </style>

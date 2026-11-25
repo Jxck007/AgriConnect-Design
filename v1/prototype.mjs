@@ -61,6 +61,7 @@ input[aria-invalid=true] {outline:2px solid #a52a31;outline-offset:-2px}
 #action-sheet {width:min(390px,100vw);max-width:none;box-sizing:border-box;margin:0 auto;inset:auto 0 0;border-radius:24px 24px 0 0}
 .sheet-body {line-height:1.5}
 .sheet-body button,.sheet-actions button {margin:4px 0}
+.sheet-body .tavi-state{display:block;width:96px;height:96px;aspect-ratio:1;object-fit:contain;margin:4px auto}
 .sheet-body .file-choice,.sheet-actions .secondary {background:#fff;border:1px solid #77867b;color:#18543c}
 .document-paper {padding:16px;background:#e5f0e8;border-radius:12px}
 .faint-document {color:#77867b}

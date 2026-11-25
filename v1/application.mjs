@@ -4,13 +4,16 @@ export function mountApplication(map, model) {
   const store='agriconnect-v1';
   let s=model.fresh();
   try{const saved=JSON.parse(localStorage.getItem(store));if(saved?.lots)s=saved;}catch{}
+  // Legacy mock wallet payments cannot count as confirmed direct payments.
+  if('wallet'in s||'transactions'in s){s.subscription=null;delete s.plan;delete s.planEnds;delete s.payment;delete s.wallet;delete s.transactions;}
+  s.subscription??=null;
   const save=()=>{try{localStorage.setItem(store,JSON.stringify(s));}catch{}};
   const money=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
   const when=t=>new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(t)+' IST';
   const home=()=>s.role==='Grower'?'grower-home':'buyer-home';
   const index=()=>s.role==='Grower'?'inventory':'market';
   const bids=()=>s.role==='Grower'?'incoming':'active-bids';
-  let current=s.route, selectedLot=s.selectedLot??'M01', selected=s.selected??'', draft=s.draft??{}, pendingPlan=s.pendingPlan??'', returnAfterPlan=s.returnAfterPlan??'', paymentStatus=s.payment?.status??'', bankAttempts=s.bankAttempts??0, counterRate=0, growing=false, nextAfterAuth='', marketReview=false;
+  let current=s.route, selectedLot=s.selectedLot??'M01', selected=s.selected??'', draft=s.draft??{}, pendingPlan=s.pendingPlan??'', returnAfterPlan=s.returnAfterPlan??'', selectedPlan=s.selectedPlan??'', paymentTimer=null, counterRate=0, growing=false, nextAfterAuth='', marketReview=false;
   const l=()=>model.lot(s,selectedLot)??s.lots[0];
   const b=()=>model.get(s,selected);
   const d=()=>s.deals.find(item=>item.id===selected);
@@ -32,9 +35,10 @@ export function mountApplication(map, model) {
   function notify(copy,detail,target,id){
     s.alerts.unshift({copy,detail,target,id,at:Date.now()});save();
   }
-  function sheet(title,copy,actions){
+  function sheet(title,copy,actions,pose){
     modal.querySelector('h2').textContent=title;
-    modal.querySelector('.sheet-body').replaceChildren(make('p',copy));
+    const body=modal.querySelector('.sheet-body');body.replaceChildren(make('p',copy));
+    if(pose)body.append(mascot(pose,'TAVI membership illustration'));
     modal.querySelector('.sheet-actions').replaceChildren(...actions);
     if(!modal.open)modal.showModal();
   }
@@ -48,7 +52,7 @@ export function mountApplication(map, model) {
   }
   function go(target,record=true){
     if(!map.catalog[target])return;
-    current=target;Object.assign(s,{route:target,selected,selectedLot,draft,pendingPlan,returnAfterPlan});save();
+    current=target;Object.assign(s,{route:target,selected,selectedLot,draft,pendingPlan,returnAfterPlan,selectedPlan});save();
     if(record)history.pushState({trade:target},'');
     onboarding.hidden=true;shell.hidden=false;render();
     window.scrollTo(0,0);host.focus({preventScroll:true});
@@ -67,6 +71,13 @@ export function mountApplication(map, model) {
     return n;
   };
   const img=(which=0)=>{const n=new Image();n.src=map.photos[which];n.alt=which?'Tomatoes in market crates':'Mangoes displayed at market';return n;};
+  const mascot=(file,alt)=>{const n=new Image();n.src=map.mascots?.[file]??'assets/'+file;n.alt=alt;n.className='tavi-state';return n;};
+  const resultIcon=type=>{
+    const box=make('div',null,'payment-result '+type+'-icon');
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',type==='success'?'M5 12.5 10 17l9-10':'M12 7v6m0 4h.01');path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','2.5');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');svg.append(path);box.append(svg);return box;
+  };
+  const spinner=()=>{const n=make('div','','payment-spinner');n.setAttribute('role','status');n.setAttribute('aria-label','Payment processing');return n;};
   const amount=(label,value,detail)=>{const n=make('div',null,'trade-amount-block');n.append(make('span',label),make('strong',value),make('small',detail));return n;};
   function dynamic(key){
     const lot=l(), bid=b(), deal=d();
@@ -126,16 +137,79 @@ export function mountApplication(map, model) {
     if(key==='contacts')return deal?.unlocked?group(row('Business','Konkan Orchard Trading',''),row('Phone','+91 ••••• •0105',''),row('Business address','12 Market Lane, Ratnagiri','')):group(note('Contact details are still locked.'),button('View contact status','contact-pending'));
     if(key==='history')return s.deals.length?group(...[...s.deals].reverse().map(x=>row(model.lot(s,x.lot).name,x.quantity+' kg · '+when(x.at),money(x.quantity*x.rate),()=>{selected=x.id;selectedLot=x.lot;go('deal-history');}))):list('', 'Completed trades will appear here.');
     if(key==='subscription'){
-      const expired=s.plan&&Date.now()>=s.planEnds;
-      return group(amount('Plan status',s.plan?(expired?'Expired':s.plan+' active'):'No active plan',s.plan?'Access until '+when(s.planEnds):s.free?'One free contact unlock available':'Your first connection has been used'),button(expired?'Renew subscription':'Choose a plan','plans'),button('View past contacts','history'));
+      const expired=s.subscription?.expiresAt&&Date.now()>=s.subscription.expiresAt;
+      const label=s.subscription?(expired?'Expired':'Active'):s.free?'Free account · one contact unlock available':'Free account · contact unlock used';
+      const p=group(amount('Current membership',label,s.subscription?.plan??'No active membership'));
+      if(s.subscription?.billingPeriod)p.append(row('Billing period',s.subscription.billingPeriod,''));
+      if(s.subscription?.activatedAt)p.append(row('Activated',when(s.subscription.activatedAt),''));
+      if(s.subscription?.expiresAt)p.append(row(expired?'Expired':'Expires',when(s.subscription.expiresAt),''));
+      if(s.payment?.status==='pending')p.append(row('Payment status','Confirmation outstanding',''),button('Check Payment Status','@checkPayment'));
+      else if(s.payment?.status==='processing')p.append(row('Payment status','Processing',''),button('View Payment Status','payment-processing'));
+      else p.append(button(s.subscription?'View plans':'Choose a plan','plans'));
+      p.append(button('View past contacts','history'));
+      return p;
     }
-    if(key==='wallet')return group(amount('Available balance',money(s.wallet),'Subscription funds'),make('h2','Transactions'),...s.transactions.map(t=>row(t.label,when(t.at),(t.amount<0?'−':'+')+money(Math.abs(t.amount)))),s.transactions.length?null:note('No wallet transactions yet.'));
-    if(key==='payment')return group(amount('Wallet recharge',money(draft.paymentAmount??0),'Total payable'));
-    if(key==='paymentStatus'){
-      paymentStatus=s.payment?.status??paymentStatus;
-      if(paymentStatus==='processing')return group(note('Processing your recharge…'));
-      return group(amount('Recharge '+(paymentStatus==='success'?'successful':'unsuccessful'),money(draft.paymentAmount??0),paymentStatus==='success'?'Funds added to your wallet':'Your wallet balance is unchanged'),button(paymentStatus==='success'?'Continue':'Try again',paymentStatus==='success'?'@afterPayment':'payu','trade-primary'),button('View wallet','wallet'));
+    if(key==='plans'){
+      const p=list();
+      for(const plan of ['Monthly Membership','Annual Membership']){
+        const period=plan.startsWith('Monthly')?'Monthly':'Annual';
+        const card=button('',()=>{selectedPlan=plan;s.selectedPlan=plan;save();render();host.querySelector('[aria-pressed="true"]')?.focus();},'plan-card'+(selectedPlan===plan?' selected':''));
+        card.setAttribute('aria-pressed',String(selectedPlan===plan));
+        card.setAttribute('aria-label',plan+', '+period+' billing, price not configured');
+        card.append(make('strong',plan),make('span','Billing period · '+period),make('b','Price not configured'));
+        p.append(card);
+      }
+      p.append(make('h2','Membership includes'),note('Unlock additional trade contacts for this account.'));
+      return p;
     }
+    if(key==='confirmPlan')return group(
+      row('Selected membership',selectedPlan||pendingPlan||'Choose a plan',''),
+      row('Billing period',(selectedPlan||pendingPlan).startsWith('Annual')?'Annual':(selectedPlan||pendingPlan).startsWith('Monthly')?'Monthly':'Not selected',''),
+      amount('Total payable','To be confirmed','Price not configured'),
+      row('Billing terms','Not configured',''),
+      note('Price, expiry and renewal terms need confirmation before launch.')
+    );
+    if(key==='paymentRedirect'){
+      const p=group(row('Selected plan',pendingPlan||selectedPlan,'Price not configured'));
+      if(['processing','pending'].includes(s.payment?.status)){
+        p.append(note('A previous payment is awaiting confirmation. Do not start another payment.'));
+        p.append(button(s.payment.status==='pending'?'Check Payment Status':'View Payment Status',s.payment.status==='pending'?'@checkPayment':'payment-processing'));
+        p.append(button('Return to Account','@account'));
+        return p;
+      }
+      p.append(note('Continue to the external payment provider. This prototype simulates the provider response and does not take payment.'),
+        button('Simulate successful payment',()=>beginPayment('success')),
+        button('Simulate unsuccessful payment',()=>beginPayment('failure')),
+        button('Simulate pending confirmation',()=>beginPayment('pending')));
+      return p;
+    }
+    if(key==='paymentProcessing')return group(
+      spinner(),
+      row('Selected plan',s.payment?.plan||pendingPlan,'Price not configured'),
+      note('Please wait. Membership will activate only after payment success is confirmed.'),
+      mascot('tavi-payment-processing.png','TAVI waiting while payment is processed')
+    );
+    if(key==='paymentSuccess'){
+      const p=group(
+        resultIcon('success'),
+        row('Selected membership',s.subscription?.plan||pendingPlan,s.subscription?.billingPeriod||''),
+        row('Activated',s.subscription?.activatedAt?when(s.subscription.activatedAt):'Not available','')
+      );
+      if(s.subscription?.expiresAt)p.append(row('Expires',when(s.subscription.expiresAt),''));
+      p.append(mascot('tavi-payment-success.png','TAVI celebrating membership activation'));
+      return p;
+    }
+    if(key==='paymentFailure')return group(
+      resultIcon('failure'),
+      row('Payment status','Unsuccessful',s.payment?.plan||pendingPlan),
+      note(s.payment?.reason||'The payment provider did not confirm this transaction. Check with the provider if you see a charge.'),
+      mascot('tavi-payment-failure.png','TAVI holding an unsuccessful payment receipt')
+    );
+    if(key==='paymentPending')return group(
+      row('Payment status','Pending confirmation',s.payment?.plan||pendingPlan),
+      note('The provider has not returned a final status. We will not start another payment while this transaction is unresolved.'),
+      mascot('tavi-payment-pending.png','TAVI checking payment status')
+    );
     if(key==='profile')return group(row('Business',s.profile,''),row('Verification',s.verified?'Verified':'Verification required',''),row('Bank account','Account ending •••• 0105',''));
     if(key==='notifications')return s.alerts.length?group(...s.alerts.map(n=>row(n.copy,n.detail+' · '+when(n.at),'',()=>{if(n.id){const target=n.target==='@incoming'?(s.role==='Grower'?'grower-bid':'bid-detail'):n.target==='@counter'?(s.role==='Grower'?'grower-bid':'bid-detail'):n.target;chooseBid(n.id,target);}else go(n.target);} ))):list('', 'You’re up to date.');
     return list();
@@ -148,7 +222,6 @@ export function mountApplication(map, model) {
     if(key==='listing-create')return draft;
     if(key==='listing-edit')return l();
     if(key==='listing-media')return draft;
-    if(key==='recharge')return {amount:draft.paymentAmount??(pendingPlan.startsWith('Annual')?6000:600)};
     if(key==='language-settings')return {language:s.language};
     return {};
   }
@@ -179,14 +252,21 @@ export function mountApplication(map, model) {
     footer.hidden=!footer.children.length;
   }
   function finishPayment(){
-    if(s.payment?.status!=='processing')return;
-    setTimeout(()=>{
+    if(s.payment?.status!=='processing'||paymentTimer)return;
+    paymentTimer=setTimeout(()=>{
+      paymentTimer=null;
       if(s.payment?.status!=='processing')return;
-      if(s.payment.method==='Bank transfer'&&bankAttempts++===0)paymentStatus='failure';
-      else {model.credit(s,s.payment.value);paymentStatus='success';}
-      s.bankAttempts=bankAttempts;s.payment.status=paymentStatus;save();
-      if(current==='payment-status'&&!shell.hidden)render();
-    },Math.max(0,s.payment.due-Date.now()));
+      const result=model.completePayment(s);if(result==='success')pendingPlan='';
+      save();
+      const target={success:'payment-success',failure:'payment-failure',pending:'payment-pending'}[result];
+      if(target)go(target);
+    },Math.max(0,(s.payment.due??Date.now())-Date.now()));
+  }
+  function beginPayment(outcome){
+    const plan=pendingPlan||selectedPlan;
+    if(!['Monthly Membership','Annual Membership'].includes(plan))throw Error('Choose a membership plan first.');
+    pendingPlan=plan;model.startPayment(s,plan,outcome);
+    go('payment-processing');finishPayment();
   }
   function route(dest){
     try{
@@ -248,35 +328,46 @@ export function mountApplication(map, model) {
         if(requireVerified('acceptance'))return;
         if(!model.active(b())||b().by===s.role)throw Error('The offer is no longer actionable.');
         if(b().quantity>l().stock)throw Error('Available stock has changed. This quantity can no longer be accepted.');
-        if(!model.eligible(s)){returnAfterPlan='acceptance';return go('plans');}
         model.accept(s,b(),s.role);notify('Deal confirmed',l().name,'deal-history',b().id);return go('deal-accepted');
       }
       if(dest==='@unlock'){
         if(!d())throw Error('Choose a completed deal.');
+        if(!model.eligible(s)){
+          sheet('Membership required','Your one free contact unlock has been used. Membership is required to unlock additional trade contacts.',[
+            button('View Plans',()=>{returnAfterPlan='unlock';modal.close();go('plans');},'trade-primary'),
+            button('Dismiss',()=>modal.close())
+          ],'tavi-payment-processing.png');return;
+        }
         if(!model.unlock(s,d())){render();error('Confirmation is still being prepared. Check again shortly.');return;}
         notify('Contacts unlocked',l().name,'contacts',d().id);return go('contacts');
       }
-      if(dest==='@choosePlan'){
-        pendingPlan=v.plan;
-        const cost=v.plan.startsWith('Annual')?6000:600;
-        if(s.wallet<cost){draft.paymentAmount=cost-s.wallet;return go('recharge');}
-        return confirm('Activate '+v.plan.split(' · ')[0].toLowerCase()+' plan?',money(cost)+' will be deducted from your wallet.','Activate plan',()=>{
-          model.subscribe(s,pendingPlan);pendingPlan='';const target=returnAfterPlan||'subscription';returnAfterPlan='';go(target);
-        });
+      if(dest==='@confirmPlan'){
+        if(!['Monthly Membership','Annual Membership'].includes(selectedPlan))throw Error('Select a monthly or annual membership.');
+        pendingPlan=selectedPlan;return go('confirm-plan');
       }
-      if(dest==='@preparePayment'){
-        if(!Number.isFinite(+v.amount)||+v.amount<=0)throw Error('Enter a valid amount.');
-        draft.paymentAmount=+v.amount;return go('payu');
+      if(dest==='payment-redirect'){
+        if(!['Monthly Membership','Annual Membership'].includes(pendingPlan))throw Error('Choose and confirm a membership plan first.');
+        if(s.payment?.status==='processing'||s.payment?.status==='pending')throw Error('A payment is already awaiting confirmation.');
+        return go('payment-redirect');
       }
-      if(dest==='@pay'){
-        const value=draft.paymentAmount,method=v.payment;
-        if(!value)throw Error('Choose a recharge amount.');
-        if(s.payment?.status==='processing')return go('payment-status');
-        s.payment={status:'processing',method,value,due:Date.now()+1300};
-        paymentStatus='processing';go('payment-status');finishPayment();
-        return;
+      if(dest==='@retryPayment'){
+        if(s.payment?.status==='processing'||s.payment?.status==='pending')throw Error('The previous payment is unresolved. Check its status before retrying.');
+        pendingPlan=s.payment?.plan||selectedPlan;return go('payment-redirect');
       }
-      if(dest==='@afterPayment'){return go(pendingPlan?'plans':'wallet');}
+      if(dest==='@checkPayment'){
+        if(s.payment?.status!=='pending')throw Error('There is no pending payment to check.');
+        model.checkPayment(s);
+        save();go('payment-processing');finishPayment();return;
+      }
+      if(dest==='@account')return go('account');
+      if(dest==='@afterSubscription'){
+        if(s.payment?.status!=='success'||s.subscription?.status!=='active')throw Error('Membership activates only after confirmed payment.');
+        if(returnAfterPlan==='unlock'){
+          if(!d()||!model.unlock(s,d()))throw Error('The contact is not ready to unlock yet.');
+          returnAfterPlan='';notify('Contacts unlocked',l().name,'contacts',d().id);return go('contacts');
+        }
+        returnAfterPlan='';return go('subscription');
+      }
       if(dest==='@saveLanguage'){s.language=v.language;return go('account');}
       if(dest==='@verification'){return window.agriOnboarding(s.verified?'approved':'mobile');}
       if(dest==='@logout')return confirm('Sign out?','You can verify your mobile again to return to your account.','Sign out',()=>{s.verified=false;save();window.agriOnboarding('welcome');});
@@ -284,7 +375,7 @@ export function mountApplication(map, model) {
         return sheet('Help and support',({
           '@helpBids':'An offer expires 12 hours after it is placed. An open bid can be changed or withdrawn before a counter quote.',
           '@helpContacts':'After acceptance, the parties receive confirmation before contact details become available. Contacts stay in Trade history.',
-          '@helpWallet':'Your first contact unlock is included. Later connections use an account subscription funded from your wallet.'
+          '@helpMembership':'One contact unlock is included per account. Membership is required to unlock additional trade contacts.'
         })[dest],[button('Close',()=>modal.close())]);
       }
       if(dest==='counter'&&(!model.active(b())||b().by===s.role))throw Error('This quote cannot be countered.');
