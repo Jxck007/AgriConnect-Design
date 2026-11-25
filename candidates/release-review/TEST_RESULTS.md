@@ -15,7 +15,7 @@
 
 - `feedback-test-results.json` records the browser/version, viewport matrix, checks and screenshot list.
 - `screenshots/feedback/` contains the meaningful captures, including empty bid states, membership failure, sign-in, contact unlock, role switch, withdrawal and closed listing.
-- `screenshots/account/` contains the updated Account, verification, language and review-index captures, plus the Penpot `50-account` export. Compare `screenshots/feedback/account-390.png` (prior HTML capture), `screenshots/account/account-390.png` (updated HTML) and `screenshots/account/penpot-account-after.png` (updated Cloud design).
+- `screenshots/account/` contains the prior Account baseline (`account-390-before.png`), updated HTML Account/verification/language/review-index captures, and the Penpot `50-account` export (`penpot-account-after.png`).
 - `screenshots/tavi-before-after.jpg` compares the previous mascot treatment with the supplied transparent TAVI poses across onboarding, verification, membership and contact unlock.
 
 ## Unverified
