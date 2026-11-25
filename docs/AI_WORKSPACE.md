@@ -27,53 +27,65 @@ captures when possible.
 
 ## Supported transports
 
-The working primary transport is the OpenPencil CLI (`openpencil` 0.17.0),
-which connects to the running app through the discovered MCP socket. The
-Codex stdio bridge is configured as `open_pencil` and must be tested with an
-MCP `initialize` handshake before use. The local compatibility wrapper for the
-HTTP bridge must remain intact. If the integrated MCP client is unavailable,
-use the CLI and record the blocker; do not start a competing server.
-
-The current shared document is discovered dynamically with:
+OpenPencil CLI 0.17.0 is the primary live transport when the desktop app is
+running. Discover each open tab dynamically and explicitly target it:
 
 ```sh
 openpencil documents list --json
-openpencil tool call list_pages --document-id <discovered-id> --json --args '{}'
+openpencil pages --document-id <verified-cloud-tab-id> --json
+openpencil tree --document-id <verified-cloud-tab-id> --page-id <page-id>
 ```
 
-Do not use `openpencil documents save --path` for Cloud backup: v0.17.0
-repoints the active tab to the local snapshot. The guarded
-`scripts/snapshot-live.sh` fails closed until a non-repointing export operation
-is available. Restore a tab showing `AgriConnect-Master` from the desktop share
-room before future edits.
+Confirm the tab is Cloud-backed, identify its Cloud URL/document ID and
+workspace, and confirm its save state before editing. An empty tab list or
+disconnected bridge means live design work is blocked. Do not start the app,
+retry a disconnected MCP automatically, or fall back to offline FIG generation
+when the request requires Cloud publication. Use MCP only when already
+connected; pass document and page IDs explicitly there as well.
+
+CLI help in 0.17.0 exposes an `openpencil export` command with
+`--document-id`, but a live export and its effect on the active Cloud tab have
+not been verified. Test it on a disposable Cloud document before relying on it.
+Never use `openpencil documents save --path` on a shared Cloud tab: it repoints
+the tab to the local path. Until safe export is verified, use the editor's
+supported export flow or report the snapshot as unavailable.
 
 ## Review gates
 
-Every design change requires: live read, scoped edit, live lint, visual review,
-and a prototype regression run. Offline checks are repeatable with:
+Every design change requires: live read, scoped edit, confirmed remote save,
+visual review, and a prototype regression run. A real-time synchronization claim
+also requires a disposable test document, an independent authenticated Cloud
+client, a reverse edit, and persistence after reopening. Offline checks are
+repeatable with:
 
 ```sh
 ./scripts/qa-offline.sh
 ```
 
-Warnings are triaged, not hidden. Current live warnings are three 20×20 radio
-outlines inside larger language-choice rows; the row is interactive, but the
-indicator itself should be enlarged or padded in a future focused cleanup.
-Informational findings are grouped into layout structure, pixel rounding,
-default vector names, and hardcoded-but-token-matching colors.
+Warnings are triaged, not hidden. Historical lint counts and findings in older
+handoffs are not assumed to describe the current Cloud document until it has
+been identified and inspected.
 
 ## Collaboration and backups
 
 Never edit the live document concurrently with another OpenPencil share-room
-participant. Test synchronization only in a disposable document. Export a
-temporary reviewed snapshot for GitHub, validate it, commit on the current
-topic branch, and push without force. Never commit discovery files, tokens,
-credentials, or temporary backup directories.
+participant. GitHub is the private backup/source repository, not a design
+canvas. A Cloud-to-GitHub backup must read the verified Cloud document through
+the supported typed Cloud client or a verified non-repointing export, preserve
+remote revision metadata, deduplicate unchanged snapshots, and never write
+back to Cloud. Store any required access token only as a GitHub Actions secret;
+tokens can reach the holder's documents, versions, uploads, and Trash. Never
+commit discovery files, tokens, credentials, or temporary backup directories.
+
+Prototype integration is reviewed, not automatic: approved Cloud visuals are
+reflected through scoped HTML/source updates; approved functional changes are
+reflected in Cloud through incremental design edits. Do not claim arbitrary
+design-to-code synchronization.
 
 ## Unverified / blocked
 
-OpenPencil settings expose chat display, agent-step, preview, follow-agent,
-and design-check controls, but not named Design/Review/Vision assignment
-fields. Those assignments remain prompt-level configuration unless the desktop
-UI exposes additional fields. Browser-to-desktop Cloud parity also requires a
-visible browser/desktop session; CLI live synchronization is verified.
+The latest CLI document list returned no tabs and native OpenPencil MCP reported
+that the app was disconnected. The actual authenticated Cloud document,
+independent-client synchronization, remote persistence, safe live export, and
+Cloud-to-GitHub backup automation are not verified. Do not reuse older handoff
+claims as current evidence.

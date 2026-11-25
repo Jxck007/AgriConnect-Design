@@ -5,17 +5,34 @@ to human contributors and to coding agents (Hermes, Codex, etc.).
 
 ## Source of truth — live Cloud document first
 
-- The authoritative editable design is the shared **OpenPencil Cloud** document
-  (`AgriConnect-Master.fig`), edited live in the desktop editor / web app. Agents
-  edit that live document through the local MCP bridge, not by regenerating a
-  headless `.fig` file.
-- Never overwrite the live document from `design.js`, `build.mjs` or
-  `build-onboarding.mjs`. Generator scripts are **backup/prototype tooling only**;
-  their `.fig` outputs are snapshots, not the source of truth.
-- GitHub remains backup storage and the source of interactive prototype code.
-  Commit live-document exports there only as reviewed snapshots.
+- The authoritative collaborative design is the shared **OpenPencil Cloud**
+  master, not a local `.fig` file or GitHub snapshot. Identify its Cloud URL,
+  document ID, workspace, and open-tab ID at the start of every design task;
+  do not infer identity from a filename or a previously active tab.
+- Discover open tabs with `openpencil documents list --json`. Read and edit only
+  after confirming the target is Cloud-backed and explicitly pass its
+  `--document-id` (and `--page-id` where relevant). Use the live CLI bridge first
+  and a connected OpenPencil MCP only when it is working. Never rely on an
+  implicit current-document target for an edit.
+- If discovery returns no document, MCP says the app is disconnected, or the
+  bridge cannot reach the running app, stop live-design work and report that it
+  is unpublished. Do not silently switch to generating or editing a local FIG
+  when the task requires a live Cloud change. Continue independent application
+  source work only when requested and keep it separate from design edits.
+- Preserve unrelated collaborator changes. Inspect the target page and relevant
+  nodes first; make scoped incremental edits; never replace the whole Cloud
+  document with a generated file. Do not edit while another participant is
+  making changes in the same share room.
+- Verify a change was saved to Cloud before calling it complete. For a claim of
+  real-time collaboration, also verify it from an independently opened
+  authenticated Cloud client and verify the reverse direction. Record the
+  document URL/ID and evidence. A local editor tab or successful local save is
+  not proof of remote persistence.
+- GitHub holds application source and reviewed, versioned Cloud snapshots; it is
+  not a competing design canvas. Use offline FIGs only for testing, recovery,
+  and reviewed backup. Never use them as an automatic Cloud overwrite source.
 
-## Legacy generator source (backup tooling)
+## Legacy generator source (offline tooling)
 
 - **`design.js` is the legacy design source.** It generates `AgriConnect.fig`,
   `previews/*.png` and `Prototype.html` via `node build.mjs`.
@@ -27,11 +44,14 @@ to human contributors and to coding agents (Hermes, Codex, etc.).
 ## Workflow
 
 1. `git checkout -b <topic>` before any change. Never commit straight to `main`.
-2. Rebuild with `node build.mjs`; check `git status` shows only intended files.
-3. Inspect before committing:
-   - `openpencil info AgriConnect.fig` / `openpencil tree AgriConnect.fig`
-   - `openpencil lint AgriConnect.fig` — fix new issues you introduced
-   - open `public/index.html` in a browser and click through all five screens
+2. For a design request, discover and inspect the Cloud document before editing;
+   use offline generators only when the task explicitly calls for an offline
+   prototype or recovery artifact.
+3. For an approved Cloud snapshot, use a non-repointing export to a versioned
+   path and verify its remote revision first. `openpencil documents save
+   --path` can repoint the active tab; never use it as a Cloud backup method.
+   Do not claim a snapshot is current unless it came from the verified Cloud
+   document.
 4. Commit messages explain *why*, reference the screen/flow when relevant.
 5. Push and open a PR. No force pushes, no `--no-verify`, no direct pushes to
    `main`. Destructive git needs explicit human approval.
