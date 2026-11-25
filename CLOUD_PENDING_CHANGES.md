@@ -1,63 +1,25 @@
-# Cloud pending changes — buyer experience
+# Penpot changes pending reconciliation
 
-Status: prototype-side implementation prepared and tested; not published to Cloud. Both shared Cloud documents remain unchanged. The latest user feedback explicitly excludes Cloud writes until collaboration is healthy.
+Status: HTML prototype updates are implemented and browser-tested; they are **not published to Penpot**. Penpot Cloud remains authoritative. The required MCP preflight returned “No Penpot instance connected for user token,” so no Penpot pages were read or edited, and no local FIG was used as a substitute.
 
-## Collaborator design references
+## Product changes to reconcile in Penpot
 
-Read-only MCP review of the newer Cloud document, `AgriConnect-Editable-098dcf2`, page `02 · Buyer` (`1091853821:205`), linked at [OpenPencil Cloud](https://cloud.openpencil.dev/documents/10c6bf56-5644-4d2e-9bdf-a8f90bb67a54). The references retain the Harvest Ledger identity and add a consistent buyer header across marketplace, search, lot detail, competition, bid entry/review, active bids, bid detail, and bid edit.
+| HTML routes | Implemented behavior | Visual integration status |
+| --- | --- | --- |
+| `welcome`, `signin`, onboarding routes | Welcome retains Get Started and Sign In; selected preference remains after OTP; combined identity, verification recovery, and review submission are retained. | Pending comparison with the current Penpot onboarding pages. |
+| `buyer-home`, `market`, `search`, listing and bid routes | Buyer Home marketplace entry; active bids empty state; recipient decline confirmation; withdrawal confirmation and success. | Existing collaborator buyer layouts must be compared before editing. No duplicate frame removed. |
+| `incoming`, `grower-bid`, `listing-detail`, `listing-edit` | Helpful incoming and negotiation empty states; decline confirmation; remaining-stock and Open/Closed editing; Closed and Sold out states retain bid history. | Pending comparison with current Penpot Grower pages. |
+| `contact-pending`, `contacts`, `subscription`, `history` | One free unlock per account; monthly/annual gate only at an eligible contact; simulated direct checkout, inline retry and resumed unlock; unlocked phone with Copy and Call. | Pending comparison with current Penpot Trade and Monetization pages. Prices remain unset. |
+| `account`, `role-switch`, `profile` | Dedicated role-switch screen; shared account state; sign-out confirmation and inline verification recovery. | Pending comparison with current Penpot Account pages. |
 
-Referenced frame pairs observed on that page:
+## Verification
 
-| Flow | Existing frame | Newer frame |
-|---|---:|---:|
-| Buyer home | `0:1008` | `1091853821:206` |
-| Marketplace | `0:1049` | `1091853821:249` |
-| Search | `0:1089` | `1091853821:305` |
-| Lot details | `0:1115` | `1091853821:341` |
-| Competition | `0:1151` | `1091853821:381` |
-| Place bid | `0:1189` | `1091853821:421` |
-| Bid review | `0:1223` | `1091853821:461` |
-| Active bids | `0:1252` | `1091853821:494` |
-| Bid details | `0:1278` | `1091853821:536` |
-| Edit bid | `0:1315` | `1091853821:577` |
+- Release candidate: `candidates/release-review/Prototype.html`; review index: `candidates/release-review/Review-index.html`.
+- Playwright 1.64.0 and Hermes Chromium 1248: 34 routes at 360×800, 390×844 and 430×932; short 360×560 focus checks; OTP, upload recovery, identity correction, monthly/annual payment retry, contact unlock, call/copy, decline, withdrawal, role switching, sign-out, empty states and stock updates passed.
+- Results: `candidates/release-review/feedback-test-results.json` and `candidates/release-review/TEST_RESULTS.md`.
+- Captures: `candidates/release-review/screenshots/feedback/` (market, empty bid states, sign-in, verification upload, membership failure/retry, contact unlock, role switch and closed listing).
+- Browser checks found no uncaught exceptions. Screen changes and interaction behavior are implemented only in the HTML candidate and source code.
 
-The paired frames are overlapping/duplicate design sets. They were kept intact; no frame was deleted, moved, or edited. Purchase history and deal history exist in the prototype but are not represented in this buyer-page reference set. Reconcile those screens with the collaborator before any Cloud edit.
+## Preservation boundary
 
-## Prototype implementation
-
-Source of changes: `v1/application.mjs` and `v1/app-shell.mjs`; built candidate: `candidates/release-review/Prototype.html`.
-
-Affected routes: `buyer-home`, `market`, `search`, `lot-details`, `competition`, `place-bid`, `bid-review`, `active-bids`, `bid-detail`, `bid-edit`, `history`, and `deal-history`.
-
-- Preserved the existing buyer route inventory, sample listings, bid/counter values, expiry and verification rules.
-- Old saved sessions now receive default search filters when missing.
-- Minimum available stock rejects negative and non-finite values; its numeric input advertises `min=0`.
-- Empty market results, active bids and trade history have direct recovery actions; missing bid/deal selections return to their relevant lists.
-- Candidate HTML was regenerated from the existing source and map. Onboarding and FIG files were not touched.
-
-## Current feedback batch: authentication and subscription-only model
-
-This pass is based on commit `290e2b8`. It changes the interactive prototype source and deploy-only review packaging; it does not edit the editable FIG, either Cloud document, or pre-existing modified FIG snapshots.
-
-- Added a dedicated returning-user Sign In entry that reuses mobile OTP; successful verified users go directly to the Buyer home. Create Account remains separate. Incomplete drafts resume their saved verification stage, including entered values and uploaded-document metadata.
-- Moved verification reasons and update actions into the PAN and bank sections. Upload cancel/retry keeps the previous attachment selected and reports cancellation on the visible combined identity screen.
-- Removed wallet routes, balances, recharge, payment failure/history pages and wallet navigation from the prototype. One free contact unlock is shared across roles; subsequent unlock is gated only at contact reveal. Monthly membership is simulated directly, payment failure is inline with retry, and a successful retry resumes the pending contact unlock. Previously unlocked contacts remain available and the trade model does not debit stock for contact access.
-- Added confirmation and completion feedback for eligible bid withdrawal; added account role switching and confirmed sign-out within Account; improved the incoming-bid empty state with Manage Listings and Add Produce recovery actions.
-- The review index now has 48 customer screen links and five review-state links. Direct onboarding deep links open the selected state even if a draft exists; ordinary prototype visits still resume an incomplete draft.
-- The deploy-only package contains the self-contained HTML, review index, mobile screenshots and test summary. It excludes source, FIG files, internal docs and credentials. `.github/workflows/deploy-private-review.yml` is prepared for `codex/agriconnect-completion` and hard-fails unless the server-side Access gate and scoped Pages deployment credentials are configured. Cloudflare project/Access setup and deployment remain pending; the Pages URLs are not yet available.
-
-## Verification and screenshots
-
-- Passed `node v1/test.mjs`; route, expiry, role, edit, withdrawal, counter, stock and contact/subscription assertions pass with wallet behavior removed.
-- Passed JavaScript syntax checks and the Playwright 1.64.0 suite using Hermes Chromium 1248 after a narrow sandbox approval for the browser process.
-- All 33 customer-facing app routes passed at `360×800`, `390×844` and `430×932` for page titles, no horizontal overflow, accessible names on visible controls and minimum 44 px touch targets. Short viewport `360×560` focus checks passed for Sign In, OTP, personal details, PAN, bank and review.
-- Interaction passes: returning-user OTP; Create Account and incomplete bank verification resume; PAN correction retaining values; cancel/retain/retry Aadhaar upload; shared free allowance, membership payment failure/retry and resumed unlock; bid withdrawal dialog/success; role switch preserving verified state; sign-out confirmation; incoming-bid empty state recovery; zero browser exceptions.
-- Current screenshots: `candidates/release-review/screenshots/feedback/market-390.png`, `incoming-390.png`, `account-390.png`, `subscription-390.png`, `history-390.png`, `signin-390.png`, `upload-recovery-390.png`, `free-contact-unlocked-390.png`, `membership-payment-failure-390.png`, and `bid-withdrawn-390.png`. Machine-readable results: `candidates/release-review/feedback-test-results.json`.
-
-## Reconciliation boundary
-
-The ten buyer screen pairs above remain overlapping collaborator and prototype flows. This feedback pass also touches shared product behavior across onboarding, grower incoming bids, trade contact reveal and Account. Keep both buyer frame sets untouched until the collaborator compares the browser changes against the referenced frames. No new FIG collection is created. Final subscription pricing and eligibility beyond the already documented contact unlock rule remain intentionally unspecified.
-
-## Reconciliation boundary
-
-All listed prototype routes overlap the collaborator's buyer work at the product-flow level. This change only addresses HTML behavior; Cloud nodes are unchanged. When collaboration is stable, compare these routes against the listed buyer frames and propose incremental Cloud edits, preserving both frame sets until the collaborator resolves their duplicates. No design-to-code synchronization or Cloud publication is implied.
+The authoritative Penpot file and collaborator pages remain untouched. Do not copy, delete or consolidate live Penpot frames until connected MCP confirms the canonical file and the affected page scope is coordinated. The previous OpenPencil buyer frame references in Git history are recovery-only context and are not current Penpot design evidence. No FIG or disconnected design collection was generated by this pass.

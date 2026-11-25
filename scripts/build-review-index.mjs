@@ -1,7 +1,9 @@
 import {writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {groups} from '../v1/catalog.mjs';
 
-const target=new URL('../candidates/release-review/Review-index.html',import.meta.url);
+const target=resolve(process.argv[2]??fileURLToPath(new URL('../candidates/release-review/Review-index.html',import.meta.url)));
 const onboarding={
   welcome:'Welcome',signin:'Sign in',language:'Language',preference:'Trading preference',introduction:'How trading works',
   mobile:'Verify your mobile',otp:'Enter verification code',business:'Personal details',pan:'Identity verification · PAN and Aadhaar',
@@ -13,6 +15,9 @@ for(const [group,routes] of Object.entries(groups))pages[group]=Object.fromEntri
 const states={
   'incoming-empty':['Incoming bids · Empty','incoming-empty'],
   'active-bids-empty':['Active bids · Empty','active-bids-empty'],
+  'grower-negotiations-empty':['Grower negotiations · Empty','grower-negotiations-empty'],
+  'sold-out-listing':['Grower listing · Sold out','sold-out-listing'],
+  'closed-listing':['Grower listing · Closed','closed-listing'],
   'market-empty':['Marketplace · No results','market-empty'],
   'history-empty':['Trade history · Empty','history-empty'],
   'bid-detail-open':['Bid details · Withdrawal eligible','bid-detail-open']
@@ -30,4 +35,4 @@ const initial=new URLSearchParams(location.search).get('screen')||'welcome';open
 links.addEventListener('click',event=>{const a=event.target.closest('[data-screen]');if(!a)return;event.preventDefault();open(a.dataset.screen,true)});
 </script></html>`;
 writeFileSync(target,html);
-console.log(`Built ${target.pathname} with ${Object.values(pages).reduce((n,group)=>n+Object.keys(group).length,0)} screens and ${Object.keys(states).length} review states.`);
+console.log(`Built ${target} with ${Object.values(pages).reduce((n,group)=>n+Object.keys(group).length,0)} screens and ${Object.keys(states).length} review states.`);

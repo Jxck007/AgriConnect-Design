@@ -1,11 +1,20 @@
 # Test results
 
-- Playwright: 38 trading routes × 3 viewports and 14 onboarding routes × 3 viewports. The matrix checked visible control names, visible control bounds, horizontal overflow and uncaught page errors: 156 checks, zero reported failures. Screens use seeded demo state. `results.json` and `onboarding-results.json` give per-screen results.
-- Targeted keyboard checks: language arrow selection and focus, trading-preference arrow selection, focus after onboarding navigation. Tamil and Hindi language-choice labels were checked for bounds at all three sizes. This does not test translated app screens.
-- Functional browser checks: OTP wrong code, autofill, expiry and resend; document upload cancel/retry and preservation on replacement cancel; buyer bid, grower counter, reload of counter review, buyer acceptance, contact unlock, recharge and subscription activation. Browser page errors: none on this journey.
-- `./scripts/qa-offline.sh`: passed; legacy snapshot lint 262 findings, no errors. Integrated FIG lint: 1,164 findings, nine warnings and no errors. See `docs/LINT_TRIAGE.md` for categories and limitations.
-- Captures are in `Screenshots.zip`; `Contact-sheet.png` shows the 390 px captures. These automated checks and a contact-sheet inspection do not establish full visual, contrast, screen-reader or recovery-state coverage.
+## Verified for the current HTML candidate
 
-## Simplified onboarding pass
+- `./scripts/qa-offline.sh` passed. Model assertions cover routes, expiry, role rules, editing, withdrawal, decline, counters, remaining stock, the shared free contact allowance, monthly/annual membership and retained contacts. Legacy offline snapshot lint reported 262 findings and zero errors; this does not certify the Penpot file.
+- Playwright 1.64.0 with the preinstalled Hermes Chromium 1248 passed 34 trading/account routes at 360×800, 390×844 and 430×932. Checks cover page title, accessible control names and sizes, no horizontal overflow and no uncaught browser errors.
+- Functional browser journeys passed for returning-user OTP sign-in, incomplete verification resume, upload cancel/retry, PAN correction retention, simulated annual and monthly checkout with inline failure/retry, shared free allowance, resumed contact unlock, phone copy/call actions, bid withdrawal confirmation, role switching, sign-out confirmation, empty states, decline confirmation for both roles and closed/sold-out stock updates preserving competing bids.
+- OTP, PAN, bank and review forms passed focus-visibility checks at 360×560. One staged attachment, identity fields and existing verification data were preserved in targeted recovery checks.
+- Wallet, recharge, top-up and wallet-balance UI/copy were absent from the generated interactive HTML.
 
-The complete normal onboarding journey passed at 360×800, 390×844, 430×932 and 360×600, including wrong/valid input, OTP, preference selection, combined identity upload, Back navigation, bank, review, submission and approval. Targeted checks passed for OTP expiry/resend, upload cancellation, correction and replacement, choice-control keyboard selection and focus. The 52 review-index links were checked against their intended views. Existing trading, contact unlock and subscription regression passed. Existing screen captures and contact sheet remain from the earlier review baseline.
+## Artifacts
+
+- `feedback-test-results.json` records the browser/version, viewport matrix, checks and screenshot list.
+- `screenshots/feedback/` contains the meaningful captures, including empty bid states, membership failure, sign-in, contact unlock, role switch, withdrawal and closed listing.
+
+## Unverified
+
+- The Penpot connected-instance preflight did not succeed, so the 13-page migration visual spot-check and any shared design edits were not performed. No Penpot page was modified.
+- Tailscale Serve URLs were not verified from this workspace. The existing review bundle files were updated, but remote serving and the stable phone URLs remain unconfirmed.
+- Simulated OTP, files and payment are prototype behavior only. No real authentication, verification, payment, notification delivery or backend stock concurrency is implemented.

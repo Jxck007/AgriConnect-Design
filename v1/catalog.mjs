@@ -10,7 +10,7 @@ export const parent={
  incoming:'grower-home','grower-bid':'incoming',counter:'@bidBack','counter-review':'counter',
  acceptance:'@bidBack','deal-accepted':'history','contact-pending':'deal-accepted',contacts:'deal-accepted','deal-history':'history',
  subscription:'account',
- profile:'account',notifications:'@home','language-settings':'account',help:'account'
+ 'role-switch':'account',profile:'account',notifications:'@home','language-settings':'account',help:'account'
 };
 export const samples={
  market:[['Alphonso mangoes','Ratnagiri · 500 kg available','₹55/kg'],['Nashik tomatoes','Nashik · 800 kg available','₹22/kg']],

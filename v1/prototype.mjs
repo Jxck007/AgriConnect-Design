@@ -109,8 +109,6 @@ dialog button {background:#18543c;color:white;border:0;border-radius:12px;min-he
   const activePreference = () => map?.selectionTargets[goal]??(goal ? 'preference-'+goal : 'preference');
   let active='welcome';
   const onboarding = map?.service ? (${onboardingClient.toString()})(map,show,()=>active,()=>({goal,language})) : null;
-  const createControl=map?.controls?.welcome?.find(control=>control.label==='Get started');
-  if(createControl){createControl.label='Create account';const node=document.querySelector('[data-open-pencil-node-id="'+createControl.id+'"]');node?.setAttribute('aria-label','Create account');const text=[...(node?.querySelectorAll('span')??[])].find(span=>span.textContent.trim()==='Get started');if(text)text.textContent='Create account';}
   const signinControl=map?.controls?.welcome?.find(control=>control.label==='Browse produce');
   if(signinControl){signinControl.label='Sign in';signinControl.aim='signin';const node=document.querySelector('[data-open-pencil-node-id="'+signinControl.id+'"]');node?.setAttribute('aria-label','Sign in');const text=[...(node?.querySelectorAll('span')??[])].find(span=>span.textContent.trim()==='Browse produce');if(text)text.textContent='Sign in';}
   const market = map?.marketControls ? (${marketClient.toString()})(map,show) : null;

@@ -4,28 +4,29 @@ export function mountApplication(map, model) {
   const store='agriconnect-v1';
   let s=model.fresh();
   try{const saved=JSON.parse(localStorage.getItem(store));if(saved?.lots)s=saved;}catch{}
-  for(const key of ['wallet','recharge','payu','payment-status','plans'])delete map.catalog[key];
-  for(const key of ['plans','wallet','recharge','payu','payment-status'])delete map.parent[key];
-  map.catalog.subscription={title:'Monthly membership',copy:'Membership access is shared across Buyer and Grower modes.',dynamic:'subscription'};
-  if(map.catalog.account){map.catalog.account.copy='Manage your business profile and shared access.';map.catalog.account.dynamic='account';map.catalog.account.items=(map.catalog.account.items??[]).filter(item=>!['wallet','plans'].includes(item[2]));}
-  if(map.catalog.help)map.catalog.help.items=(map.catalog.help.items??[]).map(item=>String(item[0]).toLowerCase().includes('wallet')?['Monthly membership','Understand contact access and monthly membership','@helpSubscription']:item);
-  if(s.route==='plans'||['wallet','recharge','payu','payment-status'].includes(s.route))s.route='account';
-  delete s.wallet;delete s.transactions;delete s.payment;delete s.bankAttempts;
+  if(!map.catalog[s.route])s.route='account';
   s.subscriptionPayment={status:'idle',attempts:0,...(s.subscriptionPayment??{})};
+  s.selectedPlan??='Monthly';
   s.filters={query:'',category:'All produce',minimum:0,...(s.filters??{})};
   const reviewKey=new URLSearchParams(location.search).get('review');
+  let reviewGrowerEmpty=false;
   if(reviewKey){
     const onboardingKeys=new Set(['welcome','signin','language','preference','introduction','mobile','otp','business','pan','aadhaar','bank','review','pending','approved','correction']);
     if(onboardingKeys.has(reviewKey)){
       s=model.fresh();s.returning=reviewKey==='signin';s.route='buyer-home';
     }else{
-      const emptySuffix=reviewKey.endsWith('-empty'),openBidVariant=reviewKey==='bid-detail-open',route=openBidVariant?'bid-detail':emptySuffix?reviewKey.slice(0,-6):reviewKey;
+      const growerNegotiationsEmpty=reviewKey==='grower-negotiations-empty';
+      const closedListing=reviewKey==='closed-listing',soldOutListing=reviewKey==='sold-out-listing';
+      const emptySuffix=reviewKey.endsWith('-empty'),openBidVariant=reviewKey==='bid-detail-open',route=openBidVariant?'bid-detail':growerNegotiationsEmpty?'incoming':closedListing||soldOutListing?'listing-detail':emptySuffix?reviewKey.slice(0,-6):reviewKey;
       if(map.catalog[route]){
         s=model.fresh();s.verified=true;s.returning=true;s.route=route;
         const growerRoute=['grower-home','inventory','listing-create','listing-media','listing-review','listing-detail','listing-edit','incoming','grower-bid','counter','counter-review'].includes(route);
-        s.role=growerRoute?'Grower':'Buyer';
-        if(emptySuffix){if(route==='incoming')s.bids=[];if(route==='history')s.deals=[];if(route==='market')s.filters={query:'dragonfruit',category:'All produce',minimum:0};}
-        else if(route==='active-bids'||route==='bid-edit'){
+        s.role=(growerRoute||growerNegotiationsEmpty||closedListing||soldOutListing)?'Grower':'Buyer';
+        if(emptySuffix){if(route==='incoming'||route==='active-bids')s.bids=[];if(route==='history')s.deals=[];if(route==='market')s.filters={query:'dragonfruit',category:'All produce',minimum:0};}
+        if(growerNegotiationsEmpty){s.bids=[];reviewGrowerEmpty=true;}
+        if(closedListing)s.lots[0].status='closed';
+        if(soldOutListing)s.lots[0].stock=0;
+        else if(!emptySuffix&&(route==='active-bids'||route==='bid-edit')){
           const bid=model.bid(s,'M01',100,48);bid.number='01';s.selected=bid.id;
         }else if(['bid-detail','acceptance','counter','counter-review','grower-bid'].includes(route)){
           const bid=model.bid(s,'M01',100,48);bid.number='01';
@@ -47,11 +48,12 @@ export function mountApplication(map, model) {
   const home=()=>s.role==='Grower'?'grower-home':'buyer-home';
   const index=()=>s.role==='Grower'?'inventory':'market';
   const bids=()=>s.role==='Grower'?'incoming':'active-bids';
-  let current=s.route, selectedLot=s.selectedLot??'M01', selected=s.selected??'', draft=s.draft??{}, returnAfterUnlock=s.returnAfterUnlock??'', counterRate=s.counterRate??0, growing=false, nextAfterAuth='', marketReview=false;
+  let current=s.route, selectedLot=s.selectedLot??'M01', selected=s.selected??'', draft=s.draft??{}, returnAfterUnlock=s.returnAfterUnlock??'', counterRate=s.counterRate??0, growing=reviewGrowerEmpty, nextAfterAuth='', marketReview=false;
   const l=()=>model.lot(s,selectedLot)??s.lots[0];
   const b=()=>model.get(s,selected);
   const d=()=>s.deals.find(item=>item.id===selected);
-  const status=bid=>!model.active(bid)&&['open','countered'].includes(bid.status)?'Expired':({open:'Open',countered:'Counter quote',accepted:'Accepted',withdrawn:'Withdrawn'})[bid.status];
+  const status=bid=>!model.active(bid)&&['open','countered'].includes(bid.status)?'Expired':({open:'Open',countered:'Counter quote',accepted:'Accepted',withdrawn:'Withdrawn',declined:'Declined'})[bid.status];
+  const lotStatus=lot=>lot.stock<=0?'Sold out':lot.status==='closed'?'Closed':'Open';
   const make=(tag,copy,classes)=>Object.assign(document.createElement(tag),{textContent:copy??'',className:classes??''});
   function button(copy,to,cls='trade-secondary'){
     const n=make('button',copy,cls);n.type='button';
@@ -116,17 +118,17 @@ export function mountApplication(map, model) {
     const list=(title,empty,recovery)=>{const p=make('div',null,'trade-list');if(title)p.append(make('h2',title));if(empty){const box=make('div',null,'trade-empty');const icon=make('span','◇','trade-empty-icon');icon.setAttribute('aria-hidden','true');box.append(icon,make('h2',key==='notifications'?'No notifications yet':'Nothing here yet'),make('p',empty));for(const [label,target] of recovery??[])box.append(button(label,target,'trade-primary'));p.append(box);}return p;};
     const group=(...children)=>{const p=list();p.append(...children.filter(Boolean));return p;};
     const term=(item)=>amount('Agreed value',money(item.quantity*item.rate),item.quantity+' kg × '+money(item.rate)+'/kg');
-    const stock=()=>row('Available stock',lot.region,lot.stock+' kg');
+    const stock=()=>group(row('Available stock',lot.region,lot.stock+' kg remaining'),row('Listing status',lotStatus(lot),''));
     const bidRow=(v,target)=>row('Buyer '+v.number,v.quantity+' kg · '+status(v),money(v.rate)+'/kg',target?()=>chooseBid(v.id,target):null);
     const note=t=>make('p',t,'trade-note');
     if(key==='market'||key==='inventory'){
       const f=s.filters;
-      const lots=key==='inventory'?s.lots:s.lots.filter(x=>x.stock>0&&(!f.query||[x.name,x.region].join(' ').toLowerCase().includes(f.query.toLowerCase()))&&x.stock>=f.minimum&&(f.category==='All produce'||(f.category==='Vegetables')===Boolean(x.photo)));
+      const lots=key==='inventory'?s.lots:s.lots.filter(x=>x.status!=='closed'&&x.stock>0&&(!f.query||[x.name,x.region].join(' ').toLowerCase().includes(f.query.toLowerCase()))&&x.stock>=f.minimum&&(f.category==='All produce'||(f.category==='Vegetables')===Boolean(x.photo)));
       const empty=lots.length?'':key==='market'?'No lots match these filters. Adjust your search or minimum stock.':'No available lots yet.';
       const p=list(key==='inventory'?'Available lots':'Produce lots',empty,key==='market'&&!lots.length?[['Edit search and filters','search']]:null);
       for(const [i,v] of lots.entries()){
         const card=make('button',null,i===0?'trade-lot featured':'trade-lot');card.type='button';
-        card.append(img(v.photo),row(v.name,v.region+' · '+v.stock+' kg',money(v.ask)+'/kg'));
+        card.append(img(v.photo),row(v.name,v.region+' · '+v.stock+' kg · '+lotStatus(v),money(v.ask)+'/kg'));
         card.onclick=()=>{selectedLot=v.id;go(key==='inventory'?'listing-detail':'lot-details');};p.append(card);
       }
       return p;
@@ -137,7 +139,8 @@ export function mountApplication(map, model) {
     if(key==='terms'||key==='counterReview')return group(term(key==='terms'?draft:{quantity:bid?.quantity??100,rate:counterRate}),row('Offer expiry',key==='terms'?'12 hours from sending':when(bid.at+model.expiry),''));
     if(key==='buyerBids'||key==='growerBids'){
       const views=s.bids.filter(v=>(key!=='buyerBids'||v.number==='01')&&(!growing||v.status==='countered')).sort((a,b)=>key==='buyerBids'?b.at-a.at:b.rate-a.rate);
-      return views.length?group(...views.map(v=>key==='buyerBids'?row(model.lot(s,v.lot).name,v.quantity+' kg · '+status(v),money(v.rate)+'/kg',()=>chooseBid(v.id,'bid-detail')):bidRow(v,'grower-bid'))):list('',key==='buyerBids'?'Your bids and counter-offers will appear here.':'No bids have arrived for your produce yet. Keep your listings up to date or add produce to reach more buyers.',key==='buyerBids'?[['Browse produce','market']]:[['Manage listings','inventory'],['Add produce','listing-create']]);
+      const emptyCopy=key==='buyerBids'?'Your bids and counter-offers will appear here.':growing?'No active counter-offers yet. New replies will appear here.':'No bids have arrived for your produce yet. Keep your listings up to date or add produce to reach more buyers.';
+      return views.length?group(...views.map(v=>key==='buyerBids'?row(model.lot(s,v.lot).name,v.quantity+' kg · '+status(v),money(v.rate)+'/kg',()=>chooseBid(v.id,'bid-detail')):bidRow(v,'grower-bid'))):list('',emptyCopy,key==='buyerBids'?[['Browse produce','market']]:[['Manage listings','inventory'],['Add produce','listing-create']]);
     }
     if(key==='bidDetail'||key==='growerBid'){
       if(!bid)return list('', 'Choose a bid to review.', [['View active bids','active-bids']]);
@@ -147,7 +150,11 @@ export function mountApplication(map, model) {
         p.append(make('h2','Quote history'));
         for(const q of bid.history.slice().reverse())p.append(row(q.by+' quote',when(q.at),money(q.rate)+'/kg'));
       }
-      if(model.active(bid)&&bid.by!==s.role){p.append(button('Review acceptance','acceptance','trade-primary'),button('Send a counter quote','counter'));}
+      const bidLot=model.lot(s,bid.lot);
+      if(model.active(bid)&&bid.by!==s.role){
+        if(bidLot&&lotStatus(bidLot)==='Open')p.append(button('Review acceptance','acceptance','trade-primary'),button('Send a counter quote','counter'),button('Decline offer','@decline'));
+        else p.append(note('This lot is '+lotStatus(bidLot).toLowerCase()+'. Existing bid and counter history is preserved.'));
+      }
       if(model.active(bid)&&bid.status==='open'&&s.role==='Buyer'&&bid.number==='01'){p.append(button('Edit bid','bid-edit'),button('Withdraw bid','@withdraw'));}
       if(s.role==='Buyer'&&model.active(bid)&&s.bids.some(x=>x.lot===bid.lot&&x.number!==bid.number&&model.active(x)&&x.rate>bid.rate))p.append(note('A buyer has offered a higher rate. Your bid remains open.'));
       if(!model.active(bid)&&bid.status==='accepted')p.append(button('View deal','deal-history'));
@@ -159,7 +166,7 @@ export function mountApplication(map, model) {
     }
     if(key==='listingDraft')return group(img(draft.photoIndex??0),row(draft.name,draft.region+' · '+draft.stock+' kg',money(draft.ask)+'/kg'),note(draft.notes||''));
     if(key==='counterTerms')return group(stock(),row('Current rate',bid?.quantity+' kg',money(bid?.rate)+'/kg'));
-    if(key==='acceptance')return group(term(bid??{rate:50,quantity:100}),row('Stock after acceptance','For this lot',Math.max(0,lot.stock-(bid?.quantity??0))+' kg'),note(s.free?'One contact unlock is included per account.':'Monthly membership is required only when you unlock another contact. You can continue browsing and negotiating.'));
+    if(key==='acceptance')return group(term(bid??{rate:50,quantity:100}),row('Stock after acceptance','For this lot',Math.max(0,lot.stock-(bid?.quantity??0))+' kg'),note(s.free?'One contact unlock is included per account.':'A membership is required only when you unlock another contact. You can continue browsing and negotiating.'));
     if(key==='accepted'||key==='dealHistory'){
       if(!deal)return list('', 'Select a completed trade to see its details.', [['View trade history','history']]);
       const p=group(term(deal),row('Remaining stock',model.lot(s,deal.lot).name,deal.remaining+' kg'));
@@ -167,20 +174,32 @@ export function mountApplication(map, model) {
       return p;
     }
     if(key==='contactStatus')return group(row('Confirmation',deal&&Date.now()>=deal.confirmedAt?'Complete':'Preparing email confirmation',''),row('Contacts',deal?.unlocked?'Unlocked':'Available after confirmation',''));
-    if(key==='contacts')return deal?.unlocked?group(row('Business','Konkan Orchard Trading',''),row('Phone','+91 ••••• •0105',''),row('Business address','12 Market Lane, Ratnagiri','')):group(note('Contact details are still locked.'),button('View contact status','contact-pending'));
+    if(key==='contacts'){
+      if(!deal?.unlocked)return group(note('Contact details are still locked.'),button('View contact status','contact-pending'));
+      const phone='+91 90000 00105';
+      const field=make('input');field.type='tel';field.value=phone;field.readOnly=true;field.className='trade-contact-phone';field.setAttribute('aria-label','Unlocked contact phone number');
+      const copy=button('Copy number',async()=>{try{if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(phone);s.notice='Phone number copied.';}catch{field.focus();field.select();try{document.execCommand('copy');}catch{}s.notice='Phone number selected for copying.';}render();},'trade-secondary');
+      const call=make('a','Call number','trade-secondary');call.href='tel:+91900000105';call.setAttribute('aria-label','Call '+phone);
+      return group(row('Business','Konkan Orchard Trading',''),row('Phone number','Unlocked contact',phone),field,copy,call,row('Business address','12 Market Lane, Ratnagiri',''));
+    }
     if(key==='history')return s.deals.length?group(...[...s.deals].reverse().map(x=>row(model.lot(s,x.lot).name,x.quantity+' kg · '+when(x.at),money(x.quantity*x.rate),()=>{selected=x.id;selectedLot=x.lot;go('deal-history');}))):list('', 'Completed trades will appear here.', [['Browse produce','market']]);
     if(key==='subscription'){
-      const active=Boolean(s.plan&&s.planEnds>Date.now()), p=group(row('Membership',active?'Active':'Not active',active?'Monthly':'Price to be confirmed'),note(active?'Buyer and Grower mode share this membership. Existing unlocked contacts remain available.':'One contact unlock is included per account. A monthly membership is required for further contact unlocks.'));
-      if(s.subscriptionPayment.status==='processing')p.append(make('p','Confirming monthly membership…','trade-note'));
+      const active=Boolean(s.plan&&s.planEnds>Date.now()), p=group(row('Membership',active?'Active':'Not active',active?s.plan:'Price to be confirmed'),note(active?'Buyer and Grower mode share this membership. Existing unlocked contacts remain available.':'One contact unlock is included per account. Choose monthly or annual membership for later contact unlocks. Prices are not confirmed.'));
+      if(!active){
+        for(const plan of ['Monthly','Annual']){const option=button(plan+' plan · price to be confirmed',()=>{if(s.subscriptionPayment.status==='processing')return;s.selectedPlan=plan;save();render();},'trade-plan-option');option.disabled=s.subscriptionPayment.status==='processing';option.setAttribute('aria-pressed',String(s.selectedPlan===plan));p.append(option);}
+      }
+      if(s.subscriptionPayment.status==='processing')p.append(make('p','Confirming '+(s.selectedPlan??'monthly').toLowerCase()+' membership…','trade-note'));
       else if(s.subscriptionPayment.status==='failure')p.append(make('p','Payment could not be completed. Your access has not changed. Retry when ready.','trade-error'));
-      else if(s.subscriptionPayment.status==='success')p.append(make('p','Monthly membership is active.','trade-success'));
-      if(!active)p.append(button(s.subscriptionPayment.status==='failure'?'Retry payment':'Start monthly membership','@subscribe','trade-primary'));
+      else if(s.subscriptionPayment.status==='success')p.append(make('p',s.plan+' membership is active.','trade-success'));
+      if(!active)p.append(button(s.subscriptionPayment.status==='failure'?'Retry payment':'Start '+(s.selectedPlan??'Monthly').toLowerCase()+' membership','@subscribe','trade-primary'));
       p.append(button('View past contacts','history'));
       return p;
     }
-    if(key==='account'){
-      const next=s.role==='Buyer'?'Grower':'Buyer';
-      return group(button('Switch to '+next,()=>{s.role=next;go(home());},'trade-secondary'));
+    if(key==='account')return group(row('Current trading role',s.role+' mode',''));
+    if(key==='roleSwitch'){
+      const p=group();
+      for(const role of ['Buyer','Grower']){const choice=button(role+' mode',()=>{s.role=role;save();go(home());},'trade-role-choice');choice.setAttribute('aria-pressed',String(s.role===role));p.append(choice);}
+      return p;
     }
     if(key==='profile'){
       const p=group(row('Business',s.profile,''),row('Verification',s.verified?'Verified':'Verification in progress',''));
@@ -212,7 +231,7 @@ export function mountApplication(map, model) {
     const heading=market?l().name:spec.title;
     const sub=market?l().region+' · Lot '+l().id:spec.copy;
     const nav=shell.querySelector('.trade-nav');
-    nav.replaceChildren(...[['Home','@home'],[s.role==='Grower'?'Inventory':'Market','@index'],['Deals','@bids'],['Account','account']].map(([key,to])=>{const n=button('',to,'trade-nav-button');const icon=make('span',({'Home':'⌂','Market':'⌕','Inventory':'▤','Deals':'⇄','Account':'○'})[key],'trade-nav-icon');icon.setAttribute('aria-hidden','true');n.append(icon,make('span',key));if((to==='@home'&&current===home())||(to==='@index'&&current===index())||(to==='@bids'&&current===bids())||(to==='account'&&current==='account'))n.setAttribute('aria-current','page');return n;}));
+    nav.replaceChildren(...[['Home','@home'],[s.role==='Grower'?'Inventory':'Market','@index'],['Deals','@bids'],['Account','account']].map(([key,to])=>{const n=button('',to,'trade-nav-button');const icon=make('span',({'Home':'⌂','Market':'⌕','Inventory':'▤','Deals':'⇄','Account':'○'})[key],'trade-nav-icon');icon.setAttribute('aria-hidden','true');n.append(icon,make('span',key));if((to==='@home'&&current===home())||(to==='@index'&&current===index())||(to==='@bids'&&current===bids())||(to==='account'&&['account','role-switch','profile','subscription','language-settings','help'].includes(current)))n.setAttribute('aria-current','page');return n;}));
     const header=shell.querySelector('.trade-header');
     header.replaceChildren(button('‹ Back','@back','trade-icon'),make('span','','trade-header-spacer'),button('Alerts','notifications','trade-icon'));
     host.replaceChildren(make('h1',heading),make('p',sub,'trade-intro'));
@@ -239,7 +258,7 @@ export function mountApplication(map, model) {
       if(s.subscriptionPayment?.status!=='processing')return;
       if(s.subscriptionPayment.attempts===1)s.subscriptionPayment.status='failure';
       else{
-        s.subscriptionPayment.status='success';model.subscribe(s);
+        s.subscriptionPayment.status='success';model.subscribe(s,s.subscriptionPayment.plan??s.selectedPlan??'Monthly');
         if(returnAfterUnlock){
           selected=returnAfterUnlock;returnAfterUnlock='';const deal=d();
           if(deal)selectedLot=deal.lot;
@@ -286,12 +305,12 @@ export function mountApplication(map, model) {
       }
       if(dest==='@reviewListing'){draft.notes=v.notes;return go('listing-review');}
       if(dest==='@publish'){
-        const item={id:'L'+crypto.randomUUID().slice(0,5),name:draft.name.trim(),region:draft.region.trim(),stock:+draft.stock,ask:+draft.ask,notes:draft.notes,photo:draft.photoIndex??0};
+        const item={id:'L'+crypto.randomUUID().slice(0,5),name:draft.name.trim(),region:draft.region.trim(),stock:+draft.stock,ask:+draft.ask,notes:draft.notes,photo:draft.photoIndex??0,status:'open'};
         s.lots.push(item);selectedLot=item.id;draft={};return go('listing-detail');
       }
       if(dest==='@saveListing'){
         if(!Number.isInteger(+v.stock)||+v.stock<0||+v.ask<=0)throw Error('Check available stock and asking rate.');
-        Object.assign(l(),{stock:+v.stock,ask:+v.ask,notes:v.notes});return go('listing-detail');
+        Object.assign(l(),{stock:+v.stock,ask:+v.ask,notes:v.notes,status:v.status==='Closed'?'closed':'open'});return go('listing-detail');
       }
       if(dest==='@prepareBid'){
         if(!Number.isInteger(+v.quantity)||+v.quantity<1||+v.quantity>l().stock||+v.rate<=0)throw Error('Enter a valid rate and a quantity within available stock.');
@@ -303,6 +322,7 @@ export function mountApplication(map, model) {
       }
       if(dest==='@editBid'){model.edit(s,b(),+v.quantity,+v.rate);return go('bid-detail');}
       if(dest==='@withdraw')return confirm('Withdraw this bid?','You can place a new bid while stock is available.','Withdraw',()=>{model.withdraw(b());s.notice='Bid withdrawn.';go('bid-detail');});
+      if(dest==='@decline')return confirm('Decline this offer?','The offer will close, its quote history will remain available, and no stock will be deducted.','Decline offer',()=>{model.decline(b(),s.role);s.notice='Offer declined.';go(s.role==='Grower'?'grower-bid':'bid-detail');});
       if(dest==='@prepareCounter'){
         if(!Number.isFinite(+v.rate)||+v.rate<=0)throw Error('Enter a valid counter rate.');
         counterRate=+v.rate;return go('counter-review');
@@ -314,6 +334,7 @@ export function mountApplication(map, model) {
       if(dest==='@accept'){
         if(requireVerified('acceptance'))return;
         if(!model.active(b())||b().by===s.role)throw Error('The offer is no longer actionable.');
+        if(l().status==='closed'||l().stock<=0)throw Error('This lot is closed or sold out. The bid history is preserved.');
         if(b().quantity>l().stock)throw Error('Available stock has changed. This quantity can no longer be accepted.');
         model.accept(s,b(),s.role);notify('Deal confirmed',l().name,'deal-history',b().id);return go('deal-accepted');
       }
@@ -323,8 +344,10 @@ export function mountApplication(map, model) {
         if(Date.now()<d().confirmedAt){render();error('Confirmation is still being prepared. Check again shortly.');return;}
         if(!model.eligible(s)){
           returnAfterUnlock=selected;s.returnAfterUnlock=selected;save();
-          return sheet('Monthly membership required','Your free contact unlock has been used. Start a monthly membership to unlock this contact. Existing unlocked contacts remain available.',[
-            button('View monthly membership',()=>{modal.close();go('subscription');},'trade-primary'),button('Not now',()=>modal.close())]);
+          return sheet('Choose a membership','Your free contact unlock has been used. Choose monthly or annual membership to unlock this contact. Existing unlocked contacts remain available. Prices are not confirmed.',[
+            button('Choose monthly plan · price to be confirmed',()=>{s.selectedPlan='Monthly';save();modal.close();go('subscription');},'trade-primary'),
+            button('Choose annual plan · price to be confirmed',()=>{s.selectedPlan='Annual';save();modal.close();go('subscription');}),
+            button('Not now',()=>modal.close())]);
         }
         if(!model.unlock(s,d()))throw Error('Contact access is not available yet.');
         notify('Contacts unlocked',l().name,'contacts',d().id);return go('contacts');
@@ -332,7 +355,7 @@ export function mountApplication(map, model) {
       if(dest==='@subscribe'){
         if(s.plan&&s.planEnds>Date.now())return render();
         if(s.subscriptionPayment.status==='processing')return;
-        s.subscriptionPayment={status:'processing',attempts:(s.subscriptionPayment.attempts??0)+1};
+        s.subscriptionPayment={status:'processing',plan:s.selectedPlan,attempts:(s.subscriptionPayment.attempts??0)+1};
         save();render();finishSubscriptionPayment();return;
       }
       if(dest==='@saveLanguage'){s.language=v.language;return go('account');}
@@ -342,7 +365,7 @@ export function mountApplication(map, model) {
         return sheet('Help and support',({
           '@helpBids':'An offer expires 12 hours after it is placed. An open bid can be changed or withdrawn before a counter quote.',
           '@helpContacts':'After acceptance, the parties receive confirmation before contact details become available. Contacts stay in Trade history.',
-          '@helpSubscription':'One contact unlock is included per account. Monthly membership is required for later contact unlocks. Final price and eligibility details are pending confirmation.'
+          '@helpSubscription':'One contact unlock is included per account. Monthly or annual membership is required for later contact unlocks. Final price and renewal details are pending confirmation.'
         })[dest],[button('Close',()=>modal.close())]);
       }
       if(dest==='counter'&&(!model.active(b())||b().by===s.role))throw Error('This quote cannot be countered.');

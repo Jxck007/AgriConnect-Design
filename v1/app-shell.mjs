@@ -2,7 +2,23 @@ import {assemblePrototype} from './prototype.mjs';
 import {mountApplication} from './application.mjs';
 import {tradeModel} from './trade-model.mjs';
 export function applicationHtml(views,fragments,map) {
-  const intact=assemblePrototype(views,map.controls,fragments,map);
+  const prepared=structuredClone(map);
+  const app=prepared.app;
+  const retired=new Set(['plans','wallet','recharge','payu','payment-status']);
+  if(app){
+    for(const route of retired){delete app.catalog?.[route];delete app.parent?.[route];}
+    app.catalog.subscription={title:'Membership',copy:'Choose monthly or annual membership for Buyer and Grower modes.',dynamic:'subscription'};
+    if(app.catalog.account){
+      app.catalog.account.copy='Manage your business profile and shared access.';
+      app.catalog.account.dynamic='account';
+      app.catalog.account.items=(app.catalog.account.items??[]).filter(item=>!retired.has(item[2]));
+    }
+    if(app.catalog.help)app.catalog.help.items=(app.catalog.help.items??[]).map(item=>/wallet/i.test(String(item[0]))?['Membership','Understand monthly and annual contact access','@helpSubscription']:item);
+  }
+  const safeViews=Object.fromEntries(Object.entries(views).filter(([key])=>!retired.has(key)));
+  const safeFragments=Object.fromEntries(Object.entries(fragments).filter(([key])=>!retired.has(key)));
+  for(const route of retired)delete prepared.screens?.[route];
+  const intact=assemblePrototype(safeViews,prepared.controls,safeFragments,prepared);
   const content=`<style>
 .trade-shell {width:min(100vw,390px);height:100dvh;min-height:0;display:flex;flex-direction:column;background:var(--color-canvas);color:var(--color-text);margin:auto;box-sizing:border-box}
 .trade-shell *,#action-sheet *{box-sizing:border-box}
@@ -16,7 +32,9 @@ export function applicationHtml(views,fragments,map) {
 .trade-intro,.trade-note{margin:0;color:var(--color-secondary);line-height:1.54}
 .trade-field{display:grid;gap:7px;font:650 14px "Noto Sans",sans-serif}
 .trade-field input,.trade-field select{height:56px;width:100%;border:1px solid var(--color-control);border-radius:12px;background:white;padding:0 14px;color:var(--color-text);font:16px "Noto Sans",sans-serif}
+.trade-contact-phone{height:56px!important;min-height:56px;border:1px solid var(--color-control)!important;border-radius:12px;background:white!important}
 .trade-primary,.trade-secondary,.trade-icon,.trade-nav-button{min-height:48px;padding:0 12px;border:1px solid var(--color-control);border-radius:12px;background:#fff;color:var(--color-primary);font:650 15px "Noto Sans",sans-serif;cursor:pointer}
+.trade-plan-option,.trade-role-choice{width:100%;min-height:52px;padding:10px 14px;text-align:left;border:1px solid var(--color-control);border-radius:12px;background:#fff;color:var(--color-primary);font:650 15px "Noto Sans",sans-serif;cursor:pointer}
 .trade-primary,#action-sheet .trade-primary{background:var(--color-primary);color:#fff;border-color:var(--color-primary);min-height:56px}
 .trade-icon{padding:0 10px;min-width:48px;background:transparent;font-size:14px;border:0;border-radius:0}.trade-icon:first-child{font-size:16px}
 .trade-actions{display:grid;gap:8px;padding:10px 20px;border-top:1px solid var(--color-border)}
@@ -38,7 +56,9 @@ button.trade-row{cursor:pointer}
 .trade-success{color:var(--color-success);background:var(--color-selected);padding:12px;border-radius:8px;margin:0;line-height:1.45}
 .trade-empty .trade-primary{width:min(100%,280px);margin:16px auto 0}
 .trade-nav-button[aria-current=page]{background:var(--color-selected);font-weight:750}
-.trade-shell :is(button,input,select):focus-visible{outline:2px solid #24558a;outline-offset:2px}
+.trade-shell :is(button,input,select,a):focus-visible{outline:2px solid #24558a;outline-offset:2px}
+.trade-shell a.trade-secondary{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.trade-plan-option[aria-pressed=true],.trade-role-choice[aria-pressed=true]{background:var(--color-selected);border-color:var(--color-primary);box-shadow:inset 0 0 0 1px var(--color-primary)}
 </style>
 <section id="trade-app" hidden class="trade-shell" aria-label="Trading workspace">
 <div class="trade-status"><span>9:41</span><span>● ◒ ▰</span></div>
@@ -46,6 +66,6 @@ button.trade-row{cursor:pointer}
 <div class="trade-actions"></div><nav class="trade-nav" aria-label="Main navigation"></nav>
 </section>`;
   return intact.replace('</html>',content+`<script>
-  (${mountApplication.toString()})(${JSON.stringify(map.app).replaceAll('<','\\u003c')},(${tradeModel.toString()})());
+  (${mountApplication.toString()})(${JSON.stringify(prepared.app).replaceAll('<','\\u003c')},(${tradeModel.toString()})());
   </script></html>`);
 }

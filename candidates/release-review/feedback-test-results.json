@@ -19,7 +19,7 @@
     360,
     560
   ],
-  "customerRoutes": 33,
+  "customerRoutes": 34,
   "checks": [
     "all customer routes have accessible named controls and no horizontal overflow",
     "OTP sign in for a returning user",
@@ -33,16 +33,23 @@
     "Account role switch preserves verified identity",
     "Sign out confirmation",
     "incoming-bid empty state recovery",
+    "Buyer and Grower decline confirmations preserve bid history",
+    "closed and sold-out stock update preserves competing bids",
     "no uncaught browser exceptions"
   ],
   "screenshots": [
     "market-390.png",
     "incoming-390.png",
+    "active-bids-empty-390.png",
+    "grower-negotiations-empty-390.png",
+    "closed-listing-390.png",
     "account-390.png",
+    "role-switch-390.png",
     "subscription-390.png",
     "history-390.png",
     "signin-390.png",
     "upload-recovery-390.png",
+    "annual-payment-failure-390.png",
     "free-contact-unlocked-390.png",
     "membership-payment-failure-390.png",
     "bid-withdrawn-390.png"
