@@ -6,7 +6,7 @@
   "integration": {
     "prototypeSource": "v1/prototype.mjs",
     "applicationComponents": "v1/application.mjs and v1/app-shell.mjs",
-    "penpotComponents": "Pending: no connected Penpot instance is available in this Codex session."
+    "penpotComponents": "Live identifiers are recorded in designCodeMapping.penpot after read-only inspection of the canonical file."
   },
   "designCodeMapping": {
     "tokens": {
@@ -22,8 +22,61 @@
     },
     "penpot": {
       "file": "AgriConnect-Shared-Master-Candidate",
-      "connectionStatus": "No connected Penpot instance in this Codex session; IDs and board edits remain unverified.",
-      "componentIds": "Not verified; do not infer IDs from OpenPencil frame identifiers.",
+      "fileId": "7d3e61e0-34c6-81f6-8009-0002743b7462",
+      "revision": 32,
+      "connectionStatus": "Connected; canonical file identity verified; pages and named boards inspected read-only on 2026-11-25.",
+      "writeStatus": "No screen layers changed. Collaborator ownership handoff is pending before any overlapping board edit.",
+      "componentIds": {
+        "Button / action": [
+          "ab3c62c2-9c31-5eec-ad5d-f936ab0d2c2a",
+          "106a30d8-9ed8-5655-807a-fe8c1618b89e",
+          "b4ced014-0c65-50b4-ac26-638be5839cff",
+          "3f8432b8-4a5a-5043-b245-ef78c80544cb",
+          "b167496d-00b5-5308-bb31-872f11451db7"
+        ],
+        "Navigation / Home": "aeb48786-e799-5678-8b7a-06c281919ba1",
+        "Navigation / Market": "7bebb2a4-b7af-5c1c-bcc9-25e62981a3a4",
+        "Navigation / Deals": "9cee3f14-bb01-53ca-b719-c208f575e3fa",
+        "Navigation / Account": "472b5c9f-7804-5dde-a721-ab7eea5fce3f",
+        "Input / market search": "5973bfec-261a-5793-aa04-ce03217854ab"
+      },
+      "pageIds": {
+        "Benchmark screens": "101238c2-f20f-58ed-bb89-b3257ff679b1",
+        "Components & states": "3d83b9a7-7374-5dc1-b3ed-b0b68ce70d84",
+        "Trading preference / Alternate selections": "2be619e7-7771-5195-84d7-3c746f3e04f1",
+        "Phase 2 · Onboarding and authentication": "e2fdc19a-8238-50f0-aec1-196b06890344",
+        "Phase 2.5 · Interaction states": "8dc3b803-c42d-584b-9243-fe0decff1cb7",
+        "02 · Buyer": "7467f629-a0e2-5f2f-be4d-fadbac35c997",
+        "03 · Grower": "8c7f40ac-32df-5609-90ab-5a93cf65ac8c",
+        "04 · Trade": "2e59a86b-ffd6-5927-97f0-438bf60dd821",
+        "05 · Monetization": "c6cf4c30-ae57-50c7-8aeb-2624a4aedc72",
+        "06 · Account": "ae2b10f2-d048-55ff-bb28-3cdd6b095668",
+        "Visual staging · recovered assets": "a71ecd2a-6ca4-5652-9149-5a56975ed1eb",
+        "Review · Empty states": "3191892e-2f09-51a4-a9f1-78e1cfc95d37",
+        "External components": "cb9f9d4b-2d69-5e0d-8502-e6e66d3770f9"
+      },
+      "reviewedBoards": [
+        "01 · Welcome",
+        "15 · Sign in (Returning user)",
+        "13a · PAN verification failed",
+        "13b · Bank verification failed",
+        "16 · Enter sign-in code",
+        "25a-buyer-decline / Confirm",
+        "35a-grower-decline / Confirm",
+        "43a-deal-cancelled / Dispute",
+        "45-plans",
+        "51a-verification-status",
+        "52a-notifications (Grower)",
+        "55-role-switch",
+        "55a-role-switch / Grower active",
+        "41-contacts"
+      ],
+      "openFindings": [
+        "41-contacts component instances contain Copy Number and Call Number text layers, but Penpot PNG export renders View trade history on all three buttons; collaborator verification and board handoff requested in a page comment.",
+        "13a/13b separate verification-failure boards are references; the functional prototype uses inline recovery. Preserve these boards until their owner confirms the intended active flow.",
+        "43a introduces a cancellation/dispute journey whose eligibility, reason capture and notifications are not defined in approved product rules.",
+        "52a adds role-specific notifications; the prototype currently has a shared notification list. Recipient/audience rules are unresolved."
+      ],
       "reportedBoardNames": [
         "13a",
         "13b",
@@ -40,7 +93,7 @@
         "01 · Sign In",
         "41-contacts"
       ],
-      "reportedBoardsSource": "Collaborator handoff branch origin/penpot/design-handoff-reconciliation at 869a029; board identity/details have not been confirmed against the live Penpot file."
+      "reportedBoardsSource": "Live Penpot MCP read-only inspection; canonical file revision 32. Component IDs are Penpot library IDs, not OpenPencil frame IDs."
     },
     "components": [
       {

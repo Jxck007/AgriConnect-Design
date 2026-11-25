@@ -1,6 +1,10 @@
 # Screen inventory
 
-Compared the six committed module snapshots with the active `AgriConnect-Master` tab and the v1 route catalog on 25 November 2026. Names are compared, not pixel equivalence or remote synchronization. Do not remove live duplicates without collaborator review.
+The active design file was confirmed through Penpot MCP on 25 November 2026 as `AgriConnect-Shared-Master-Candidate` (`7d3e61e0-34c6-81f6-8009-0002743b7462`, revision 29 before the coordination comment). All 13 pages were accessible read-only. Page IDs and verified reusable component IDs are maintained in `assets/manifest.json`; semantic route IDs and legacy review links remain in `v1/route-identities.mjs` and the same manifest. This inventory distinguishes page and route coverage; it does not claim full visual parity or live two-editor verification.
+
+Current Penpot module pages: `Benchmark screens`, `Components & states`, `Trading preference / Alternate selections`, `Phase 2 · Onboarding and authentication`, `Phase 2.5 · Interaction states`, `02 · Buyer`, `03 · Grower`, `04 · Trade`, `05 · Monetization`, `06 · Account`, `Visual staging · recovered assets`, `Review · Empty states`, and `External components`.
+
+Do not remove live duplicates or change collaborator-owned frames without a handoff.
 
 | Module | Distinct live top-level names | Snapshot names | v1 trading routes | Finding |
 | --- | ---: | ---: | ---: | --- |
@@ -11,7 +15,7 @@ Compared the six committed module snapshots with the active `AgriConnect-Master`
 | Monetization | 6 | 6 | 6 | Names match. |
 | Account | 5 | 5 | 5 | Names match. |
 
-The product flow matrix describes additional states that are not necessarily separate routes or frames. Name coverage does not establish functional coverage. The current snapshots contain the listed frames even where `openpencil pages` reports a zero node count; use `openpencil tree --page` to inspect. The shared master remains authoritative for editable design and was not changed during this comparison.
+The product flow matrix describes additional states that are not necessarily separate routes or frames. Name coverage does not establish functional coverage. This six-module snapshot comparison is historical and is not a fresh page-by-page comparison against Penpot revision 29. Live named-board findings from this session are tracked in `CLOUD_PENDING_CHANGES.md`. The shared Penpot master remains authoritative and no screen layers were changed during this inspection.
 
 ## User feedback 01
 

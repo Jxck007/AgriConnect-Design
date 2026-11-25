@@ -1,16 +1,17 @@
 # Penpot changes pending reconciliation
 
-Status: HTML prototype updates are implemented and browser-tested; they are **not published to Penpot**. Penpot Cloud remains authoritative. The required MCP preflight returned “No Penpot instance connected for user token,” so no Penpot pages were read or edited, and no local FIG was used as a substitute.
+Status (2026-11-25): HTML prototype changes are implemented and browser-tested. The canonical Penpot identity is verified read-only as `AgriConnect-Shared-Master-Candidate`, file `7d3e61e0-34c6-81f6-8009-0002743b7462`, revision 32; all 13 pages were accessible by MCP. No screen layers were edited. A page comment requests collaborator confirmation and handoff for the `41-contacts` rendering discrepancy before any overlapping edits. TAVI assets and placements are frozen and were not changed.
 
 ## Product changes to reconcile in Penpot
 
 | HTML routes | Implemented behavior | Visual integration status |
 | --- | --- | --- |
-| `welcome`, `signin`, onboarding routes | Welcome retains Get Started and Sign In; selected preference remains after OTP; combined identity, verification recovery, and review submission are retained. | Pending comparison with the current Penpot onboarding pages. |
-| `buyer-home`, `market`, `search`, listing and bid routes | Buyer Home marketplace entry; active bids empty state; recipient decline confirmation; withdrawal confirmation and success. | Existing collaborator buyer layouts must be compared before editing. No duplicate frame removed. |
-| `incoming`, `grower-bid`, `listing-detail`, `listing-edit` | Helpful incoming and negotiation empty states; decline confirmation; remaining-stock and Open/Closed editing; Closed and Sold out states retain bid history. | Pending comparison with current Penpot Grower pages. |
-| `contact-pending`, `contacts`, `subscription`, `history` | One free unlock per account; monthly/annual gate only at an eligible contact; simulated direct checkout, inline retry and resumed unlock; unlocked phone with Copy and Call. | Pending comparison with current Penpot Trade and Monetization pages. Prices remain unset. |
-| `account`, `role-switch`, `profile` | Dedicated role-switch screen; shared account state; sign-out confirmation and inline verification recovery. | Pending comparison with current Penpot Account pages. |
+| `welcome`, `signin`, onboarding routes | Welcome has Get Started and Sign In; returning-user OTP and grouped verification are represented. | `01 · Welcome`, `15`, `16`, `13a`, `13b` inspected. Separate PAN/bank failure screens are not part of the approved inline-recovery journey; keep as reference pending owner confirmation. The 13a board export renders Aadhaar replacement copy although the screen is named PAN failure; confirm the live editor view. TAVI screens/illustrations are not edited. |
+| `buyer-home`, `market`, `search`, listing and bid routes | Buyer Home marketplace entry; active-bid empty state; recipient decline and withdrawal confirmations. | `25a-buyer-decline / Confirm` exists as a full screen while HTML uses a confirmation dialog. Same behavior, presentation differs; preserve board until coordinated. No duplicate route added. |
+| `incoming`, `grower-bid`, `listing-detail`, `listing-edit` | Helpful incoming and negotiation empty states; decline confirmation; stock editing; Closed and Sold out preserve bid history. | `35a-grower-decline / Confirm` exists as a full screen while HTML uses a dialog. Same behavior, presentation differs; no new route needed. |
+| `contact-pending`, `contacts`, `subscription`, `history` | One free unlock; monthly/annual gate; simulated checkout/retry; unlocked phone with Copy and Call. | `45-plans` has both plans with price pending; payment states already exist in HTML. `41-contacts` has correct text layers but exported component instances display the history label three times. A Penpot comment requests collaborator verification/handoff; no component was detached or replaced. |
+| `account`, `role-switch`, `profile` | Dedicated role switching, shared account state, sign-out confirmation, inline verification recovery. | `51a`, `52a`, `55`, `55a` inspected. `52a` proposes role-specific alerts while HTML notifications are shared; audience semantics remain unresolved. `55/55a` represent role selection, matching the existing screen. |
+| `43a-deal-cancelled / Dispute` | No cancellation/dispute journey is implemented. | Live board introduces a cancellation reason, dispute case and support ticket. This requires product policy and remains unimplemented; preserve the board. |
 
 ## Verification
 
