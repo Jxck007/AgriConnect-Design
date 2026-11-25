@@ -2,7 +2,7 @@ name: Deploy private AgriConnect review
 
 on:
   push:
-    branches: [codex/agriconnect-completion]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -14,13 +14,15 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/codex/agriconnect-completion'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Run prototype regression checks
+        run: ./scripts/qa-offline.sh
       - name: Require private Pages and Access configuration
         env:
           ACCESS_ENABLED: ${{ vars.CLOUDFLARE_PAGES_ACCESS_ENABLED }}
@@ -33,10 +35,12 @@ jobs:
           test -n "$ACCOUNT_ID" || { echo "Set CLOUDFLARE_ACCOUNT_ID as a repository secret."; exit 1; }
           test -n "$API_TOKEN" || { echo "Set a Cloudflare Pages:Write token as CLOUDFLARE_API_TOKEN."; exit 1; }
       - name: Package review-only assets
+        env:
+          GITHUB_SHA: ${{ github.sha }}
         run: node scripts/package-review-site.mjs "$RUNNER_TEMP/agriconnect-review-site"
-      - name: Deploy stable review branch
+      - name: Deploy stable production review site
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy "$RUNNER_TEMP/agriconnect-review-site" --project-name "${{ vars.CLOUDFLARE_PAGES_PROJECT }}" --branch codex/agriconnect-completion
+          command: pages deploy "$RUNNER_TEMP/agriconnect-review-site" --project-name "${{ vars.CLOUDFLARE_PAGES_PROJECT }}" --branch main
