@@ -3,17 +3,47 @@
 Read this before touching anything in this repository. These rules apply equally
 to human contributors and to coding agents (Hermes, Codex, etc.).
 
-## Source of truth — live Cloud document first
+## Source of truth — Penpot Cloud first
 
-- The authoritative editable design is the shared **OpenPencil Cloud** document
-  (`AgriConnect-Master.fig`), edited live in the desktop editor / web app. Agents
-  edit that live document through the local MCP bridge, not by regenerating a
-  headless `.fig` file.
-- Never overwrite the live document from `design.js`, `build.mjs` or
-  `build-onboarding.mjs`. Generator scripts are **backup/prototype tooling only**;
-  their `.fig` outputs are snapshots, not the source of truth.
+- The authoritative editable design is the shared **Penpot Cloud** file
+  `AgriConnect-Shared-Master-Candidate` in the **Agri-Mobile** team, project
+  **AgriConnect Migration**:
+  https://design.penpot.app/?screen=workspace&team-id=3db45ae8-1dfd-81ce-8008-fff0d02b9cc7&project-id=3db45ae8-1dfd-81ce-8009-0001dbc4e0cd&file-id=7d3e61e0-34c6-81f6-8009-0002743b7462
+  Agents edit it through the hosted Penpot MCP server, not by regenerating a
+  headless `.fig` file or re-importing a snapshot.
+- Keep the Penpot editor tab open with **MCP connected** during any AI editing.
+  The MCP key is personal and stored only in owner-only `.env` files; Hermes
+  references it as `${PENPOT_MCP_URL}` and Codex uses a local stdio bridge.
+  Never print, commit or screenshot the URL/key.
+- The former **OpenPencil Cloud** document
+  `12db2ae6-57f4-45e8-aa8e-6578858086b0`, its older sibling documents, and all
+  local `.fig` exports are **recovery references only**. Do not edit or
+  re-publish them as the active design. The OpenPencil MCP/skill remains
+  installed for recovery until the Penpot setup is stable.
 - GitHub remains backup storage and the source of interactive prototype code.
-  Commit live-document exports there only as reviewed snapshots.
+  Commit reviewed Penpot exports there only as snapshots, not as the editing
+  surface.
+
+### Mandatory preflight for Penpot design edits (Codex and agents)
+
+1. Confirm the Penpot tab is open on the authoritative file and the toolbar
+   shows `MCP connected`. If the plugin is disconnected, stop and report; do
+   not fall back to a local `.fig`, an OpenPencil document or a generator.
+2. Read `high_level_overview` and use `execute_code` read-only first: confirm
+   `penpot.currentFile.name === 'AgriConnect-Shared-Master-Candidate'` and the
+   focused page before modifying anything.
+3. Make incremental edits through MCP in the connected file. Remove all test
+   content before finishing and verify the final state with a fresh read.
+4. A static `.penpot` import is not a collaboration migration. Live two-editor
+   verification is required before calling any destination authoritative.
+
+## Recovery-only OpenPencil artifacts
+
+- Do not overwrite the former live document from `design.js`, `build.mjs` or
+  `build-onboarding.mjs`; those generators and their `.fig` outputs are
+  backup/prototype tooling only.
+- If Penpot MCP is unavailable, report the blocker; do not resume editing the
+  OpenPencil document without explicit human approval.
 
 ## Legacy generator source (backup tooling)
 
@@ -42,14 +72,37 @@ to human contributors and to coding agents (Hermes, Codex, etc.).
    changes. The portable prompt and skill kit lives in `ai-config/`; use
    `SETUP-DESKTOP.md` for exact manual setup.
 
+## Browser testing (verified toolchain)
+
+- Use the already-installed Playwright at
+  `/home/jack/.hermes/hermes-agent/node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/index.mjs`
+  and the verified Chromium executable at
+  `/home/jack/.hermes/tools/chromium-1248/chrome-linux64/chrome`.
+- Launch headless with that explicit `executablePath`; a basic smoke test has
+  already passed. Do not install another browser/Playwright copy or download
+  browsers unless this exact toolchain is genuinely missing.
+
 ## Parallel work
 
 - Use separate branches and worktrees (`git worktree add ../agriconnect-<topic> -b <topic>`);
   two agents must never edit the same file at the same time.
-- Only one person opens an OpenPencil share room per session; the other
-  collaborates via PR review, not simultaneous writes.
+- Multiple authenticated editors may work simultaneously in the shared Penpot
+  file; MCP edits must be visible in the human editor and human edits visible
+  through MCP without a refresh. Do not edit the recovery-only OpenPencil
+  document instead.
 - If a merge conflict lands in `design.js`, regenerate and re-verify — never
   resolve by copying generated artifacts over each other.
+
+## Project coordination
+
+- Use `ai-config/skills/agriconnect-project-management/SKILL.md` for shared
+  Plane and GitHub coordination. Codex is the development agent and Hermes is
+  the project coordination agent, subject to the user's task-specific direction.
+- Read relevant Plane work items before starting; do not work on an item claimed
+  by another developer. Record meaningful progress, blockers, testing evidence,
+  and commit or PR references. Mark Done only after acceptance criteria are met.
+- Preview bulk workspace changes for approval. Never delete Plane projects,
+  pages or work items without explicit approval. Do not store credentials.
 
 ## Design rules (keep consistent)
 
