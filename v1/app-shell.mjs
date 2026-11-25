@@ -30,6 +30,8 @@ export function applicationHtml(views,fragments,map) {
 .trade-body h1{margin:0;font:750 30px/1.21 Manrope,"Noto Sans",sans-serif;letter-spacing:-.4px}
 .trade-body h2{margin:5px 0;font:700 19px/1.3 Manrope,"Noto Sans",sans-serif}
 .trade-body img{width:100%;max-height:220px;aspect-ratio:1.75;object-fit:cover;border-radius:16px;display:block}
+.trade-body img.trade-mascot-inline{width:72px;height:72px;max-height:72px;aspect-ratio:1;object-fit:contain;border-radius:0;align-self:center;flex:none}
+.trade-body img.trade-mascot-membership{width:64px;height:64px;max-height:64px;align-self:flex-start;margin:0 0 0 2px}
 .trade-intro,.trade-note{margin:0;color:var(--color-secondary);line-height:1.54}
 .trade-field{display:grid;gap:7px;font:650 14px "Noto Sans",sans-serif}
 .trade-field input,.trade-field select{height:56px;width:100%;border:1px solid var(--color-control);border-radius:12px;background:white;padding:0 14px;color:var(--color-text);font:16px "Noto Sans",sans-serif}

@@ -31,10 +31,11 @@ try{
     for(const route of allRoutes){
       await page.goto(urlFor(route));await page.locator('#trade-app:not([hidden])').waitFor();
       assert.equal(await page.locator('.trade-body').getAttribute('data-route-id'),semanticRouteId(route),`${route}: semantic route ID missing`);
+      if(route==='subscription'||route==='contacts'){const selector=route==='subscription'?'.trade-mascot-membership':'.trade-mascot-inline';const art=page.locator(selector);await art.waitFor();await art.evaluate(image=>image.decode());assert.equal(await art.evaluate(image=>image.naturalWidth),640,`${route}: Tavi WebP did not load`);}
       const m=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,title:document.querySelector('.trade-body h1')?.textContent,controls:[...document.querySelectorAll('#trade-app button,#trade-app input,#trade-app select,#trade-app a')].filter(n=>n.getClientRects().length).map(n=>({name:n.getAttribute('aria-label')||n.name||n.textContent||n.placeholder,box:(()=>{const r=n.getBoundingClientRect();return [r.width,r.height]})()}))}));
       assert.ok(m.title,`${route}: title missing`);assert.ok(m.scroll<=w,`${route} ${w}px overflow ${m.scroll}`);
       for(const c of m.controls){assert.ok(c.name?.trim(),`${route}: unnamed control`);assert.ok(c.box[0]>=44&&c.box[1]>=44,`${route}: undersized control ${c.box}`);}
-      if(w===390&&['market','incoming','account','subscription','history'].includes(route))await shot(`${route}-390`);
+      if(w===390&&['market','incoming','account','subscription','contacts','history'].includes(route))await shot(`${route}-390`);
     }
     console.log(`PASS ${allRoutes.length} customer screens at ${w}x${h}`);
   }

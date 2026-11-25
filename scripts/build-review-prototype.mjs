@@ -11,7 +11,8 @@ const map=JSON.parse(readFileSync(fileURLToPath(new URL('../prototype-map.json',
 const fragments=Object.fromEntries([...html.matchAll(/<section class="screen" data-view="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)].map(m=>[m[1],m[2]]));
 const views=Object.fromEntries(Object.keys(fragments).map(key=>[key,map.screens?.[key]?.id??key]));
 if(!map.controls||!map.app?.photos?.length)throw new Error('Prototype map is missing onboarding controls or embedded produce photos.');
-map.app={...map.app,catalog,parent};
+const mascot=Object.fromEntries(['membership','contact-unlocked'].map(name=>{const file=fileURLToPath(new URL(`../assets/mascot/tavi/tavi-${name}.webp`,import.meta.url));return [name,'data:image/webp;base64,'+readFileSync(file).toString('base64')];}));
+map.app={...map.app,catalog,parent,mascot};
 const output=applicationHtml(views,fragments,map);
 writeFileSync(target,output);
 console.log(`Built interactive prototype from v1 source at ${target}; ${Object.keys(fragments).length} editable reference screens and ${Object.keys(catalog).length} interactive routes.`);

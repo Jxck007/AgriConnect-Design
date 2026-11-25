@@ -5,7 +5,9 @@ import {existsSync,readFileSync} from 'node:fs';
 
 const fontPath=new URL('../assets/Manrope.ttf',import.meta.url);
 const headingFont=existsSync(fontPath)?readFileSync(fontPath).toString('base64'):'';
-const taviArt=Object.fromEntries(['welcome','language','buyer','grower','both','verification-pending','verification-approved','recovery','empty'].map(name=>{const file=new URL('../assets/illustrations/tavi/tavi-'+name+'.svg',import.meta.url);return [name,existsSync(file)?'data:image/svg+xml;base64,'+readFileSync(file).toString('base64'):''];}));
+const taviRasterArt=Object.fromEntries(['welcome','buyer','grower','verification-success','onboarding-guide','membership','contact-unlocked'].map(name=>{const file=new URL('../assets/mascot/tavi/tavi-'+name+'.webp',import.meta.url);return [name,existsSync(file)?'data:image/webp;base64,'+readFileSync(file).toString('base64'):''];}));
+const guide=taviRasterArt['onboarding-guide'];
+const taviArt={welcome:taviRasterArt.welcome,language:guide,buyer:taviRasterArt.buyer,grower:taviRasterArt.grower,both:guide,'verification-pending':guide,'verification-approved':taviRasterArt['verification-success'],recovery:guide,empty:guide};
 const iconSprite=readFileSync(new URL('../assets/icons/lucide-sprite.svg',import.meta.url),'utf8');
 
 export function assemblePrototype(views, controls, fragments, map=null) {
@@ -39,12 +41,15 @@ main {width:390px;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom);b
 [hidden] {display:none!important}
 .screen:not([hidden]) {animation:arrive .16s ease-out}
 @keyframes arrive {from {opacity:.4;transform:translateY(5px)} to {opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.screen:not([hidden]){animation:none}}
+@keyframes tavi-role-update {0%{opacity:.76;transform:scale(.985)}100%{opacity:1;transform:scale(1)}}
+.tavi-illustration.tavi-role-update {animation:tavi-role-update .18s ease-out}
+@media(prefers-reduced-motion:reduce){.screen:not([hidden]),.tavi-illustration.tavi-role-update{animation:none}}
 [role=button],[role=radio] {cursor:pointer}
 .screen [role=button],.screen [role=radio] {min-width:52px;min-height:52px}
 .screen [role=button][aria-label="Back"] {background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 [role=button]:focus-visible,[role=radio]:focus-visible {outline:3px solid #24558a;outline-offset:-3px}
 [aria-checked=true].language-option {box-shadow:inset 0 0 0 2px #18543c;background:#e5f0e8!important;border-radius:12px}
+[role=radio][data-goal],.language-option {transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
 [aria-checked=false].language-option {background:#fff!important;border-color:#77867b!important}
 .language-option .indicator {display:none}
 .language-option {position:relative}
@@ -198,7 +203,7 @@ ${iconSprite}
       const copy=section.querySelector('[data-open-pencil-node-id="'+copyNodes[section.dataset.view]+'"]');
       if(copy)copy.textContent=preferenceCopy[goal];
       const image=section.querySelector('.tavi-preference');
-      if(image){image.src=taviArt[['buyer','grower','both'][goal]];image.alt='';}
+      if(image){image.src=taviArt[['buyer','grower','both'][goal]];image.alt='';image.classList.remove('tavi-role-update');void image.offsetWidth;image.classList.add('tavi-role-update');}
       if(copy)copy.setAttribute('aria-label',preferenceCopy[goal]);
       section.querySelectorAll('[role="radio"]').forEach(option=>option.setAttribute('aria-checked',String(Number(option.dataset.goal)===goal)));
     });

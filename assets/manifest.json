@@ -6,7 +6,7 @@
   "integration": {
     "prototypeSource": "v1/prototype.mjs",
     "applicationComponents": "v1/application.mjs and v1/app-shell.mjs",
-    "penpotComponents": "Not integrated: live Penpot MCP identity preflight did not return a connected instance."
+    "penpotComponents": "Pending: no connected Penpot instance is available in this Codex session."
   },
   "designCodeMapping": {
     "tokens": {
@@ -22,7 +22,7 @@
     },
     "penpot": {
       "file": "AgriConnect-Shared-Master-Candidate",
-      "connectionStatus": "unavailable during this reconciliation",
+      "connectionStatus": "No connected Penpot instance in this Codex session; IDs and board edits remain unverified.",
       "componentIds": "Not verified; do not infer IDs from OpenPencil frame identifiers.",
       "reportedBoardNames": [
         "13a",
@@ -39,7 +39,8 @@
         "55a",
         "01 · Sign In",
         "41-contacts"
-      ]
+      ],
+      "reportedBoardsSource": "Collaborator handoff branch origin/penpot/design-handoff-reconciliation at 869a029; board identity/details have not been confirmed against the live Penpot file."
     },
     "components": [
       {
@@ -56,7 +57,9 @@
           "preference:both",
           "pending",
           "approved",
-          "recovery"
+          "recovery",
+          "selected-role-animation:180ms",
+          "reduced-motion:no-animation"
         ]
       },
       {
@@ -126,6 +129,32 @@
           "grower",
           "active-route",
           "role-switch"
+        ]
+      },
+      {
+        "name": "MembershipMascot",
+        "penpotComponentId": null,
+        "html": ".trade-mascot-membership",
+        "source": "v1/application.mjs and v1/app-shell.mjs",
+        "assets": "illustrations/tavi/manifest.json",
+        "states": [
+          "subscription:monthly",
+          "subscription:annual",
+          "payment:processing",
+          "payment:success",
+          "payment:failure"
+        ]
+      },
+      {
+        "name": "ContactUnlockedMascot",
+        "penpotComponentId": null,
+        "html": ".trade-mascot-inline",
+        "source": "v1/application.mjs and v1/app-shell.mjs",
+        "assets": "illustrations/tavi/manifest.json",
+        "states": [
+          "contact:unlocked",
+          "copy-number",
+          "call-number"
         ]
       }
     ],
@@ -531,6 +560,19 @@
         "previewSlug": "04-introduction",
         "visualScreenNumber": "04"
       }
+    },
+    "responsive": {
+      "baseline": "390×844",
+      "additionalViewports": [
+        "360×800",
+        "430×932",
+        "360×560"
+      ],
+      "touchTargetMin": "48px",
+      "keyboard": "focused inputs and submit actions remain visible in a short viewport",
+      "motion": "150–250ms purposeful transitions; honor prefers-reduced-motion",
+      "localization": "Allow native-script text wrapping without clipping or horizontal overflow"
     }
-  }
+  },
+  "mascots": "illustrations/tavi/manifest.json"
 }

@@ -113,6 +113,7 @@ export function mountApplication(map, model, semanticRouteId) {
     return n;
   };
   const img=(which=0)=>{const n=new Image();n.src=map.photos[which];n.alt=which?'Tomatoes in market crates':'Mangoes displayed at market';return n;};
+  const mascot=(name,alt)=>{const src=map.mascot?.[name];if(!src)return null;const n=new Image();n.src=src;n.alt=alt;n.className='trade-mascot-inline';return n;};
   const amount=(label,value,detail)=>{const n=make('div',null,'trade-amount-block');n.append(make('span',label),make('strong',value),make('small',detail));return n;};
   function dynamic(key){
     const lot=l(), bid=b(), deal=d();
@@ -181,11 +182,12 @@ export function mountApplication(map, model, semanticRouteId) {
       const field=make('input');field.type='tel';field.value=phone;field.readOnly=true;field.className='trade-contact-phone';field.setAttribute('aria-label','Unlocked contact phone number');
       const copy=button('Copy number',async()=>{try{if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(phone);s.notice='Phone number copied.';}catch{field.focus();field.select();try{document.execCommand('copy');}catch{}s.notice='Phone number selected for copying.';}render();},'trade-secondary');
       const call=make('a','Call number','trade-secondary');call.href='tel:+91900000105';call.setAttribute('aria-label','Call '+phone);
-      return group(row('Business','Konkan Orchard Trading',''),row('Phone number','Unlocked contact',phone),field,copy,call,row('Business address','12 Market Lane, Ratnagiri',''));
+      return group(row('Business','Konkan Orchard Trading',''),row('Phone number','Unlocked contact',phone),field,copy,call,mascot('contact-unlocked','Tavi celebrates your contact unlock'),row('Business address','12 Market Lane, Ratnagiri',''));
     }
     if(key==='history')return s.deals.length?group(...[...s.deals].reverse().map(x=>row(model.lot(s,x.lot).name,x.quantity+' kg · '+when(x.at),money(x.quantity*x.rate),()=>{selected=x.id;selectedLot=x.lot;go('deal-history');}))):list('', 'Completed trades will appear here.', [['Browse produce','market']]);
     if(key==='subscription'){
       const active=Boolean(s.plan&&s.planEnds>Date.now()), p=group(row('Membership',active?'Active':'Not active',active?s.plan:'Price to be confirmed'),note(active?'Buyer and Grower mode share this membership. Existing unlocked contacts remain available.':'One contact unlock is included per account. Choose monthly or annual membership for later contact unlocks. Prices are not confirmed.'));
+      if(!active){const art=mascot('membership','Tavi welcomes you to membership');if(art){art.classList.add('trade-mascot-membership');p.append(art);}}
       if(!active){
         for(const plan of ['Monthly','Annual']){const option=button(plan+' plan · price to be confirmed',()=>{if(s.subscriptionPayment.status==='processing')return;s.selectedPlan=plan;save();render();},'trade-plan-option');option.disabled=s.subscriptionPayment.status==='processing';option.setAttribute('aria-pressed',String(s.selectedPlan===plan));p.append(option);}
       }

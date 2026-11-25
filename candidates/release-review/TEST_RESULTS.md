@@ -7,6 +7,8 @@
 - Functional browser journeys passed for returning-user OTP sign-in, incomplete verification resume, upload cancel/retry, PAN correction retention, simulated annual and monthly checkout with inline failure/retry, shared free allowance, resumed contact unlock, phone copy/call actions, bid withdrawal confirmation, role switching, sign-out confirmation, empty states, decline confirmation for both roles and closed/sold-out stock updates preserving competing bids.
 - OTP, PAN, bank and review forms passed focus-visibility checks at 360×560. One staged attachment, identity fields and existing verification data were preserved in targeted recovery checks.
 - Wallet, recharge, top-up and wallet-balance UI/copy were absent from the generated interactive HTML.
+- The seven supplied transparent TAVI masters matched their reviewed semantic poses; all seven optimized WebP derivatives loaded at 640×640. Buyer, Grower and combined preference choices displayed their mapped poses. Membership/contact poses rendered at compact sizes without obscuring prices or contact actions.
+- Route metadata distinguishes `agri.market` from `onboarding.introduction` while preserving the existing `?review=` and `?screen=` links, including their shared visual number `04`.
 
 ## Artifacts
 
@@ -16,5 +18,5 @@
 ## Unverified
 
 - The Penpot connected-instance preflight did not succeed, so the 13-page migration visual spot-check and any shared design edits were not performed. No Penpot page was modified.
-- Tailscale Serve URLs were not verified from this workspace. The existing review bundle files were updated, but remote serving and the stable phone URLs remain unconfirmed.
+- The Penpot MCP tool reports no connected instance in this Codex session, so collaborator boards and component IDs could not be verified; no Penpot page was modified. The independent browser host also reported unavailable during inventory; the supplied Tailscale URLs are retained but not independently confirmed from this session.
 - Simulated OTP, files and payment are prototype behavior only. No real authentication, verification, payment, notification delivery or backend stock concurrency is implemented.

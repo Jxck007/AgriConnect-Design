@@ -17,6 +17,7 @@ try{
   const imgFor=key=>page.locator(`[data-view="${key}"] .tavi-illustration`);
   await capture('welcome','welcome-390');
   assert.equal(await imgFor('welcome').getAttribute('aria-hidden'),'true');
+  assert.match(await imgFor('welcome').getAttribute('src'),/^data:image\/webp;base64,/,'welcome must use the approved transparent Tavi raster derivative');
   await capture('language','language-390');
   assert.equal(await page.locator('[data-view="language"] [role="progressbar"]').getAttribute('aria-valuetext'),'Step 1 of 4: Account setup');
   assert.deepEqual(await page.locator('[data-view="language"] [role="radio"][aria-checked="false"] .language-selection-indicator svg').evaluateAll(svgs=>svgs.map(svg=>getComputedStyle(svg).display)),['none','none']);
@@ -30,12 +31,14 @@ try{
   await option('Sell produce').click();
   assert.equal(await page.locator('[data-view="preference-1"]').isVisible(),true);
   assert.notEqual(await imgFor('preference-1').getAttribute('src'),buyerImage);
+  assert.equal(await imgFor('preference-1').getAttribute('src'),await page.evaluate(()=>window.agriTaviAssets.grower));
   assert.match(await page.locator('[data-view="preference-1"]').innerText(),/List your harvest, respond to offers and connect with buyers/);
   assert.equal(await page.locator('[data-view="preference-1"] [role=radio][aria-checked=true]').getAttribute('aria-label'),'Sell produce');
   await page.screenshot({path:`${shots}/preference-grower-390.png`});
   const growerImage=await imgFor('preference-1').getAttribute('src');
   await option('Buy and sell').click();
   assert.notEqual(await imgFor('preference-2').getAttribute('src'),growerImage);
+  assert.equal(await imgFor('preference-2').getAttribute('src'),await page.evaluate(()=>window.agriTaviAssets.both));
   assert.match(await page.locator('[data-view="preference-2"]').innerText(),/Buy and sell from one account/);
   await page.screenshot({path:`${shots}/preference-buyer-grower-390.png`});
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('agriconnect-onboarding-demo')).preference),2);
