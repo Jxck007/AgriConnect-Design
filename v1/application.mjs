@@ -1,4 +1,4 @@
-export function mountApplication(map, model) {
+export function mountApplication(map, model, semanticRouteId) {
   const shell=document.getElementById('trade-app'), host=shell.querySelector('.trade-body');
   const onboarding=document.querySelector('main'), modal=document.getElementById('action-sheet');
   const store='agriconnect-v1';
@@ -228,6 +228,7 @@ export function mountApplication(map, model) {
   }
   function render(){
     const spec=map.catalog[current];if(!spec)return;
+    host.setAttribute('data-route-id',semanticRouteId(current));
     const market= current==='lot-details';
     const heading=market?l().name:spec.title;
     const sub=market?l().region+' · Lot '+l().id:spec.copy;

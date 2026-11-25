@@ -743,7 +743,7 @@ button.trade-row{cursor:pointer}
 <header class="trade-header"></header><div class="trade-body" tabindex="-1"></div>
 <div class="trade-actions"></div><nav class="trade-nav" aria-label="Main navigation"></nav>
 </section><script>
-  (function mountApplication(map, model) {
+  (function mountApplication(map, model, semanticRouteId) {
   const shell=document.getElementById('trade-app'), host=shell.querySelector('.trade-body');
   const onboarding=document.querySelector('main'), modal=document.getElementById('action-sheet');
   const store='agriconnect-v1';
@@ -973,6 +973,7 @@ button.trade-row{cursor:pointer}
   }
   function render(){
     const spec=map.catalog[current];if(!spec)return;
+    host.setAttribute('data-route-id',semanticRouteId(current));
     const market= current==='lot-details';
     const heading=market?l().name:spec.title;
     const sub=market?l().region+' · Lot '+l().id:spec.copy;
@@ -1205,5 +1206,11 @@ button.trade-row{cursor:pointer}
     s.plan=plan;s.planEnds=now+(plan==='Annual'?365:30)*day;return true;
   }
   return {fresh,get,lot,active,eligible,bid,edit,withdraw,decline,counter,accept,unlock,subscribe,expiry:12*hour};
-})());
+})(),(function semanticRouteId(screen) {
+  const key = String(screen);
+  const safe = key.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const isOnboarding = ['welcome','signin','language','preference','introduction','mobile','otp',
+    'business','pan','aadhaar','bank','review','pending','approved','correction'].includes(key);
+  return `${isOnboarding ? 'onboarding' : 'agri'}.${safe}`;
+}));
   </script></html>

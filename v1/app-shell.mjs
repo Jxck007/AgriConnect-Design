@@ -1,6 +1,7 @@
 import {assemblePrototype} from './prototype.mjs';
 import {mountApplication} from './application.mjs';
 import {tradeModel} from './trade-model.mjs';
+import {semanticRouteId} from './route-identities.mjs';
 export function applicationHtml(views,fragments,map) {
   const prepared=structuredClone(map);
   const app=prepared.app;
@@ -66,6 +67,6 @@ button.trade-row{cursor:pointer}
 <div class="trade-actions"></div><nav class="trade-nav" aria-label="Main navigation"></nav>
 </section>`;
   return intact.replace('</html>',content+`<script>
-  (${mountApplication.toString()})(${JSON.stringify(prepared.app).replaceAll('<','\\u003c')},(${tradeModel.toString()})());
+  (${mountApplication.toString()})(${JSON.stringify(prepared.app).replaceAll('<','\\u003c')},(${tradeModel.toString()})(),(${semanticRouteId.toString()}));
   </script></html>`);
 }

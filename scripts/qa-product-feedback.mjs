@@ -3,6 +3,7 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {tradeModel} from '../v1/trade-model.mjs';
+import {semanticRouteId} from '../v1/route-identities.mjs';
 const {chromium}=await import(process.env.AGRI_PLAYWRIGHT||'playwright');
 const base=process.env.AGRI_PROTOTYPE_URL||pathToFileURL(new URL('../candidates/release-review/Prototype.html',import.meta.url).pathname).href;
 const browser=await chromium.launch({headless:true,executablePath:process.env.AGRI_CHROMIUM||undefined,chromiumSandbox:true});
@@ -29,6 +30,7 @@ try{
     await page.setViewportSize({width:w,height:h});
     for(const route of allRoutes){
       await page.goto(urlFor(route));await page.locator('#trade-app:not([hidden])').waitFor();
+      assert.equal(await page.locator('.trade-body').getAttribute('data-route-id'),semanticRouteId(route),`${route}: semantic route ID missing`);
       const m=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,title:document.querySelector('.trade-body h1')?.textContent,controls:[...document.querySelectorAll('#trade-app button,#trade-app input,#trade-app select,#trade-app a')].filter(n=>n.getClientRects().length).map(n=>({name:n.getAttribute('aria-label')||n.name||n.textContent||n.placeholder,box:(()=>{const r=n.getBoundingClientRect();return [r.width,r.height]})()}))}));
       assert.ok(m.title,`${route}: title missing`);assert.ok(m.scroll<=w,`${route} ${w}px overflow ${m.scroll}`);
       for(const c of m.controls){assert.ok(c.name?.trim(),`${route}: unnamed control`);assert.ok(c.box[0]>=44&&c.box[1]>=44,`${route}: undersized control ${c.box}`);}
