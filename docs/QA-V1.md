@@ -6,7 +6,9 @@ The interactive v1 HTML prototype covers onboarding, Buyer, Grower, trade and Ac
 
 ## Verified
 
-- OpenPencil exported the master, six module files, 54 individual screen PNGs and five interaction-state PNGs. Reviewed the full contact sheet, plus larger samples across all modules.
+- The canonical Penpot Cloud file was edited through its connected MCP session. Approved TAVI poses are embedded in the file media library and placed on Welcome, Buyer/Grower selection variants, trade guidance, verification success, contact unlock, subscription and payment-state boards.
+- Penpot exports verified the Welcome, trade guidance, verification success, contact unlock, contextual paywall, plan selection, payment processing, payment success, payment failure/retry and pending/status-check layouts.
+- Penpot pages now have seven numbered active module names. Five legacy and state collections remain explicitly marked `Archive`; the empty external-components page was removed after confirming it had no shapes or flows. Cross-page reparenting was unavailable through the connected Penpot API, so the preserved archival boards were not moved or deleted.
 - `./scripts/qa-offline.sh` passed. It reported 262 local snapshot lint findings and zero errors; this lint covers a recovery `.fig`, not the canonical Penpot file.
 - Browser walkthrough covered OTP autofill, account verification, buyer bid, grower counter, buyer acceptance and contact unlock. The accepted 100 kg reduced the mango lot from 500 kg to 400 kg.
 - Membership activates only after simulated provider success. The prototype simulates success, failure and pending returns without collecting payment or sending external messages. Pending payments block duplicate attempts; checking a pending status simulates a confirmed return.
@@ -19,7 +21,7 @@ The interactive v1 HTML prototype covers onboarding, Buyer, Grower, trade and Ac
 
 Regional language names render in their scripts and the chosen language is persisted. The remaining strings are English and need translation and native-speaker review. Dates, rates and service outcomes use fictional data. No usability study with buyers or growers was run.
 
-The canonical Penpot design was not edited or linted in this session: the required Penpot editor tab was not open, so the repository's identity/MCP preflight could not be completed. The HTML route inventory now contains only the replacement subscription and payment routes; old design node mappings require verification and removal in the live Penpot file after the editor is connected.
+No dedicated Penpot lint was available through the connected API. Penpot-to-HTML parity is verified for contact-unlock gating, two plans, direct simulated checkout, processing, success, failure/retry and pending/status check. Prices, billing rules, expiry and renewal remain unconfigured. Some legacy benchmark and empty-state boards remain in clearly labeled archive pages pending a safe cross-page move workflow; component references and prototype links were preserved.
 
 See [customer journey and decision register](JOURNEY-V1.md) for unresolved business rules. Subscription prices, billing terms, expiry and renewal rules are not confirmed and are not represented as configured.
 
