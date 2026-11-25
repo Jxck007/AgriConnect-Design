@@ -1,5 +1,6 @@
 import {onboardingClient} from './onboarding-client.mjs';
 import {marketClient} from './market-client.mjs';
+import {semanticRouteId} from './route-identities.mjs';
 import {existsSync,readFileSync} from 'node:fs';
 
 const fontPath=new URL('../assets/Manrope.ttf',import.meta.url);
@@ -17,7 +18,7 @@ export function assemblePrototype(views, controls, fragments, map=null) {
   // Sign in is a dedicated responsive HTML form below. Omit any legacy canvas
   // placeholder with the same route key to avoid two competing sign-in screens.
   const pages = Object.keys(views).filter(key=>key!=='signin').map(key =>
-    '<section class="screen" data-view="'+key+'" aria-label="'+labels[key]+'" '+(key==='welcome'?'':'hidden')+'>'+fragments[key]+'</section>').join('\n');
+    '<section class="screen" data-view="'+key+'" data-route-id="'+semanticRouteId(key)+'" aria-label="'+labels[key]+'" '+(key==='welcome'?'':'hidden')+'>'+fragments[key]+'</section>').join('\n');
   return `<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -90,7 +91,7 @@ dialog button {background:#18543c;color:white;border:0;border-radius:12px;min-he
 </style>
 ${iconSprite}
 <main>${pages}
-<section class="screen" data-view="signin" aria-label="Sign in" hidden>
+<section class="screen" data-view="signin" data-route-id="onboarding.signin" aria-label="Sign in" hidden>
   <div class="auth-entry">
     <button class="auth-back" id="signin-back" type="button">‹ Back</button>
     <h1>Sign in</h1>

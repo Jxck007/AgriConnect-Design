@@ -7,5 +7,530 @@
     "prototypeSource": "v1/prototype.mjs",
     "applicationComponents": "v1/application.mjs and v1/app-shell.mjs",
     "penpotComponents": "Not integrated: live Penpot MCP identity preflight did not return a connected instance."
+  },
+  "designCodeMapping": {
+    "tokens": {
+      "source": "docs/DESIGN.md",
+      "cssSource": "v1/app-shell.mjs",
+      "families": [
+        "color",
+        "typography",
+        "spacing",
+        "rounded",
+        "motion"
+      ]
+    },
+    "penpot": {
+      "file": "AgriConnect-Shared-Master-Candidate",
+      "connectionStatus": "unavailable during this reconciliation",
+      "componentIds": "Not verified; do not infer IDs from OpenPencil frame identifiers.",
+      "reportedBoardNames": [
+        "13a",
+        "13b",
+        "15",
+        "16",
+        "25a",
+        "35a",
+        "43a",
+        "45-plans",
+        "51a",
+        "52a",
+        "55",
+        "55a",
+        "01 · Sign In",
+        "41-contacts"
+      ]
+    },
+    "components": [
+      {
+        "name": "TaviSceneGraphic",
+        "penpotComponentId": null,
+        "html": "img.tavi-illustration",
+        "source": "v1/onboarding-client.mjs",
+        "assets": "illustrations/tavi/manifest.json",
+        "states": [
+          "welcome",
+          "language",
+          "preference:buyer",
+          "preference:grower",
+          "preference:both",
+          "pending",
+          "approved",
+          "recovery"
+        ]
+      },
+      {
+        "name": "RolePreferenceChoice",
+        "penpotComponentId": null,
+        "html": "[role=radio][data-goal]",
+        "source": "v1/onboarding-client.mjs",
+        "assets": "illustrations/tavi/manifest.json",
+        "states": [
+          "buyer",
+          "grower",
+          "both",
+          "selected",
+          "unselected"
+        ]
+      },
+      {
+        "name": "IllustratedEmptyState",
+        "penpotComponentId": null,
+        "html": ".trade-empty-illustration",
+        "source": "v1/application.mjs",
+        "assets": "illustrations/tavi/manifest.json",
+        "states": [
+          "incoming-empty",
+          "active-bids-empty",
+          "grower-negotiations-empty",
+          "market-empty",
+          "history-empty"
+        ]
+      },
+      {
+        "name": "SubscriptionPlanChoice",
+        "penpotComponentId": null,
+        "html": ".trade-plan-option",
+        "source": "v1/application.mjs",
+        "assets": null,
+        "states": [
+          "monthly",
+          "annual",
+          "selected",
+          "processing",
+          "failure",
+          "success"
+        ]
+      },
+      {
+        "name": "UnlockedContactActions",
+        "penpotComponentId": null,
+        "html": ".trade-contact-phone + Copy/Call actions",
+        "source": "v1/application.mjs",
+        "assets": "icons/manifest.json",
+        "states": [
+          "locked",
+          "unlocked",
+          "copied",
+          "call"
+        ]
+      },
+      {
+        "name": "ApplicationNavigation",
+        "penpotComponentId": null,
+        "html": ".app-bottom-nav",
+        "source": "v1/app-shell.mjs",
+        "assets": "icons/manifest.json",
+        "states": [
+          "buyer",
+          "grower",
+          "active-route",
+          "role-switch"
+        ]
+      }
+    ],
+    "routePolicy": "Semantic IDs are stable and independent from visual numbering. Existing ?screen=<legacy-key> and ?review=<legacy-key> URLs are preserved.",
+    "routes": {
+      "welcome": {
+        "routeId": "onboarding.welcome",
+        "reviewKey": "welcome",
+        "htmlRoute": "welcome",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "signin": {
+        "routeId": "onboarding.signin",
+        "reviewKey": "signin",
+        "htmlRoute": "signin",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "language": {
+        "routeId": "onboarding.language",
+        "reviewKey": "language",
+        "htmlRoute": "language",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "preference": {
+        "routeId": "onboarding.preference",
+        "reviewKey": "preference",
+        "htmlRoute": "preference",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "introduction": {
+        "routeId": "onboarding.introduction",
+        "reviewKey": "introduction",
+        "htmlRoute": "introduction",
+        "prototypeQuery": "review",
+        "indexQuery": "screen",
+        "visualScreenNumber": "04",
+        "benchmarkName": "How Trading Works"
+      },
+      "mobile": {
+        "routeId": "onboarding.mobile",
+        "reviewKey": "mobile",
+        "htmlRoute": "mobile",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "otp": {
+        "routeId": "onboarding.otp",
+        "reviewKey": "otp",
+        "htmlRoute": "otp",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "business": {
+        "routeId": "onboarding.business",
+        "reviewKey": "business",
+        "htmlRoute": "business",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "pan": {
+        "routeId": "onboarding.pan",
+        "reviewKey": "pan",
+        "htmlRoute": "pan",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "aadhaar": {
+        "routeId": "onboarding.aadhaar",
+        "reviewKey": "aadhaar",
+        "htmlRoute": "aadhaar",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "bank": {
+        "routeId": "onboarding.bank",
+        "reviewKey": "bank",
+        "htmlRoute": "bank",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "review": {
+        "routeId": "onboarding.review",
+        "reviewKey": "review",
+        "htmlRoute": "review",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "pending": {
+        "routeId": "onboarding.pending",
+        "reviewKey": "pending",
+        "htmlRoute": "pending",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "approved": {
+        "routeId": "onboarding.approved",
+        "reviewKey": "approved",
+        "htmlRoute": "approved",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "correction": {
+        "routeId": "onboarding.correction",
+        "reviewKey": "correction",
+        "htmlRoute": "correction",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "buyer-home": {
+        "routeId": "agri.buyer-home",
+        "reviewKey": "buyer-home",
+        "group": "Buyer",
+        "htmlRoute": "buyer-home",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "market": {
+        "routeId": "agri.market",
+        "reviewKey": "market",
+        "legacyPreviewKey": "marketplace",
+        "group": "Buyer",
+        "htmlRoute": "market",
+        "prototypeQuery": "review",
+        "indexQuery": "screen",
+        "visualScreenNumber": "04",
+        "benchmarkName": "Buyer Marketplace"
+      },
+      "search": {
+        "routeId": "agri.search",
+        "reviewKey": "search",
+        "group": "Buyer",
+        "htmlRoute": "search",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "lot-details": {
+        "routeId": "agri.lot-details",
+        "reviewKey": "lot-details",
+        "group": "Buyer",
+        "htmlRoute": "lot-details",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "competition": {
+        "routeId": "agri.competition",
+        "reviewKey": "competition",
+        "group": "Buyer",
+        "htmlRoute": "competition",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "place-bid": {
+        "routeId": "agri.place-bid",
+        "reviewKey": "place-bid",
+        "group": "Buyer",
+        "htmlRoute": "place-bid",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "bid-review": {
+        "routeId": "agri.bid-review",
+        "reviewKey": "bid-review",
+        "group": "Buyer",
+        "htmlRoute": "bid-review",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "active-bids": {
+        "routeId": "agri.active-bids",
+        "reviewKey": "active-bids",
+        "group": "Buyer",
+        "htmlRoute": "active-bids",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "bid-detail": {
+        "routeId": "agri.bid-detail",
+        "reviewKey": "bid-detail",
+        "group": "Buyer",
+        "htmlRoute": "bid-detail",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "bid-edit": {
+        "routeId": "agri.bid-edit",
+        "reviewKey": "bid-edit",
+        "group": "Buyer",
+        "htmlRoute": "bid-edit",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "grower-home": {
+        "routeId": "agri.grower-home",
+        "reviewKey": "grower-home",
+        "group": "Grower",
+        "htmlRoute": "grower-home",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "inventory": {
+        "routeId": "agri.inventory",
+        "reviewKey": "inventory",
+        "group": "Grower",
+        "htmlRoute": "inventory",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "listing-create": {
+        "routeId": "agri.listing-create",
+        "reviewKey": "listing-create",
+        "group": "Grower",
+        "htmlRoute": "listing-create",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "listing-media": {
+        "routeId": "agri.listing-media",
+        "reviewKey": "listing-media",
+        "group": "Grower",
+        "htmlRoute": "listing-media",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "listing-review": {
+        "routeId": "agri.listing-review",
+        "reviewKey": "listing-review",
+        "group": "Grower",
+        "htmlRoute": "listing-review",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "listing-detail": {
+        "routeId": "agri.listing-detail",
+        "reviewKey": "listing-detail",
+        "group": "Grower",
+        "htmlRoute": "listing-detail",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "listing-edit": {
+        "routeId": "agri.listing-edit",
+        "reviewKey": "listing-edit",
+        "group": "Grower",
+        "htmlRoute": "listing-edit",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "incoming": {
+        "routeId": "agri.incoming",
+        "reviewKey": "incoming",
+        "group": "Grower",
+        "htmlRoute": "incoming",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "grower-bid": {
+        "routeId": "agri.grower-bid",
+        "reviewKey": "grower-bid",
+        "group": "Grower",
+        "htmlRoute": "grower-bid",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "counter": {
+        "routeId": "agri.counter",
+        "reviewKey": "counter",
+        "group": "Grower",
+        "htmlRoute": "counter",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "counter-review": {
+        "routeId": "agri.counter-review",
+        "reviewKey": "counter-review",
+        "group": "Grower",
+        "htmlRoute": "counter-review",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "acceptance": {
+        "routeId": "agri.acceptance",
+        "reviewKey": "acceptance",
+        "group": "Trade",
+        "htmlRoute": "acceptance",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "deal-accepted": {
+        "routeId": "agri.deal-accepted",
+        "reviewKey": "deal-accepted",
+        "group": "Trade",
+        "htmlRoute": "deal-accepted",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "contact-pending": {
+        "routeId": "agri.contact-pending",
+        "reviewKey": "contact-pending",
+        "group": "Trade",
+        "htmlRoute": "contact-pending",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "contacts": {
+        "routeId": "agri.contacts",
+        "reviewKey": "contacts",
+        "group": "Trade",
+        "htmlRoute": "contacts",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "history": {
+        "routeId": "agri.history",
+        "reviewKey": "history",
+        "group": "Trade",
+        "htmlRoute": "history",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "deal-history": {
+        "routeId": "agri.deal-history",
+        "reviewKey": "deal-history",
+        "group": "Trade",
+        "htmlRoute": "deal-history",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "subscription": {
+        "routeId": "agri.subscription",
+        "reviewKey": "subscription",
+        "group": "Monetization",
+        "htmlRoute": "subscription",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "account": {
+        "routeId": "agri.account",
+        "reviewKey": "account",
+        "group": "Account",
+        "htmlRoute": "account",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "role-switch": {
+        "routeId": "agri.role-switch",
+        "reviewKey": "role-switch",
+        "group": "Account",
+        "htmlRoute": "role-switch",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "profile": {
+        "routeId": "agri.profile",
+        "reviewKey": "profile",
+        "group": "Account",
+        "htmlRoute": "profile",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "notifications": {
+        "routeId": "agri.notifications",
+        "reviewKey": "notifications",
+        "group": "Account",
+        "htmlRoute": "notifications",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "language-settings": {
+        "routeId": "agri.language-settings",
+        "reviewKey": "language-settings",
+        "group": "Account",
+        "htmlRoute": "language-settings",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "help": {
+        "routeId": "agri.help",
+        "reviewKey": "help",
+        "group": "Account",
+        "htmlRoute": "help",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      }
+    },
+    "legacyVisualAliases": {
+      "marketplace": {
+        "routeId": "agri.market",
+        "reviewKey": "market",
+        "visualNumber": "04",
+        "benchmarkName": "Buyer Marketplace",
+        "previewSlug": "04-buyer-marketplace",
+        "visualScreenNumber": "04"
+      },
+      "introduction": {
+        "routeId": "onboarding.introduction",
+        "reviewKey": "introduction",
+        "visualNumber": "04",
+        "benchmarkName": "How Trading Works",
+        "previewSlug": "04-introduction",
+        "visualScreenNumber": "04"
+      }
+    }
   }
 }
