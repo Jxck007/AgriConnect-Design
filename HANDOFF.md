@@ -1,5 +1,16 @@
 # Handoff
 
+## Current verified checkpoint — 2026-11-25
+
+This section supersedes older OpenPencil-current-state notes below. The supplied `AGENTS.md` identifies Penpot Cloud as authoritative. This Codex session's Penpot `execute_code` call returned “No Penpot instance connected for user token,” and browser inventory reported the browser access host unavailable. No Penpot page was read or changed; collaborator ownership, current board visuals, component IDs and live-save status are not verified. Do not edit shared boards until the canonical-file preflight and ownership coordination succeed.
+
+- Local implementation branch: `codex/premium-guided-onboarding`; latest local checkpoint before this handoff update: `8b387de` (includes the collaborator's PR #4 handoff commit); local branch is ahead of remote PR #3. PR #3 has not yet been updated or merged.
+- TAVI assets: seven supplied transparent PNG masters were verified byte-for-byte and retained under `assets/mascot/tavi/`; optimized 640×640 WebP derivatives are embedded in the HTML. Screen, role, state and component mappings live in the existing asset manifests.
+- Generated candidate and review index are in `candidates/release-review/`. The local served package at `/tmp/agriconnect-review-site/` has matching HTML SHA-256 hashes. The two supplied Tailscale URLs could not be queried from this session because DNS resolution failed; do not claim remote serving is verified.
+- QA: offline QA passed (262 informational lint findings, zero errors); Playwright passed the 34 customer routes at 360×800, 390×844 and 430×932, guided onboarding on 12 screens at the same sizes, the 360×560 simulated keyboard viewport, OTP/recovery, monthly/annual checkout retry, free contact, bid actions, role switching, sign-out and no-wallet content. Screenshots are in `candidates/release-review/screenshots/`.
+- The collaborator handoff has proposed separate PAN/bank error pages, payment-method/result screens, role-specific notifications, a second role-switch confirmation and a cancellation/dispute flow. Existing HTML already covers inline verification recovery, direct simulated monthly/annual payment with inline retry, decline dialogs and one-step role switching. The role-specific notification audience and cancellation/dispute policy remain unresolved; do not implement these proposals without live-board review and product confirmation.
+- Remote refs fetched: PR #1 and #2 heads are ancestors of PR #3. The only additional current head is PR #4 (`penpot/design-handoff-reconciliation`, commit `869a029`), a handoff-only change; its commit is preserved locally as `8b387de`. GitHub API/CLI metadata and required-check status could not be retrieved, so do not merge PRs until those checks and live Penpot reconciliation are available.
+
 ## Current state
 
 - Branch: `codex/product-refinement`. The live tab identifies itself as `AgriConnect-Master` and lists onboarding, interaction states, Buyer, Grower, Trade, Monetization and Account pages. Local tab identity is confirmed; current remote synchronization and share-room exclusivity have not been independently verified. No live edit was made.

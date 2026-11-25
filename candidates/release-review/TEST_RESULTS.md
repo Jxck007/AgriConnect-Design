@@ -14,6 +14,7 @@
 
 - `feedback-test-results.json` records the browser/version, viewport matrix, checks and screenshot list.
 - `screenshots/feedback/` contains the meaningful captures, including empty bid states, membership failure, sign-in, contact unlock, role switch, withdrawal and closed listing.
+- `screenshots/tavi-before-after.jpg` compares the previous mascot treatment with the supplied transparent TAVI poses across onboarding, verification, membership and contact unlock.
 
 ## Unverified
 

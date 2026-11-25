@@ -62,3 +62,29 @@ The authoritative Penpot file and collaborator pages remain untouched. Do not co
 | `account-verification-status` (`51a`) | `ae2b10f2-d048-55ff-bb28-3cdd6b095668` / `34f59b91-a79c-8083-8009-0012d4eff061` | `51a-verification-status` (proposed) | Cloned `51-profile`; displays `PAN verification` (`Verified · Read-only`), `Aadhaar verification` (`Verified · Read-only`), `Overall status` (`Action required`), `Bank verification` (`Failed`), `Update bank details` CTA. | Clicking Verification Status in `50/51` opens `51a` instead of initial onboarding; resubmit CTA appears only for failed/required items. | None. | Verified items are read-only; only failed/pending items allow resubmission. |
 | `grower-notifications` (`52a`) & `buyer-notifications` (`52`) | `ae2b10f2-d048-55ff-bb28-3cdd6b095668` / `6c8a2e5a-556a-53b7-9d16-f99d4cb2140d`, `34f59b91-a79c-8083-8009-0012d4bb0e6e` | `52-notifications` (role-filtered) | Split into `52-notifications (Buyer)` (`Counter quote received`, `Bid accepted`, `Outbid alert`) and `52a-notifications (Grower)` (`New bid received`, `Bid withdrawn`, `Counter quote accepted`). | Buyer never sees `New bid received` for own bid; Grower sees `New bid received` and `Bid withdrawn` with buyer/produce/rate. | None. | Notification feed filters strictly by active role (Buyer vs. Grower). |
 | `account-role-switch` (`55`, `55a`) | `ae2b10f2-d048-55ff-bb28-3cdd6b095668` / `34f59b91-a79c-8083-8009-0011f820935e`, `34f59b91-a79c-8083-8009-0012d48248a2` | `55-role-switch` (`role-switch`) | `Page title` (`Switch role`) at `py: 0`; two `350×76` role buttons below (`Buyer mode · Active` in `#18543C` green bar with `#FFFFFF` text; `Grower mode` unselected `#FFFFFF`/`#D7DFD9`); `55a` shows `Grower mode · Active` in `#18543C` green bar; `Confirm role switch` CTA. | Tapping alternate role highlights it in `#18543C` green; `Confirm role switch` updates active role, dashboard (`17` vs `27`), and bottom navigation. | None. | Active role clearly indicated in `#18543C`; ≥48px touch target; updates nav on confirm. |
+
+---
+
+## TAVI implementation and reconciliation status — 2026-11-25
+
+- Supplied TAVI collection is integrated in the HTML candidate. Seven original transparent PNGs are preserved byte-for-byte, with 640×640 transparent WebP derivatives used in the prototype. `assets/illustrations/tavi/manifest.json` maps each pose, screen, asset ID, and component; `assets/manifest.json` maps code locations, semantic routes, tokens, states, icons, and responsive expectations.
+- The onboarding role choices use the buyer, grower, and guide poses. Welcome and verification success use their matching poses. The guide is reused for language, pending/recovery and empty states. Membership art is 64×64 below the explanation; contact-unlocked art is 72×72 after the phone, Copy, and Call actions. No raster asset is represented as an editable SVG.
+- `market` and `introduction` have distinct semantic IDs (`agri.market`, `onboarding.introduction`) while retaining their historic visual number `04` and existing `?review=` / `?screen=` links.
+- Collaborator handoff commit `869a029` on `origin/penpot/design-handoff-reconciliation` is included locally as `8b387de`. It changes only this existing tracking file. Its board IDs and proposed states are a handoff source, not a live Penpot verification.
+
+### HTML comparison against the collaborator handoff
+
+| Handoff area | Existing HTML implementation | Reconciliation status |
+| --- | --- | --- |
+| Welcome, Sign In, OTP (`01`, `15`, `16`) | Get Started and Sign In; returning users use OTP and skip registration. | Behavior already exists; no duplicate routes added. Live board visual comparison pending. |
+| PAN/bank failures (`13a`, `13b`, `51a`) | Action-required reasons and correction actions live in Profile; PAN/Aadhaar and bank remain grouped in onboarding. | Separate failed/status screens in the handoff conflict with the approved inline-recovery flow. Keep inline until the live boards and owner intent are confirmed. |
+| Buyer/Grower decline (`25a`, `35a`) | Both roles use accessible confirmation dialogs and retain bid history. | Functionality already exists; no standalone confirmation pages added. |
+| Contacts (`41`) | Phone, Copy Number, Call Number; locked contacts remain masked. | Existing behavior retained; new TAVI pose sits after the actions. |
+| Subscription (`45-plans`, `45a`, `45b`) | Monthly and annual plans; simulated direct checkout with contextual processing, success, failure and retry. | Existing behavior retained. Proposed payment-method selection and separate result screens are not added without product confirmation. No wallet UI. |
+| Dispute/cancel (`43a`) | No cancellation, dispute ticket or review flow. | Handoff introduces new dispute policy and notification semantics. Not implemented pending product decision. |
+| Notifications (`52a`) | Empty state is present; notification records are currently shared in the prototype feed. | Role-filtering from handoff is a real difference; recipient/audience semantics need confirmation before changing behavior. |
+| Role switch (`55`, `55a`) | Dedicated screen switches role and updates dashboard/navigation immediately. | Handoff proposes a second confirmation state. Keep current tested one-screen switch pending live visual review and confirmation. |
+
+### Live design boundary
+
+Penpot `high_level_overview` loaded, but `execute_code` returned “No Penpot instance connected for user token.” The browser host also reported unavailable. Canonical file identity, collaborator edit ownership, board contents, component IDs, migration renders and save state therefore remain unverified. No Penpot edits were made. The HTML candidate, assets, tests and screenshots are local implementation changes awaiting a connected live-file review.

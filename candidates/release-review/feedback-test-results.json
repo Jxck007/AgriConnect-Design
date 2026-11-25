@@ -22,6 +22,8 @@
   "customerRoutes": 34,
   "checks": [
     "all customer routes have accessible named controls and no horizontal overflow",
+    "semantic route IDs resolve for all customer routes",
+    "membership and contact TAVI WebP assets load at expected dimensions",
     "OTP sign in for a returning user",
     "new account entry and incomplete verification resume",
     "verification correction retains PAN and related data",
@@ -46,12 +48,14 @@
     "account-390.png",
     "role-switch-390.png",
     "subscription-390.png",
+    "contacts-390.png",
     "history-390.png",
     "signin-390.png",
     "upload-recovery-390.png",
     "annual-payment-failure-390.png",
     "free-contact-unlocked-390.png",
     "membership-payment-failure-390.png",
-    "bid-withdrawn-390.png"
+    "bid-withdrawn-390.png",
+    "tavi-before-after.jpg"
   ]
 }

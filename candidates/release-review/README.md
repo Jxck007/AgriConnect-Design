@@ -5,6 +5,7 @@
 - `SCREEN_INVENTORY.md`: current route-level inventory for this HTML candidate; it does not claim that Penpot pages were verified.
 - `feedback-test-results.json` and `TEST_RESULTS.md`: tested journeys, viewport matrix, results and remaining limits.
 - `assets/illustrations/tavi/manifest.json`: approved supplied TAVI PNG masters, optimized WebP derivatives, pose-to-screen mapping and HTML component placements. `assets/mascot/tavi/` contains the preserved raster masters and generated WebPs.
+- `screenshots/tavi-before-after.jpg`: before/after comparison of the mascot integration.
 - Stable semantic routes (`agri.market`, `onboarding.introduction`) remain separate from the legacy visual `04` names; existing review links remain unchanged.
 - `screenshots/feedback/`: current browser captures from this candidate.
 - `AgriConnect-Editable.fig` and staged files are historical recovery/reference artifacts only. Penpot Cloud remains the collaborative design source of truth; these local exports are not current or synchronized design copies.
