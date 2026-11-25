@@ -1,0 +1,11 @@
+{
+  "project": "AgriConnect · Harvest Ledger",
+  "illustrations": "illustrations/tavi/manifest.json",
+  "icons": "icons/manifest.json",
+  "referencePolicy": "Original Tavi PNG concepts supplied by the user are visual references only. Repository Tavi illustrations are authored SVG assets and are identified as editable vectors. No raster reference is represented as an SVG conversion.",
+  "integration": {
+    "prototypeSource": "v1/prototype.mjs",
+    "applicationComponents": "v1/application.mjs and v1/app-shell.mjs",
+    "penpotComponents": "Not integrated: live Penpot MCP identity preflight did not return a connected instance."
+  }
+}

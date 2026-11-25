@@ -20,7 +20,7 @@ export function onboardingClient(map, show, current, preferences) {
   const draftStore='agriconnect-onboarding-demo';
   let saved={};try{saved=JSON.parse(localStorage.getItem(draftStore))??{};}catch{}
   saved.values=saved.values??{};let signinMode=Boolean(saved.signinMode);
-  const persist=()=>{try{saved.values=Object.fromEntries(Object.entries(fields).map(([key,items])=>[key,Object.fromEntries(Object.entries(items).map(([id,input])=>[id,input.value]))]));saved.documentFile=documentFile;saved.signinMode=signinMode;localStorage.setItem(draftStore,JSON.stringify(saved));}catch{}};
+  const persist=()=>{try{saved.values=Object.fromEntries(Object.entries(fields).map(([key,items])=>[key,Object.fromEntries(Object.entries(items).map(([id,input])=>[id,input.value]))]));saved.documentFile=documentFile;saved.signinMode=signinMode;saved.preference=preferences().goal;saved.language=preferences().language;localStorage.setItem(draftStore,JSON.stringify(saved));}catch{}};
   const overlay=document.querySelector('#action-sheet');
   const notification=document.querySelector('#sms-notification');
   let code='', expires=0, resendAt=0, arrived=false, otpVerified=false, codeTimer=0, generation=0;

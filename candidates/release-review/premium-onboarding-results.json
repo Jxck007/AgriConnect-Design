@@ -1,0 +1,32 @@
+[
+  {
+    "test": "Tavi assets load in six onboarding contexts; role choice updates illustration, guidance, selection and persists",
+    "pass": true
+  },
+  {
+    "test": "Language selection persists and keyboard arrow navigation updates radio state",
+    "pass": true
+  },
+  {
+    "test": "12 onboarding screens at 360×800, 390×844 and 430×932; no horizontal overflow, unnamed controls or targets under 48px",
+    "pass": true
+  },
+  {
+    "test": "Phone and OTP fields remain in view with a 380px simulated keyboard viewport",
+    "pass": true,
+    "phone": {
+      "top": 229,
+      "bottom": 278.6875,
+      "height": 380
+    },
+    "otp": {
+      "top": 229,
+      "bottom": 278.6875,
+      "height": 380
+    }
+  },
+  {
+    "test": "Notifications empty state renders Tavi artwork and all four bottom-navigation icons use the shared SVG sprite",
+    "pass": true
+  }
+]

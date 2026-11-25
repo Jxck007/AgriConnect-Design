@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "style": "Harvest Ledger editorial vector; Forest Green, Harvest Gold, warm skin, cream shirt; one consistent Tavi character model.",
+  "sourceReference": "User-provided original Tavi mascot concepts in Files.zip (visual reference only). Each output is a vector illustration; no source raster is presented as vector.",
+  "assets": [
+    {
+      "id": "ILL-01",
+      "file": "tavi-welcome.svg",
+      "title": "Tavi welcomes you to AgriConnect",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "welcome"
+    },
+    {
+      "id": "ILL-02",
+      "file": "tavi-language.svg",
+      "title": "Tavi helps choose a language",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "language"
+    },
+    {
+      "id": "ILL-03",
+      "file": "tavi-buyer.svg",
+      "title": "Tavi explores produce as a Buyer",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "buyer"
+    },
+    {
+      "id": "ILL-04",
+      "file": "tavi-grower.svg",
+      "title": "Tavi tends a crop as a Grower",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "grower"
+    },
+    {
+      "id": "ILL-05",
+      "file": "tavi-both.svg",
+      "title": "Tavi works with both sides of the market",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "both"
+    },
+    {
+      "id": "ILL-06",
+      "file": "tavi-verification-pending.svg",
+      "title": "Tavi waits while verification is reviewed",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "verification-pending"
+    },
+    {
+      "id": "ILL-07",
+      "file": "tavi-verification-approved.svg",
+      "title": "Tavi celebrates a verified account",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "verification-approved"
+    },
+    {
+      "id": "ILL-08",
+      "file": "tavi-recovery.svg",
+      "title": "Tavi helps replace a document",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "recovery"
+    },
+    {
+      "id": "ILL-09",
+      "file": "tavi-empty.svg",
+      "title": "Tavi checks an empty produce crate",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "empty"
+    }
+  ],
+  "components": [
+    {
+      "name": "TaviSceneGraphic",
+      "assetIds": [
+        "ILL-01",
+        "ILL-02",
+        "ILL-03",
+        "ILL-04",
+        "ILL-05",
+        "ILL-06",
+        "ILL-07",
+        "ILL-08",
+        "ILL-09"
+      ],
+      "html": "img.tavi-illustration",
+      "penpot": "Pending live Penpot connection; no shared component was created."
+    },
+    {
+      "name": "RolePreferenceChoice",
+      "assetIds": [
+        "ILL-03",
+        "ILL-04",
+        "ILL-05"
+      ],
+      "html": "[role=radio][data-goal]",
+      "penpot": "Pending live Penpot connection."
+    },
+    {
+      "name": "IllustratedEmptyState",
+      "assetIds": [
+        "ILL-09"
+      ],
+      "html": ".trade-empty-illustration",
+      "penpot": "Pending live Penpot connection."
+    }
+  ]
+}

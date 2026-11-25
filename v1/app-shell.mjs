@@ -36,16 +36,16 @@ export function applicationHtml(views,fragments,map) {
 .trade-primary,.trade-secondary,.trade-icon,.trade-nav-button{min-height:48px;padding:0 12px;border:1px solid var(--color-control);border-radius:12px;background:#fff;color:var(--color-primary);font:650 15px "Noto Sans",sans-serif;cursor:pointer}
 .trade-plan-option,.trade-role-choice{width:100%;min-height:52px;padding:10px 14px;text-align:left;border:1px solid var(--color-control);border-radius:12px;background:#fff;color:var(--color-primary);font:650 15px "Noto Sans",sans-serif;cursor:pointer}
 .trade-primary,#action-sheet .trade-primary{background:var(--color-primary);color:#fff;border-color:var(--color-primary);min-height:56px}
-.trade-icon{padding:0 10px;min-width:48px;background:transparent;font-size:14px;border:0;border-radius:0}.trade-icon:first-child{font-size:16px}
+.trade-icon{padding:0 10px;min-width:48px;background:transparent;font-size:14px;border:0;border-radius:0;display:inline-flex;align-items:center;justify-content:center;gap:7px}.trade-icon svg{width:18px;height:18px}
 .trade-actions{display:grid;gap:8px;padding:10px 20px;border-top:1px solid var(--color-border)}
 .trade-nav{display:grid;grid-template-columns:repeat(4,1fr);padding:3px 12px max(9px,env(safe-area-inset-bottom));gap:3px;background:white;border-top:1px solid var(--color-border)}
-.trade-nav-button{border:0;font-size:12px;display:grid;place-content:center;gap:2px}.trade-nav-icon{font-size:19px;line-height:20px}.trade-empty{padding:36px 4px;text-align:center;color:var(--color-secondary)}.trade-empty-icon{font-size:28px;color:var(--color-primary)}.trade-empty h2{color:var(--color-text);margin:12px 0 4px}.trade-empty p{margin:0;line-height:1.5}
+.trade-nav-button{border:0;font-size:12px;display:grid;place-content:center;gap:3px;min-width:48px;min-height:48px}.trade-nav-icon{display:grid;place-items:center;color:var(--color-primary);line-height:20px}.trade-nav-icon svg{width:20px;height:20px}.trade-nav-button[aria-current=page] .trade-nav-icon{color:var(--color-primary)}.trade-empty{padding:28px 4px;text-align:center;color:var(--color-secondary)}.trade-empty-illustration{display:block;width:190px!important;height:120px!important;max-height:120px!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:0!important;margin:0 auto}.trade-empty h2{color:var(--color-text);margin:12px 0 4px}.trade-empty p{margin:0;line-height:1.5}
 .trade-row{appearance:none;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:62px;padding:9px 0;border:0;border-bottom:1px solid var(--color-border);background:transparent;color:var(--color-text);font:16px "Noto Sans",sans-serif}
 button.trade-row{cursor:pointer}
 .trade-row-text{display:grid;gap:5px;min-width:0}
 .trade-row small,.trade-amount-block small{font:13px/1.5 "Noto Sans",sans-serif;color:var(--color-secondary)}
 .trade-amount{white-space:nowrap;color:var(--color-primary);font:750 18px Manrope,sans-serif}
-.trade-chevron{padding:0 8px;font-size:23px;color:var(--color-primary)}
+.trade-chevron{padding:0 8px;color:var(--color-primary);display:grid;place-items:center}.trade-chevron svg{width:18px;height:18px}
 .trade-list{display:grid;gap:8px}
 .trade-lot{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:6px 0;border:0;background:transparent;cursor:pointer}
 .trade-lot img{height:68px;aspect-ratio:auto}
@@ -61,7 +61,7 @@ button.trade-row{cursor:pointer}
 .trade-plan-option[aria-pressed=true],.trade-role-choice[aria-pressed=true]{background:var(--color-selected);border-color:var(--color-primary);box-shadow:inset 0 0 0 1px var(--color-primary)}
 </style>
 <section id="trade-app" hidden class="trade-shell" aria-label="Trading workspace">
-<div class="trade-status"><span>9:41</span><span>● ◒ ▰</span></div>
+<div class="trade-status"><span>9:41</span><span>AgriConnect</span></div>
 <header class="trade-header"></header><div class="trade-body" tabindex="-1"></div>
 <div class="trade-actions"></div><nav class="trade-nav" aria-label="Main navigation"></nav>
 </section>`;

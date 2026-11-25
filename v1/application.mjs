@@ -55,6 +55,7 @@ export function mountApplication(map, model) {
   const status=bid=>!model.active(bid)&&['open','countered'].includes(bid.status)?'Expired':({open:'Open',countered:'Counter quote',accepted:'Accepted',withdrawn:'Withdrawn',declined:'Declined'})[bid.status];
   const lotStatus=lot=>lot.stock<=0?'Sold out':lot.status==='closed'?'Closed':'Open';
   const make=(tag,copy,classes)=>Object.assign(document.createElement(tag),{textContent:copy??'',className:classes??''});
+  const icon=name=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','2');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');const use=document.createElementNS('http://www.w3.org/2000/svg','use');use.setAttribute('href','#icon-'+name);svg.append(use);return svg;};
   function button(copy,to,cls='trade-secondary'){
     const n=make('button',copy,cls);n.type='button';
     n.addEventListener('click',typeof to==='function'?to:()=>route(to));
@@ -108,14 +109,14 @@ export function mountApplication(map, model) {
     const words=make('span',null,'trade-row-text');words.append(make('strong',title),make('small',detail));
     n.append(words);
     if(value)n.append(make('b',value,'trade-amount'));
-    else if(action)n.append(make('span','›','trade-chevron'));
+    else if(action){const chevron=make('span',null,'trade-chevron');chevron.append(icon('arrow-right'));n.append(chevron);}
     return n;
   };
   const img=(which=0)=>{const n=new Image();n.src=map.photos[which];n.alt=which?'Tomatoes in market crates':'Mangoes displayed at market';return n;};
   const amount=(label,value,detail)=>{const n=make('div',null,'trade-amount-block');n.append(make('span',label),make('strong',value),make('small',detail));return n;};
   function dynamic(key){
     const lot=l(), bid=b(), deal=d();
-    const list=(title,empty,recovery)=>{const p=make('div',null,'trade-list');if(title)p.append(make('h2',title));if(empty){const box=make('div',null,'trade-empty');const icon=make('span','◇','trade-empty-icon');icon.setAttribute('aria-hidden','true');box.append(icon,make('h2',key==='notifications'?'No notifications yet':'Nothing here yet'),make('p',empty));for(const [label,target] of recovery??[])box.append(button(label,target,'trade-primary'));p.append(box);}return p;};
+    const list=(title,empty,recovery)=>{const p=make('div',null,'trade-list');if(title)p.append(make('h2',title));if(empty){const box=make('div',null,'trade-empty');const picture=new Image();picture.className='trade-empty-illustration';picture.src=window.agriTaviAssets?.empty??'';picture.alt='';picture.setAttribute('aria-hidden','true');const heading=make('h2',key==='notifications'?'No notifications yet':'Nothing here yet');box.append(picture,heading,make('p',empty));for(const [label,target] of recovery??[])box.append(button(label,target,'trade-primary'));p.append(box);}return p;};
     const group=(...children)=>{const p=list();p.append(...children.filter(Boolean));return p;};
     const term=(item)=>amount('Agreed value',money(item.quantity*item.rate),item.quantity+' kg × '+money(item.rate)+'/kg');
     const stock=()=>group(row('Available stock',lot.region,lot.stock+' kg remaining'),row('Listing status',lotStatus(lot),''));
@@ -231,9 +232,11 @@ export function mountApplication(map, model) {
     const heading=market?l().name:spec.title;
     const sub=market?l().region+' · Lot '+l().id:spec.copy;
     const nav=shell.querySelector('.trade-nav');
-    nav.replaceChildren(...[['Home','@home'],[s.role==='Grower'?'Inventory':'Market','@index'],['Deals','@bids'],['Account','account']].map(([key,to])=>{const n=button('',to,'trade-nav-button');const icon=make('span',({'Home':'⌂','Market':'⌕','Inventory':'▤','Deals':'⇄','Account':'○'})[key],'trade-nav-icon');icon.setAttribute('aria-hidden','true');n.append(icon,make('span',key));if((to==='@home'&&current===home())||(to==='@index'&&current===index())||(to==='@bids'&&current===bids())||(to==='account'&&['account','role-switch','profile','subscription','language-settings','help'].includes(current)))n.setAttribute('aria-current','page');return n;}));
+    nav.replaceChildren(...[['Home','home','@home'],[s.role==='Grower'?'Inventory':'Market',s.role==='Grower'?'box':'search','@index'],['Deals','handshake','@bids'],['Account','user','account']].map(([key,symbol,to])=>{const n=button('',to,'trade-nav-button');const glyph=make('span',null,'trade-nav-icon');glyph.append(icon(symbol));n.append(glyph,make('span',key));if((to==='@home'&&current===home())||(to==='@index'&&current===index())||(to==='@bids'&&current===bids())||(to==='account'&&['account','role-switch','profile','subscription','language-settings','help'].includes(current)))n.setAttribute('aria-current','page');return n;}));
     const header=shell.querySelector('.trade-header');
-    header.replaceChildren(button('‹ Back','@back','trade-icon'),make('span','','trade-header-spacer'),button('Alerts','notifications','trade-icon'));
+    const back=button('Back','@back','trade-icon');back.prepend(icon('arrow-left'));
+    const alerts=button('Alerts','notifications','trade-icon');alerts.prepend(icon('bell'));
+    header.replaceChildren(back,make('span','','trade-header-spacer'),alerts);
     host.replaceChildren(make('h1',heading),make('p',sub,'trade-intro'));
     if(s.notice){const status=make('p',s.notice,'trade-success');status.setAttribute('role','status');host.append(status);s.notice='';save();}
     if(spec.photo!==undefined&&current!=='listing-detail')host.append(img(l().photo));
