@@ -4,6 +4,7 @@ export function mountApplication(map, model) {
   const store='agriconnect-v1';
   let s=model.fresh();
   try{const saved=JSON.parse(localStorage.getItem(store));if(saved?.lots)s=saved;}catch{}
+  s.filters={query:'',category:'All produce',minimum:0,...(s.filters??{})};
   const save=()=>{try{localStorage.setItem(store,JSON.stringify(s));}catch{}};
   const money=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
   const when=t=>new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(t)+' IST';
@@ -70,7 +71,7 @@ export function mountApplication(map, model) {
   const amount=(label,value,detail)=>{const n=make('div',null,'trade-amount-block');n.append(make('span',label),make('strong',value),make('small',detail));return n;};
   function dynamic(key){
     const lot=l(), bid=b(), deal=d();
-    const list=(title,empty)=>{const p=make('div',null,'trade-list');if(title)p.append(make('h2',title));if(empty){const box=make('div',null,'trade-empty');const icon=make('span','◇','trade-empty-icon');icon.setAttribute('aria-hidden','true');box.append(icon,make('h2',key==='notifications'?'No notifications yet':'Nothing here yet'),make('p',empty));p.append(box);}return p;};
+    const list=(title,empty,recovery)=>{const p=make('div',null,'trade-list');if(title)p.append(make('h2',title));if(empty){const box=make('div',null,'trade-empty');const icon=make('span','◇','trade-empty-icon');icon.setAttribute('aria-hidden','true');box.append(icon,make('h2',key==='notifications'?'No notifications yet':'Nothing here yet'),make('p',empty));if(recovery)box.append(button(recovery[0],recovery[1],'trade-primary'));p.append(box);}return p;};
     const group=(...children)=>{const p=list();p.append(...children.filter(Boolean));return p;};
     const term=(item)=>amount('Agreed value',money(item.quantity*item.rate),item.quantity+' kg × '+money(item.rate)+'/kg');
     const stock=()=>row('Available stock',lot.region,lot.stock+' kg');
@@ -79,7 +80,8 @@ export function mountApplication(map, model) {
     if(key==='market'||key==='inventory'){
       const f=s.filters;
       const lots=key==='inventory'?s.lots:s.lots.filter(x=>x.stock>0&&(!f.query||[x.name,x.region].join(' ').toLowerCase().includes(f.query.toLowerCase()))&&x.stock>=f.minimum&&(f.category==='All produce'||(f.category==='Vegetables')===Boolean(x.photo)));
-      const p=list(key==='inventory'?'Available lots':'Produce lots',lots.length?'':'No lots match. Change filters or check back later.');
+      const empty=lots.length?'':key==='market'?'No lots match these filters. Adjust your search or minimum stock.':'No available lots yet.';
+      const p=list(key==='inventory'?'Available lots':'Produce lots',empty,key==='market'&&!lots.length?['Edit search and filters','search']:null);
       for(const [i,v] of lots.entries()){
         const card=make('button',null,i===0?'trade-lot featured':'trade-lot');card.type='button';
         card.append(img(v.photo),row(v.name,v.region+' · '+v.stock+' kg',money(v.ask)+'/kg'));
@@ -93,10 +95,10 @@ export function mountApplication(map, model) {
     if(key==='terms'||key==='counterReview')return group(term(key==='terms'?draft:{quantity:bid?.quantity??100,rate:counterRate}),row('Offer expiry',key==='terms'?'12 hours from sending':when(bid.at+model.expiry),''));
     if(key==='buyerBids'||key==='growerBids'){
       const views=s.bids.filter(v=>(key!=='buyerBids'||v.number==='01')&&(!growing||v.status==='countered')).sort((a,b)=>key==='buyerBids'?b.at-a.at:b.rate-a.rate);
-      return views.length?group(...views.map(v=>key==='buyerBids'?row(model.lot(s,v.lot).name,v.quantity+' kg · '+status(v),money(v.rate)+'/kg',()=>chooseBid(v.id,'bid-detail')):bidRow(v,'grower-bid'))):list('', 'There are no bids to review.');
+      return views.length?group(...views.map(v=>key==='buyerBids'?row(model.lot(s,v.lot).name,v.quantity+' kg · '+status(v),money(v.rate)+'/kg',()=>chooseBid(v.id,'bid-detail')):bidRow(v,'grower-bid'))):list('', key==='buyerBids'?'Your bids and counter-offers will appear here.':'There are no bids to review.',key==='buyerBids'?['Browse produce','market']:null);
     }
     if(key==='bidDetail'||key==='growerBid'){
-      if(!bid)return list('', 'Choose a bid from the list.');
+      if(!bid)return list('', 'Choose a bid to review.', ['View active bids','active-bids']);
       const p=group(term(bid),row('Status',status(bid),''),
         row('Offer expiry',when(bid.at+model.expiry),''),stock());
       if((bid.history??[]).length>1){
@@ -117,14 +119,14 @@ export function mountApplication(map, model) {
     if(key==='counterTerms')return group(stock(),row('Current rate',bid?.quantity+' kg',money(bid?.rate)+'/kg'));
     if(key==='acceptance')return group(term(bid??{rate:50,quantity:100}),row('Stock after acceptance','For this lot',Math.max(0,lot.stock-(bid?.quantity??0))+' kg'),note(s.free&&model.eligible(s)?'Your first contact unlock is included.':model.eligible(s)?'Your subscription covers this connection.':'Choose a subscription to complete this connection.'));
     if(key==='accepted'||key==='dealHistory'){
-      if(!deal)return list('', 'No deal selected.');
+      if(!deal)return list('', 'Select a completed trade to see its details.', ['View trade history','history']);
       const p=group(term(deal),row('Remaining stock',model.lot(s,deal.lot).name,deal.remaining+' kg'));
       if(key==='dealHistory')p.append(button(deal.unlocked?'View contacts':'View contact status',deal.unlocked?'contacts':'contact-pending'));
       return p;
     }
     if(key==='contactStatus')return group(row('Confirmation',deal&&Date.now()>=deal.confirmedAt?'Complete':'Preparing email confirmation',''),row('Contacts',deal?.unlocked?'Unlocked':'Available after confirmation',''));
     if(key==='contacts')return deal?.unlocked?group(row('Business','Konkan Orchard Trading',''),row('Phone','+91 ••••• •0105',''),row('Business address','12 Market Lane, Ratnagiri','')):group(note('Contact details are still locked.'),button('View contact status','contact-pending'));
-    if(key==='history')return s.deals.length?group(...[...s.deals].reverse().map(x=>row(model.lot(s,x.lot).name,x.quantity+' kg · '+when(x.at),money(x.quantity*x.rate),()=>{selected=x.id;selectedLot=x.lot;go('deal-history');}))):list('', 'Completed trades will appear here.');
+    if(key==='history')return s.deals.length?group(...[...s.deals].reverse().map(x=>row(model.lot(s,x.lot).name,x.quantity+' kg · '+when(x.at),money(x.quantity*x.rate),()=>{selected=x.id;selectedLot=x.lot;go('deal-history');}))):list('', 'Completed trades will appear here.', ['Browse produce','market']);
     if(key==='subscription'){
       const expired=s.plan&&Date.now()>=s.planEnds;
       return group(amount('Plan status',s.plan?(expired?'Expired':s.plan+' active'):'No active plan',s.plan?'Access until '+when(s.planEnds):s.free?'One free contact unlock available':'Your first connection has been used'),button(expired?'Renew subscription':'Choose a plan','plans'),button('View past contacts','history'));
@@ -169,7 +171,7 @@ export function mountApplication(map, model) {
       const group=make('label',label,'trade-field');
       const control=document.createElement(type==='choice'?'select':'input');control.name=id;
       if(type==='choice')for(const option of choices){const item=make('option',option);item.value=option;control.append(item);}
-      else{control.type=type;if(type==='number'){control.inputMode='decimal';control.step='any';}}
+      else{control.type=type;if(type==='number'){control.inputMode='decimal';control.step='any';if(id==='minimum')control.min='0';}}
       if(entry[id]!==undefined)control.value=entry[id];group.append(control);host.append(group);
     }
     if(spec.dynamic)host.append(dynamic(spec.dynamic));
@@ -204,7 +206,11 @@ export function mountApplication(map, model) {
         const role=s.role==='Buyer'?'Grower':'Buyer';
         return sheet('Switch trading mode','Your bids, listings and account stay together.',[button('Switch to '+role,()=>{s.role=role;modal.close();go(home());},'trade-primary'),button('Keep '+s.role,()=>modal.close())]);
       }
-      if(dest==='@search'){s.filters={query:v.query.trim(),category:v.category,minimum:Number(v.minimum)||0};return go('market');}
+      if(dest==='@search'){
+        const minimum=v.minimum===''?0:Number(v.minimum);
+        if(!Number.isFinite(minimum)||minimum<0)throw Error('Minimum available stock must be 0 kg or more.');
+        s.filters={query:(v.query??'').trim(),category:v.category??'All produce',minimum};return go('market');
+      }
       if(dest==='@clearSearch'){s.filters={query:'',category:'All produce',minimum:0};return go('search');}
       if(dest==='place-bid'&&requireVerified(dest))return;
       if(dest==='listing-create'&&requireVerified(dest))return;

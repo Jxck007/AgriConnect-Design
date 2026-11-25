@@ -35,6 +35,7 @@ button.trade-row{cursor:pointer}
 .trade-amount-block{display:grid;gap:4px;padding:16px;background:var(--color-selected);border-radius:12px;text-align:left}
 .trade-amount-block>strong{font:750 32px/1.2 Manrope,sans-serif;color:var(--color-primary)}
 .trade-error{color:var(--color-error);background:var(--color-error-soft);padding:12px;border-radius:8px;margin:0}
+.trade-empty .trade-primary{width:min(100%,280px);margin:16px auto 0}
 .trade-nav-button[aria-current=page]{background:var(--color-selected);font-weight:750}
 .trade-shell :is(button,input,select):focus-visible{outline:2px solid #24558a;outline-offset:2px}
 </style>
