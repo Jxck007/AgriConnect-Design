@@ -254,6 +254,7 @@ export function onboardingClient(map, show, current, preferences) {
   }
   function showStep(key){
     if(key==='signin'||key==='welcome')return;
+    if(key==='mobile'&&window.agriAccountMobileChange&&fields.mobile?.mobile)fields.mobile.mobile.value=window.agriAccountMobileChange;
     saved.current=key;
     if(key==='approved'){saved.complete=true;saved.resumeStep='';}
     else if(!(signinMode&&['mobile','otp'].includes(key))){saved.complete=false;saved.resumeStep=key==='otp'?'mobile':key;}
@@ -282,6 +283,7 @@ export function onboardingClient(map, show, current, preferences) {
       if(Date.now()>=resendAt)pending(node,'Sending code…',issueCode);
       return true;
     }
+    if(control.label==='Action / Back'&&window.agriAccountMobileChange){const mobile=window.agriAccountMobileChange;window.agriAccountMobileChange=null;window.agriOpen?.('account-mobile-cancel',mobile);return true;}
     if(dest==='@upload'){chooseDocument();return true;}
     if(dest==='@status'){pending(node,'Checking status…',checkStatus);return true;}
     if(key==='review'&&control.label.startsWith('Edit ')){returnToReview=true;show(dest);return true;}
@@ -309,7 +311,7 @@ export function onboardingClient(map, show, current, preferences) {
     const next=reviewReturn?'review':dest;
     if(next==='review'){returnToReview=false;replacing=false;}
     if(key==='otp'){
-      pending(node,'Verifying…',()=>{otpVerified=true;code='';expires=0;clearInterval(codeTimer);notification.hidden=true;if(signinMode){signinMode=false;saved.signinMode=false;persist();if(window.agriSession?.().returning&&!reviewReturn){window.agriOpen('authenticated');return;}if(saved.resumeStep){const resume=saved.resumeStep;show(resume);return;}show('signin');const feedback=document.querySelector('#signin-error');if(feedback){feedback.textContent='This account needs registration. Choose Create account to continue.';feedback.hidden=false;}return;}if(window.agriSession?.().returning&&!reviewReturn){window.agriOpen('authenticated');}else show(next);});return true;
+      pending(node,'Verifying…',()=>{otpVerified=true;code='';expires=0;clearInterval(codeTimer);notification.hidden=true;if(window.agriAccountMobileChange){const mobile=window.agriAccountMobileChange;window.agriAccountMobileChange=null;window.agriOpen?.('account-mobile-verified',mobile);return;}if(signinMode){signinMode=false;saved.signinMode=false;persist();if(window.agriSession?.().returning&&!reviewReturn){window.agriOpen('authenticated');return;}if(saved.resumeStep){const resume=saved.resumeStep;show(resume);return;}show('signin');const feedback=document.querySelector('#signin-error');if(feedback){feedback.textContent='This account needs registration. Choose Create account to continue.';feedback.hidden=false;}return;}if(window.agriSession?.().returning&&!reviewReturn){window.agriOpen('authenticated');}else show(next);});return true;
     }
     show(next);return true;
   }

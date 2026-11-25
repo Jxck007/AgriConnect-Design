@@ -3,7 +3,9 @@ import {tradeModel} from './trade-model.mjs';
 import {catalog,parent} from './catalog.mjs';
 const model=tradeModel();
 const s=model.fresh(), start=1700000000000;
-assert.equal(Object.keys(catalog).length,34);
+assert.equal(Object.keys(catalog).length,40);
+for(const route of ['account','role-switch','profile','verification-details','notification-preferences','language-settings','privacy-security','legal-information','contact-support','about'])assert.ok(catalog[route],`Account route ${route} must exist`);
+assert.equal(parent['role-switch'],'account');assert.equal(parent.profile,'account');assert.equal(parent['verification-details'],'account');assert.equal(parent['notification-preferences'],'account');
 for(const step of Object.values(catalog)){
   for(const to of [step.primary?.[1],step.secondary?.[1],...(step.items??[]).map(i=>i[2])].filter(Boolean)){
     assert.ok(to.startsWith('@')||catalog[to],to);
