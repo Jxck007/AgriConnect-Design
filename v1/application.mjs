@@ -2,12 +2,13 @@ export function mountApplication(map, model) {
   const shell=document.getElementById('trade-app'), host=shell.querySelector('.trade-body');
   const onboarding=document.querySelector('main'), modal=document.getElementById('action-sheet');
   const store='agriconnect-v1';
+  const reviewMode=new URLSearchParams(location.search).has('review');
   let s=model.fresh();
-  try{const saved=JSON.parse(localStorage.getItem(store));if(saved?.lots)s=saved;}catch{}
+  if(!reviewMode)try{const saved=JSON.parse(localStorage.getItem(store));if(saved?.lots)s=saved;}catch{}
   // Legacy mock wallet payments cannot count as confirmed direct payments.
   if('wallet'in s||'transactions'in s){s.subscription=null;delete s.plan;delete s.planEnds;delete s.payment;delete s.wallet;delete s.transactions;}
   s.subscription??=null;
-  const save=()=>{try{localStorage.setItem(store,JSON.stringify(s));}catch{}};
+  const save=()=>{if(reviewMode)return;try{localStorage.setItem(store,JSON.stringify(s));}catch{}};
   const money=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
   const when=t=>new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(t)+' IST';
   const home=()=>s.role==='Grower'?'grower-home':'buyer-home';
@@ -336,7 +337,7 @@ export function mountApplication(map, model) {
           sheet('Membership required','Your one free contact unlock has been used. Membership is required to unlock additional trade contacts.',[
             button('View Plans',()=>{returnAfterPlan='unlock';modal.close();go('plans');},'trade-primary'),
             button('Dismiss',()=>modal.close())
-          ],'tavi-payment-processing.png');return;
+          ],'tavi-membership.png');return;
         }
         if(!model.unlock(s,d())){render();error('Confirmation is still being prepared. Check again shortly.');return;}
         notify('Contacts unlocked',l().name,'contacts',d().id);return go('contacts');
@@ -396,6 +397,37 @@ export function mountApplication(map, model) {
     if(target==='authenticated'){
       authDone();if(shell.hidden)go(home());return true;
     }
+    return false;
+  };
+  window.agriReviewScreen=target=>{
+    if(!reviewMode)return false;
+    const now=Date.now();
+    const sampleDeal=(unlocked,confirmedAt=now-1000)=>({id:'REVIEW-D01',lot:'M01',quantity:100,rate:50,at:now-3600000,unlocked,confirmedAt,remaining:400});
+    if(target==='contact-unlock-paywall'){
+      const deal=sampleDeal(false);s.deals=[deal];s.lots[0].stock=400;s.free=false;selected=deal.id;selectedLot='M01';
+      go('deal-accepted',false);route('@unlock');return true;
+    }
+    if(target==='free-contact-unlocked'){
+      const deal=sampleDeal(true);s.deals=[deal];s.lots[0].stock=400;s.free=false;selected=deal.id;selectedLot='M01';
+      go('contacts',false);return true;
+    }
+    if(target==='contact-awaiting-confirmation'){
+      const deal=sampleDeal(false,now+60000);s.deals=[deal];s.lots[0].stock=400;selected=deal.id;selectedLot='M01';
+      go('contact-pending',false);return true;
+    }
+    const plan='Monthly Membership';
+    if(target==='payment-processing'){
+      pendingPlan=plan;selectedPlan=plan;s.payment={status:'processing',plan,outcome:'pending',startedAt:now,due:now+60000};
+    }else if(target==='payment-success'){
+      pendingPlan='';selectedPlan=plan;s.payment={status:'success',plan,outcome:'success',startedAt:now-1000,due:now-200};
+      s.subscription={status:'active',plan,billingPeriod:'Monthly',activatedAt:now-200,expiresAt:null};
+    }else if(target==='payment-failure'){
+      pendingPlan=plan;selectedPlan=plan;s.payment={status:'failure',plan,outcome:'failure',reason:'The provider returned an unsuccessful payment status.',startedAt:now-1000,due:now-200};
+    }else if(target==='payment-pending'){
+      pendingPlan=plan;selectedPlan=plan;s.payment={status:'pending',plan,outcome:'pending',startedAt:now-1000,due:now-200};
+    }
+    if(map.catalog[target]){go(target,false);return true;}
+    if(map.screens?.[target]&&window.agriOnboarding){window.agriOnboarding(target);return true;}
     return false;
   };
   window.agriSession=()=>({returning:s.returning,verified:s.verified,role:s.role});

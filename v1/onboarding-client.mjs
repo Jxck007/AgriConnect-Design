@@ -7,7 +7,7 @@ export function onboardingClient(map, show, current, preferences) {
   const overlay=document.querySelector('#action-sheet');
   const notification=document.querySelector('#sms-notification');
   let code='', expires=0, resendAt=0, arrived=false, codeTimer=0, generation=0;
-  let documentFile=null, progress=0, reviewResult='', reviewedAt=0, reviewTimer=0;
+  let documentFile=null, progress=0, reviewResult='', reviewedAt=0, reviewTimer=0, uploadTimer=0, uploadCancelled=false;
   let returnToReview=false, replacing=false, busy=false, notificationTimer=0;
   const files=[
     {name:'aadhaar-front.pdf',size:'248 KB',kind:'PDF',readable:true},
@@ -71,7 +71,7 @@ export function onboardingClient(map, show, current, preferences) {
     const left=Math.max(0,Math.ceil((resendAt-Date.now())/1000));
     const valid=Math.max(0,Math.ceil((expires-Date.now())/1000));
     const label=resendNode.querySelector('span');
-    label.textContent=left?'Resend code in '+otpMode(left):'Resend code';
+    label.textContent=left?'Resend code in '+otpMode(left):code&&!valid?'Request a new code':'Resend code';
     resendNode.setAttribute('aria-label',label.textContent);
     resendNode.setAttribute('aria-disabled',String(Boolean(left)));
     expiryText.textContent=!code?'Waiting for a text message':valid?'Code expires in '+otpMode(valid):'Code expired. Request a new code.';
@@ -108,25 +108,30 @@ export function onboardingClient(map, show, current, preferences) {
   const meter=element('progress');meter.max=100;meter.setAttribute('aria-label','Upload progress');
   const docStatus=element('p');docStatus.setAttribute('role','status');
   const viewFile=action('View attachment',()=>viewDocument(documentFile),'text-button');
-  documentTools.append(meter,docStatus,viewFile);
+  const cancelUpload=action('Cancel upload',()=>{clearInterval(uploadTimer);progress=0;uploadCancelled=true;drawDocument();note('aadhaar','Upload cancelled. Choose a document to retry.','info');},'text-button');
+  documentTools.append(meter,docStatus,viewFile,cancelUpload);
   document.querySelector('[data-view="aadhaar"]').firstElementChild.append(documentTools);
   function drawDocument(){
     slot('aadhaar','upload-status').textContent=documentFile?documentFile.name:progress?'Uploading document…':'No document attached';
     meter.hidden=!(progress>0&&progress<100);
     meter.value=progress;
     viewFile.hidden=!documentFile;
+    const uploading=progress>0&&progress<100;
+    cancelUpload.hidden=!uploading;
+    const next=byId(map.controls.aadhaar.find(c=>c.aim===step('aadhaar').primary[1]).id);
+    next.setAttribute('aria-disabled',String(uploading));
     docStatus.textContent=documentFile?documentFile.kind+' · '+documentFile.size:progress?'Uploading · '+progress+'%':'';
     const pick=byId(map.controls.aadhaar.find(c=>c.aim==='@upload').id);
-    pick.querySelector('span').textContent=documentFile?'Replace document':'Choose document';
+    pick.querySelector('span').textContent=documentFile?'Replace document':uploadCancelled?'Retry upload':'Choose document';
     pick.setAttribute('aria-label',pick.querySelector('span').textContent);
   }
   function upload(file){
     overlay.close();
-    documentFile=null;progress=1;drawDocument();
+    documentFile=null;uploadCancelled=false;progress=1;drawDocument();
     const start=Date.now();
-    const timer=setInterval(()=>{
+    uploadTimer=setInterval(()=>{
       progress=Math.min(100,Math.round((Date.now()-start)*100/service.uploadMs));
-      if(progress===100){clearInterval(timer);documentFile=file;}
+      if(progress===100){clearInterval(uploadTimer);documentFile=file;}
       drawDocument();
     },90);
   }
@@ -206,7 +211,7 @@ export function onboardingClient(map, show, current, preferences) {
   }
   function route(key,control,node){
     if(!step(key))return false;
-    if(busy)return true;
+    if(busy||node.getAttribute('aria-disabled')==='true')return true;
     const dest=control.aim;
     if(dest==='@resend'){
       if(Date.now()>=resendAt)pending(node,'Sending code…',issueCode);

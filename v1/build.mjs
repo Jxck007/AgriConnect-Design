@@ -77,9 +77,18 @@ try{
  for(const [key,controls] of Object.entries(map.controls))for(const c of controls)if(!fragments[key]?.includes('data-open-pencil-node-id="'+c.id+'"'))throw Error('Missing hotspot '+key+'/'+c.label);
  const previewStates=Object.entries(auth.stateFrames);
  for(const [key,r] of previewStates){r.preview='previews/v1/state-'+key+'.png';await cli('export',target,'--node',r.id,'-s','2','-o',join(cwd,r.preview));}
- map.app={catalog,parent,photos:photos.map(p=>'data:image/jpeg;base64,'+p)};
+ const mascotFiles={
+  'tavi-membership.png':'assets/tavi/tavi_premium_membership_presentation.png',
+  'tavi-payment-processing.png':'assets/tavi-payment-processing.png',
+  'tavi-payment-success.png':'assets/tavi-payment-success.png',
+  'tavi-payment-failure.png':'assets/tavi-payment-failure.png',
+  'tavi-payment-pending.png':'assets/tavi-payment-pending.png'
+ };
+ map.app={catalog,parent,photos:photos.map(p=>'data:image/jpeg;base64,'+p),mascotAssets:Object.keys(mascotFiles)};
+ map.prototypeRoutes=Object.fromEntries(Object.entries(catalog).map(([key,spec])=>[key,{title:spec.title,source:'interactive HTML prototype'}]));
  map.sourceOnboarding=sourceOnboarding;
  const runtimeMap={...map};delete runtimeMap.sourceOnboarding;
+ runtimeMap.app.mascots=Object.fromEntries(Object.entries(mascotFiles).map(([name,path])=>[name,'data:image/png;base64,'+readFileSync(join(cwd,path)).toString('base64')]));
  const html=applicationHtml(Object.fromEntries(Object.entries(fragments).map(([key])=>[key,map.steps[key]?.nodeId??key])),fragments,runtimeMap);
  for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(m[1]);
  copyFileSync(target,join(cwd,output));
