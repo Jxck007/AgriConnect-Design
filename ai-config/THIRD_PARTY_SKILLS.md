@@ -5,8 +5,8 @@ override `AGENTS.md`, `docs/DESIGN.md`, or the AgriConnect skills.
 
 | Skill | Installed version / source revision | License | Local contents |
 |---|---|---|---|
-| Impeccable | 4.11.1; `pbakaus/impeccable` `2fc5e1459efbbf06d92c7306517c286bf12490cf` | Apache-2.0 ([source license](https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/LICENSE)) | Full skill, references, launcher, pinned engine checksum manifest |
-| UI UX Pro Max | `nextlevelbuilder/ui-ux-pro-max-skill` `3442615dcc7dcb3f70a1c9f69d5c287f37db023e` | MIT ([source license](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/3442615dcc7dcb3f70a1c9f69d5c287f37db023e/LICENSE)) | Full skill, local search data and scripts |
+| Impeccable | 4.11.1; `pbakaus/impeccable` `2fc5e1459efbbf06d92c7306517c286bf12490cf` | Apache-2.0 ([source license](https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/LICENSE)) | Full skill, references, launcher, pinned engine checksum manifest and upstream `LICENSE` text |
+| UI UX Pro Max | `nextlevelbuilder/ui-ux-pro-max-skill` `3442615dcc7dcb3f70a1c9f69d5c287f37db023e` | MIT ([source license](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/3442615dcc7dcb3f70a1c9f69d5c287f37db023e/LICENSE)) | Full skill, local search data, scripts and upstream `LICENSE` text |
 | Frontend Design | Anthropic skills `e4bb5d960d87126ff3b3a8af1a104b7db67560ba`, `skills/frontend-design` | Apache-2.0 ([skill license](https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/frontend-design/LICENSE.txt)) | Skill instructions and upstream `LICENSE.txt` |
 
 ## Review and runtime
@@ -20,9 +20,9 @@ override `AGENTS.md`, `docs/DESIGN.md`, or the AgriConnect skills.
   datasets. No external package installation is required.
 - Frontend Design is instructional content and requires no runtime dependency.
 - No network-fetching installer was run. Full local copies are kept in
-  `ai-config/skills/third-party/` for collaborator setup. License terms remain
-  with the original upstream repositories; the Anthropic license file is also
-  included in its local skill folder.
+  `ai-config/skills/third-party/` for collaborator setup. Each portable skill
+  folder includes its upstream license text; source links point to the exact
+  reviewed revisions.
 
 ## Applied project guidance
 
