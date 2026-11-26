@@ -15,13 +15,13 @@
     "test": "Phone and OTP fields remain in view with a 380px simulated keyboard viewport",
     "pass": true,
     "phone": {
-      "top": 229,
-      "bottom": 278.6875,
+      "top": 280.984375,
+      "bottom": 334.984375,
       "height": 380
     },
     "otp": {
-      "top": 229,
-      "bottom": 278.6875,
+      "top": 280.984375,
+      "bottom": 334.984375,
       "height": 380
     }
   },

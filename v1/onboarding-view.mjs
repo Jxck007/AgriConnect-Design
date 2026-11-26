@@ -23,8 +23,9 @@ function renderOne(section,map){
   const back=actionControl(map,key,'Action / Back');
   const primaryName=step.primary?.[0]??(['language','preference','preference-1','preference-2'].includes(key)?'Continue':undefined);
   const primary=primaryName&&actionControl(map,key,primaryName);
-  const stage=({language:1,preference:1,'preference-1':1,'preference-2':1,introduction:1,location:1,mobile:2,otp:2,business:3,pan:3,aadhaar:3,bank:3,review:4,pending:4,approved:4,correction:3})[key];
-  const progress=stage?`<div class="onboarding-progress" role="progressbar" aria-label="Onboarding progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="${stage}" aria-valuetext="Step ${stage} of 4"><span style="--progress:${stage*25}%"></span></div><p class="step-label">STEP ${stage} OF 4 <span>${['','Your trading area','Mobile verification','Business verification','Review and submit'][stage]}</span></p>`:'';
+  const stage=({preference:1,'preference-1':1,'preference-2':1,location:2,mobile:3,otp:4,business:5,pan:6,aadhaar:7,bank:8,review:9,pending:10,correction:7})[key];
+  const stepNames={1:'Trading preference',2:'Your trading area',3:'Mobile verification',4:'Verify your mobile',5:'Business details',6:'PAN verification',7:'Aadhaar verification',8:'Bank details',9:'Review and submit',10:'Verification status'};
+  const progress=stage?`<div class="onboarding-progress" role="progressbar" aria-label="Onboarding progress" aria-valuemin="1" aria-valuemax="10" aria-valuenow="${stage}" aria-valuetext="Step ${stage} of 10: ${stepNames[stage]}"><span style="--progress:${stage*10}%"></span></div><p class="step-label">STEP ${stage} OF 10 <span>${stepNames[stage]}</span></p>`:'';
   let media='';
   if(key==='welcome')media=`<div class="onboarding-art" data-open-pencil-node-id="1675660942:182"></div>`;
   if(['preference','preference-1','preference-2'].includes(key))media=`<div class="onboarding-art role-art" data-open-pencil-node-id="1675660942:${[294,361,427][Number(key.slice(-1))||0]}"></div>`;
@@ -52,8 +53,13 @@ function renderOne(section,map){
     const choose=actionControl(map,key,'Choose document');
     content=`${progress}<h1>Upload your Aadhaar</h1><p class="onboarding-copy">Choose a clear image or PDF. Make sure every detail can be read.</p><div class="upload-panel"><span class="upload-icon"><svg aria-hidden="true"><use href="#icon-file-text"/></svg></span><strong>Identity document</strong><p>PDF or image · up to 10 MB</p>${tracked(choose,'Choose document','secondary upload-choose')}${slot(step.slots?.['upload-status'],'upload-status sr-only')}<div data-onboarding-slot="identity"></div><div data-onboarding-slot="document"></div></div>${slot(step.slots?.feedback,'form-feedback')}${tracked(primary,'Continue','primary')}`;
   } else if(key==='review'){
-    const summaries=[['Mobile number','mobile'],['Business details','business'],['PAN','pan'],['Aadhaar','aadhaar'],['Bank account','bank']];
-    content=`${progress}<h1>Review your details</h1><p class="onboarding-copy">Check each section before sending your account for review.</p><div class="review-list">${summaries.map(([label,id])=>{const edit=actionControl(map,key,'Edit '+label.split(' ')[0]);const slotId=step.slots?.['summary:'+id];return `<section class="review-row"><div><span>${label}</span>${slot(slotId,'review-value')}</div>${edit?tracked(edit,'Edit','review-edit'):''}</section>`}).join('')}</div>${slot(step.slots?.feedback,'form-feedback')}${tracked(primary,'Submit for verification','primary')}`;
+    const summaries=[
+      ['Mobile number',['mobile'],'Edit Mobile'],
+      ['Business details',['business'],'Edit Business'],
+      ['Identity documents',['pan','aadhaar'],'Edit PAN'],
+      ['Bank details',['bank'],'Edit Bank']
+    ];
+    content=`${progress}<h1>Review your details</h1><p class="onboarding-copy">Check each section before sending your account for review.</p><div class="review-list">${summaries.map(([label,ids,editLabel])=>{const edit=actionControl(map,key,editLabel);const values=ids.map(id=>slot(step.slots?.['summary:'+id],'review-value')).join('');return `<section class="review-row"><div><span>${label}</span><div class="review-values">${values}</div></div>${edit?tracked(edit,'Edit','review-edit'):''}</section>`}).join('')}</div>${slot(step.slots?.feedback,'form-feedback')}${tracked(primary,'Submit for verification','primary')}`;
   } else if(key==='pending'||key==='approved'||key==='correction'){
     const title=key==='pending'?'Your details are being reviewed':key==='approved'?'You’re ready to trade':'We need a clearer document';
     const copy=key==='pending'?'We’ll check your business details and document. You can come back to see the status.':key==='approved'?'Your account has been verified. Start exploring produce and trading opportunities.':'The document image was too faint to verify. Replace it with a clear copy to continue.';

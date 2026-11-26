@@ -19,13 +19,13 @@ try{
   assert.equal(await imgFor('welcome').getAttribute('aria-hidden'),'true');
   assert.match(await imgFor('welcome').getAttribute('src'),/^data:image\/webp;base64,/,'welcome must use the approved transparent Tavi raster derivative');
   await capture('language','language-390');
-  assert.equal(await page.locator('[data-view="language"] [role="progressbar"]').getAttribute('aria-valuetext'),'Step 1 of 4: Account setup');
+  assert.equal(await page.locator('[data-view="language"] [role="progressbar"]').count(),0,'Language selection happens before the numbered onboarding flow');
   assert.deepEqual(await page.locator('[data-view="language"] [role="radio"][aria-checked="false"] .language-selection-indicator svg').evaluateAll(svgs=>svgs.map(svg=>getComputedStyle(svg).display)),['none','none']);
   assert.equal(await page.locator('[data-view="language"]').evaluate(el=>getComputedStyle(el).animationName),'none');
   await page.getByRole('radio',{name:'தமிழ்',exact:true}).click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('agriconnect-onboarding-demo')).language),'ta');
   await capture('preference','preference-buyer-390');
-  assert.equal(await page.locator('[data-view="preference"] [role="progressbar"]').getAttribute('aria-valuetext'),'Step 2 of 4: Trading preference');
+  assert.equal(await page.locator('[data-view="preference"] [role="progressbar"]').getAttribute('aria-valuetext'),'Step 1 of 10: Trading preference');
   const option=role=>page.getByRole('radio',{name:role,exact:true});
   const buyerImage=await imgFor('preference').getAttribute('src');
   await option('Sell produce').click();

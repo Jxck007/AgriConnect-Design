@@ -105,8 +105,7 @@ main{width:100%;max-width:390px;min-height:100svh;margin-inline:auto;padding-bot
 .onboarding-body{display:flex;flex:1;flex-direction:column;align-items:stretch;gap:14px;min-width:0;padding-bottom:10px}
 .onboarding-body h1{margin:2px 0 0;font:700 clamp(28px,8vw,34px)/1.16 Manrope,"Noto Sans",sans-serif;letter-spacing:-.035em;color:var(--color-text);text-wrap:balance}
 .onboarding-copy{margin:0;color:var(--color-secondary);font:400 16px/1.55 "Noto Sans",sans-serif}
-.step-label{margin:0;color:var(--color-primary);font:700 12px/18px "Noto Sans",sans-serif;letter-spacing:.08em}
-.step-label{display:flex;justify-content:space-between;gap:12px;letter-spacing:.035em;color:var(--color-primary)}
+.step-label{display:flex;justify-content:space-between;gap:12px;margin:0;color:var(--color-primary);font:700 12px/18px "Noto Sans",sans-serif;letter-spacing:.035em}
 .step-label span{font-weight:500;color:var(--color-secondary);letter-spacing:0}
 .onboarding-progress{height:5px;overflow:hidden;border-radius:999px;background:#e4e9e2;margin:0 0 2px}
 .onboarding-progress span{display:block;width:var(--progress);height:100%;border-radius:inherit;background:var(--color-primary);transition:width .24s cubic-bezier(.2,0,0,1)}
@@ -180,6 +179,7 @@ main{width:100%;max-width:390px;min-height:100svh;margin-inline:auto;padding-bot
 .review-list{display:grid;gap:9px;margin:8px 0}
 .review-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 12px;border:1px solid var(--color-border);border-radius:13px;background:#fff}
 .review-row>div{display:grid;gap:3px;min-width:0}
+.review-values{display:grid;gap:2px;min-width:0}
 .review-row>div>span{font:600 13px/19px "Noto Sans",sans-serif;color:var(--color-secondary)}
 .review-value{overflow-wrap:anywhere;font:600 15px/22px "Noto Sans",sans-serif;color:var(--color-text)}
 .review-edit{width:auto;min-width:60px;min-height:44px;padding:8px;border:0;background:transparent;text-align:center;font-size:14px}
@@ -275,8 +275,8 @@ ${iconSprite}
   }
 
   const preferenceCopy={0:'Find fresh lots, compare offers and connect with growers.',1:'List your harvest, respond to offers and connect with buyers.',2:'Buy and sell from one account. Switch roles whenever you need.'};
-  const progressStage={language:1,preference:1,'preference-1':1,'preference-2':1,introduction:1,location:1,mobile:2,otp:2,business:3,pan:3,aadhaar:3,bank:3,review:4,pending:4,approved:4,correction:3};
-  const progressName={1:'Your trading area',2:'Mobile verification',3:'Business verification',4:'Review and submit'};
+  const progressStage={preference:1,'preference-1':1,'preference-2':1,location:2,mobile:3,otp:4,business:5,pan:6,aadhaar:7,bank:8,review:9,pending:10,correction:7};
+  const progressName={1:'Trading preference',2:'Your trading area',3:'Mobile verification',4:'Verify your mobile',5:'Business details',6:'PAN verification',7:'Aadhaar verification',8:'Bank details',9:'Review and submit',10:'Verification status'};
   function updateProgress(view){
     const stage=progressStage[view];if(!stage)return;
     const section=screens.find(item=>item.dataset.view===view);if(!section)return;
@@ -285,7 +285,7 @@ ${iconSprite}
       const value=(node.textContent??'').trim().replaceAll('  ',' ');
       const parts=value.replace('Step ','').split(' of ');
       if(parts.length!==2||!Number.isFinite(Number(parts[0]))||!Number.isFinite(Number(parts[1])))continue;
-      node.textContent=stage+' of 4';node.setAttribute('role','progressbar');node.setAttribute('aria-label','Onboarding progress');node.setAttribute('aria-valuemin','1');node.setAttribute('aria-valuemax','4');node.setAttribute('aria-valuenow',String(stage));node.setAttribute('aria-valuetext','Step '+stage+' of 4: '+progressName[stage]);
+      node.textContent=stage+' of 10';node.setAttribute('role','progressbar');node.setAttribute('aria-label','Onboarding progress');node.setAttribute('aria-valuemin','1');node.setAttribute('aria-valuemax','10');node.setAttribute('aria-valuenow',String(stage));node.setAttribute('aria-valuetext','Step '+stage+' of 10: '+progressName[stage]);
     }
   }
   function saveOnboardingPreference(){try{const draft=JSON.parse(localStorage.getItem('agriconnect-onboarding-demo'))??{};draft.preference=goal;draft.language=language;localStorage.setItem('agriconnect-onboarding-demo',JSON.stringify(draft));}catch{}}

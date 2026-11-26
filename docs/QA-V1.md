@@ -37,13 +37,17 @@ screenshots. A disconnected Penpot session leaves live design inspection,
 supported Penpot lint, and presentation-mode interaction verification pending;
 do not infer those results from generated HTML.
 
-### 2026-11-26 redesign run
+### 2026-11-27 redesign run
 
 - `node v1/test.mjs`: passed registration, OTP, edit/back, trading, contact,
   subscription and route assertions.
 - `scripts/qa-onboarding-journey.mjs`: passed language → role → optional area →
   mobile OTP → business → PAN → Aadhaar → bank → review → verified completion,
   including validation and edit recovery.
+- `scripts/qa-premium-onboarding.mjs`: passed TAVI role and persistence checks,
+  language keyboard selection, 12 onboarding screens at 360×800, 390×844 and
+  430×932, 380 px keyboard viewport focus visibility, and notification empty
+  state checks.
 - `scripts/qa-onboarding-matrix.mjs`: 60 rendered views across 360×800,
   390×844, 430×932, and 360×560; zero route, overflow, target, focus, accessible
   name, or browser error failures.
@@ -59,12 +63,18 @@ do not infer those results from generated HTML.
 - `./scripts/qa-offline.sh`: passed prototype regression and syntax checks;
   optional legacy snapshot lint reported 262 findings and zero errors. This
   lints a recovery snapshot, not the canonical Penpot file.
-- HTML screenshots and browser results were captured under `/tmp` in
-  `agri-onboarding-final` and `agri-product-feedback` for this machine.
+- The release-review prototype was rebuilt from `v1/` sources before the browser
+  runs. HTML screenshots are under `/tmp/agri-onboarding-final3` for this
+  machine.
 
-The Penpot editor was disconnected during this run. Live screen rendering,
-Penpot lint, prototype presentation connections, and before/after Penpot
-screenshots remain unverified.
+- The live editor was open on `AgriConnect-Shared-Master-Candidate` and MCP
+  connected. The review board now includes a mobile-number summary and Edit
+  action connected to mobile verification. Presentation mode confirmed the
+  approved account CTA opened Buyer `18-market` (13 / 14). The presentation
+  handoff opens the destination in a new viewer tab.
+- Penpot review-board export and current presentation screenshot remain in the
+  live file/browser session; the offline snapshot lint below does not lint the
+  canonical Penpot document.
 
 Use fictional mobile, PAN, Aadhaar, and bank values only. Never store real
 identity information or credentials in screenshots, fixtures, or Git.

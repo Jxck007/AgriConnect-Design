@@ -2,6 +2,16 @@
 
 ## Verified for the current HTML candidate
 
+- 2026-11-27: rebuilt from the current `v1/` source. The full onboarding browser
+  journey passed, including all ten progress steps, validation, document upload,
+  review edits, resume and final verification state.
+- 2026-11-27: 60 onboarding screen/viewport combinations passed at 360×800,
+  390×844, 430×932 and 360×560 with zero route, overflow, target-size, accessible
+  name, focus-visibility or browser-error failures. Premium onboarding checks
+  also passed at 360×800, 390×844 and 430×932, including language keyboard
+  selection and the simulated keyboard viewport.
+- Current onboarding screenshots and matrix results are under
+  `/tmp/agri-onboarding-final3` on the test machine.
 - `./scripts/qa-offline.sh` passed. Model assertions cover routes, expiry, role rules, editing, withdrawal, decline, counters, remaining stock, the shared free contact allowance, monthly/annual membership and retained contacts. Legacy offline snapshot lint reported 262 findings and zero errors; this does not certify the Penpot file.
 - Playwright 1.64.0 with the preinstalled Hermes Chromium 1248 passed 34 trading/account routes at 360×800, 390×844 and 430×932. Checks cover page title, accessible control names and sizes, no horizontal overflow and no uncaught browser errors.
 - The dedicated Account suite passed 13 Account routes at 360×800, 390×844, 430×932 and a short 360×560 viewport. It covered profile validation and draft preservation, mobile-number OTP update, language keyboard navigation and role persistence, notification preference persistence, all five membership-card states (free, active monthly, active annual, expired and pending), simulated payment failure/retry, sign-out confirmation, Account navigation and the review-index route. No browser errors were recorded.
@@ -25,3 +35,14 @@
 - The existing local Tailscale-serving directory at `/tmp/agriconnect-review-site/` contains byte-identical prototype and review-index files to this candidate. The hosted HTTPS URLs were not independently fetched in this session.
 - A second-editor visual review was not performed. Existing boards beyond `50-account` were left unchanged to preserve collaborator work.
 - Simulated OTP, files and payment are prototype behavior only. No real authentication, verification, payment, notification delivery or backend stock concurrency is implemented.
+
+## Penpot onboarding update — 2026-11-27
+
+- The connected editor was verified on the canonical file and onboarding page.
+  Existing onboarding boards were edited incrementally; the review board gained
+  a grouped Mobile number summary with an Edit action to Verify mobile.
+- Presentation mode was exercised from `12 · Account verified`. `Open
+  marketplace` opened Buyer `18-market` (`13 / 14`) in a new viewer tab.
+- The Penpot file remains the authoritative editable design. Browser-based
+  checks below cover the generated HTML candidate and do not certify a live
+  backend or a second-editor review.
