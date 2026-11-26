@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "style": "Harvest Ledger editorial vector; Forest Green, Harvest Gold, warm skin, cream shirt; one consistent Tavi character model.",
+  "sourceReference": "New TAVI poses were supplied as transparent 1254×1254 PNG masters and retained byte-for-byte under assets/mascot/tavi/. Each has a 640×640 optimized transparent WebP derivative for the prototype. The original vector illustrations listed in assets remain editable SVGs; these raster mascot assets are not vectors.",
+  "assets": [
+    {
+      "id": "ILL-01",
+      "file": "tavi-welcome.svg",
+      "title": "Tavi welcomes you to AgriConnect",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "welcome"
+    },
+    {
+      "id": "ILL-02",
+      "file": "tavi-language.svg",
+      "title": "Tavi helps choose a language",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "language"
+    },
+    {
+      "id": "ILL-03",
+      "file": "tavi-buyer.svg",
+      "title": "Tavi explores produce as a Buyer",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "buyer"
+    },
+    {
+      "id": "ILL-04",
+      "file": "tavi-grower.svg",
+      "title": "Tavi tends a crop as a Grower",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "grower"
+    },
+    {
+      "id": "ILL-05",
+      "file": "tavi-both.svg",
+      "title": "Tavi works with both sides of the market",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "both"
+    },
+    {
+      "id": "ILL-06",
+      "file": "tavi-verification-pending.svg",
+      "title": "Tavi waits while verification is reviewed",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "verification-pending"
+    },
+    {
+      "id": "ILL-07",
+      "file": "tavi-verification-approved.svg",
+      "title": "Tavi celebrates a verified account",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "verification-approved"
+    },
+    {
+      "id": "ILL-08",
+      "file": "tavi-recovery.svg",
+      "title": "Tavi helps replace a document",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "recovery"
+    },
+    {
+      "id": "ILL-09",
+      "file": "tavi-empty.svg",
+      "title": "Tavi checks an empty produce crate",
+      "format": "SVG",
+      "editableVector": true,
+      "usage": "empty"
+    }
+  ],
+  "components": [
+    {
+      "name": "TaviSceneGraphic",
+      "assetIds": [
+        "ILL-01",
+        "ILL-02",
+        "ILL-03",
+        "ILL-04",
+        "ILL-05",
+        "ILL-06",
+        "ILL-07",
+        "ILL-08",
+        "ILL-09",
+        "TAVI-PNG-01",
+        "TAVI-PNG-02",
+        "TAVI-PNG-03",
+        "TAVI-PNG-04",
+        "TAVI-PNG-05",
+        "TAVI-PNG-06",
+        "TAVI-PNG-07"
+      ],
+      "html": "img.tavi-illustration",
+      "penpot": "Pending live Penpot connection; no shared component was created."
+    },
+    {
+      "name": "RolePreferenceChoice",
+      "assetIds": [
+        "TAVI-PNG-02",
+        "TAVI-PNG-03",
+        "TAVI-PNG-06"
+      ],
+      "html": "[role=radio][data-goal]",
+      "penpot": "Pending live Penpot connection."
+    },
+    {
+      "name": "IllustratedEmptyState",
+      "assetIds": [
+        "ILL-09"
+      ],
+      "html": ".trade-empty-illustration",
+      "penpot": "Pending live Penpot connection."
+    }
+  ],
+  "rasterAssets": [
+    {
+      "id": "TAVI-PNG-01",
+      "file": "assets/mascot/tavi/tavi-welcome.png",
+      "derivative": "assets/mascot/tavi/tavi-welcome.webp",
+      "format": "transparent PNG master + WebP prototype derivative",
+      "editableVector": false,
+      "sourceArchiveEntry": "file_0000000003848230958e170ef81583f6.png",
+      "usage": "welcome",
+      "title": "Waving welcome pose",
+      "placement": "Onboarding welcome",
+      "masterDimensions": "1254×1254",
+      "derivativeDimensions": "640×640",
+      "transparencyPreserved": true
+    },
+    {
+      "id": "TAVI-PNG-02",
+      "file": "assets/mascot/tavi/tavi-buyer.png",
+      "derivative": "assets/mascot/tavi/tavi-buyer.webp",
+      "format": "transparent PNG master + WebP prototype derivative",
+      "editableVector": false,
+      "sourceArchiveEntry": "file_00000000d4f881faabbc6e24c954d499.png",
+      "usage": "buyer",
+      "title": "Produce showcase pose",
+      "placement": "Buyer trading preference",
+      "masterDimensions": "1254×1254",
+      "derivativeDimensions": "640×640",
+      "transparencyPreserved": true
+    },
+    {
+      "id": "TAVI-PNG-03",
+      "file": "assets/mascot/tavi/tavi-grower.png",
+      "derivative": "assets/mascot/tavi/tavi-grower.webp",
+      "format": "transparent PNG master + WebP prototype derivative",
+      "editableVector": false,
+      "sourceArchiveEntry": "file_00000000574c81fa8963b5561d76c22e.png",
+      "usage": "grower",
+      "title": "Harvest grower pose",
+      "placement": "Grower trading preference",
+      "masterDimensions": "1254×1254",
+      "derivativeDimensions": "640×640",
+      "transparencyPreserved": true
+    },
+    {
+      "id": "TAVI-PNG-04",
+      "file": "assets/mascot/tavi/tavi-verification-success.png",
+      "derivative": "assets/mascot/tavi/tavi-verification-success.webp",
+      "format": "transparent PNG master + WebP prototype derivative",
+      "editableVector": false,
+      "sourceArchiveEntry": "file_00000000791c81fab535efbaa307cb2b.png",
+      "usage": "verification-success",
+      "title": "Verification success pose",
+      "placement": "Verification approved",
+      "masterDimensions": "1254×1254",
+      "derivativeDimensions": "640×640",
+      "transparencyPreserved": true
+    },
+    {
+      "id": "TAVI-PNG-05",
+      "file": "assets/mascot/tavi/tavi-membership.png",
+      "derivative": "assets/mascot/tavi/tavi-membership.webp",
+      "format": "transparent PNG master + WebP prototype derivative",
+      "editableVector": false,
+      "sourceArchiveEntry": "file_0000000081e48211a2b798130caacb88.png",
+      "usage": "membership",
+      "title": "Premium membership pose",
+      "placement": "Small optional subscription illustration",
+      "masterDimensions": "1254×1254",
+      "derivativeDimensions": "640×640",
+      "transparencyPreserved": true
+    },
+    {
+      "id": "TAVI-PNG-06",
+      "file": "assets/mascot/tavi/tavi-onboarding-guide.png",
+      "derivative": "assets/mascot/tavi/tavi-onboarding-guide.webp",
+      "format": "transparent PNG master + WebP prototype derivative",
+      "editableVector": false,
+      "sourceArchiveEntry": "file_00000000b8048211844ff38e7809cae0.png",
+      "usage": "onboarding-guide",
+      "title": "Guided progress pose",
+      "placement": "Introduction and combined Buyer/Grower preference",
+      "masterDimensions": "1254×1254",
+      "derivativeDimensions": "640×640",
+      "transparencyPreserved": true
+    },
+    {
+      "id": "TAVI-PNG-07",
+      "file": "assets/mascot/tavi/tavi-contact-unlocked.png",
+      "derivative": "assets/mascot/tavi/tavi-contact-unlocked.webp",
+      "format": "transparent PNG master + WebP prototype derivative",
+      "editableVector": false,
+      "sourceArchiveEntry": "file_0000000018dc81fa9b5065c499b6f7d9.png",
+      "usage": "contact-unlocked",
+      "title": "Unlocked contact phone pose",
+      "placement": "Contacts unlocked after call/copy controls",
+      "masterDimensions": "1254×1254",
+      "derivativeDimensions": "640×640",
+      "transparencyPreserved": true
+    }
+  ],
+  "screenMapping": {
+    "welcome": {
+      "assetId": "TAVI-PNG-01",
+      "routeId": "onboarding.welcome",
+      "component": "TaviSceneGraphic"
+    },
+    "language": {
+      "assetId": "TAVI-PNG-06",
+      "routeId": "onboarding.language",
+      "component": "TaviSceneGraphic"
+    },
+    "tradingPreference": {
+      "buyer": "TAVI-PNG-02",
+      "grower": "TAVI-PNG-03",
+      "combined": "TAVI-PNG-06",
+      "routeId": "onboarding.preference",
+      "component": "RolePreferenceChoice"
+    },
+    "verificationPending": {
+      "assetId": "TAVI-PNG-06",
+      "routeId": "onboarding.pending",
+      "component": "TaviSceneGraphic"
+    },
+    "verificationSuccess": {
+      "assetId": "TAVI-PNG-04",
+      "routeId": "onboarding.approved",
+      "component": "TaviSceneGraphic"
+    },
+    "recovery": {
+      "assetId": "TAVI-PNG-06",
+      "routeId": "onboarding.correction",
+      "component": "TaviSceneGraphic"
+    },
+    "emptyStates": {
+      "assetId": "TAVI-PNG-06",
+      "routeIds": [
+        "agri.incoming-empty",
+        "agri.active-bids-empty",
+        "agri.grower-negotiations-empty",
+        "agri.market-empty",
+        "agri.history-empty"
+      ],
+      "component": "IllustratedEmptyState"
+    },
+    "subscription": {
+      "assetId": "TAVI-PNG-05",
+      "routeId": "agri.subscription",
+      "component": "MembershipMascot",
+      "placement": "64×64, below membership explanation and above plan choices"
+    },
+    "contactUnlocked": {
+      "assetId": "TAVI-PNG-07",
+      "routeId": "agri.contacts",
+      "component": "ContactUnlockedMascot",
+      "placement": "72×72, after copy/call actions so the phone and actions remain primary"
+    }
+  }
+}

@@ -1,0 +1,631 @@
+{
+  "project": "AgriConnect · Harvest Ledger",
+  "illustrations": "illustrations/tavi/manifest.json",
+  "icons": "icons/manifest.json",
+  "referencePolicy": "Original Tavi PNG concepts supplied by the user are visual references only. Repository Tavi illustrations are authored SVG assets and are identified as editable vectors. No raster reference is represented as an SVG conversion.",
+  "integration": {
+    "prototypeSource": "v1/prototype.mjs",
+    "applicationComponents": "v1/application.mjs and v1/app-shell.mjs",
+    "penpotComponents": "Live identifiers are recorded in designCodeMapping.penpot after read-only inspection of the canonical file."
+  },
+  "designCodeMapping": {
+    "tokens": {
+      "source": "docs/DESIGN.md",
+      "cssSource": "v1/app-shell.mjs",
+      "families": [
+        "color",
+        "typography",
+        "spacing",
+        "rounded",
+        "motion"
+      ]
+    },
+    "penpot": {
+      "file": "AgriConnect-Shared-Master-Candidate",
+      "fileId": "7d3e61e0-34c6-81f6-8009-0002743b7462",
+      "revision": 32,
+      "connectionStatus": "Connected; canonical file identity verified; pages and named boards inspected read-only on 2026-11-25.",
+      "writeStatus": "No screen layers changed. Collaborator ownership handoff is pending before any overlapping board edit.",
+      "componentIds": {
+        "Button / action": [
+          "ab3c62c2-9c31-5eec-ad5d-f936ab0d2c2a",
+          "106a30d8-9ed8-5655-807a-fe8c1618b89e",
+          "b4ced014-0c65-50b4-ac26-638be5839cff",
+          "3f8432b8-4a5a-5043-b245-ef78c80544cb",
+          "b167496d-00b5-5308-bb31-872f11451db7"
+        ],
+        "Navigation / Home": "aeb48786-e799-5678-8b7a-06c281919ba1",
+        "Navigation / Market": "7bebb2a4-b7af-5c1c-bcc9-25e62981a3a4",
+        "Navigation / Deals": "9cee3f14-bb01-53ca-b719-c208f575e3fa",
+        "Navigation / Account": "472b5c9f-7804-5dde-a721-ab7eea5fce3f",
+        "Input / market search": "5973bfec-261a-5793-aa04-ce03217854ab"
+      },
+      "pageIds": {
+        "Benchmark screens": "101238c2-f20f-58ed-bb89-b3257ff679b1",
+        "Components & states": "3d83b9a7-7374-5dc1-b3ed-b0b68ce70d84",
+        "Trading preference / Alternate selections": "2be619e7-7771-5195-84d7-3c746f3e04f1",
+        "Phase 2 · Onboarding and authentication": "e2fdc19a-8238-50f0-aec1-196b06890344",
+        "Phase 2.5 · Interaction states": "8dc3b803-c42d-584b-9243-fe0decff1cb7",
+        "02 · Buyer": "7467f629-a0e2-5f2f-be4d-fadbac35c997",
+        "03 · Grower": "8c7f40ac-32df-5609-90ab-5a93cf65ac8c",
+        "04 · Trade": "2e59a86b-ffd6-5927-97f0-438bf60dd821",
+        "05 · Monetization": "c6cf4c30-ae57-50c7-8aeb-2624a4aedc72",
+        "06 · Account": "ae2b10f2-d048-55ff-bb28-3cdd6b095668",
+        "Visual staging · recovered assets": "a71ecd2a-6ca4-5652-9149-5a56975ed1eb",
+        "Review · Empty states": "3191892e-2f09-51a4-a9f1-78e1cfc95d37",
+        "External components": "cb9f9d4b-2d69-5e0d-8502-e6e66d3770f9"
+      },
+      "reviewedBoards": [
+        "01 · Welcome",
+        "15 · Sign in (Returning user)",
+        "13a · PAN verification failed",
+        "13b · Bank verification failed",
+        "16 · Enter sign-in code",
+        "25a-buyer-decline / Confirm",
+        "35a-grower-decline / Confirm",
+        "43a-deal-cancelled / Dispute",
+        "45-plans",
+        "51a-verification-status",
+        "52a-notifications (Grower)",
+        "55-role-switch",
+        "55a-role-switch / Grower active",
+        "41-contacts"
+      ],
+      "openFindings": [
+        "41-contacts component instances contain Copy Number and Call Number text layers, but Penpot PNG export renders View trade history on all three buttons; collaborator verification and board handoff requested in a page comment.",
+        "13a/13b separate verification-failure boards are references; the functional prototype uses inline recovery. Preserve these boards until their owner confirms the intended active flow.",
+        "43a introduces a cancellation/dispute journey whose eligibility, reason capture and notifications are not defined in approved product rules.",
+        "52a adds role-specific notifications; the prototype currently has a shared notification list. Recipient/audience rules are unresolved."
+      ],
+      "reportedBoardNames": [
+        "13a",
+        "13b",
+        "15",
+        "16",
+        "25a",
+        "35a",
+        "43a",
+        "45-plans",
+        "51a",
+        "52a",
+        "55",
+        "55a",
+        "01 · Sign In",
+        "41-contacts"
+      ],
+      "reportedBoardsSource": "Live Penpot MCP read-only inspection; canonical file revision 32. Component IDs are Penpot library IDs, not OpenPencil frame IDs."
+    },
+    "components": [
+      {
+        "name": "TaviSceneGraphic",
+        "penpotComponentId": null,
+        "html": "img.tavi-illustration",
+        "source": "v1/onboarding-client.mjs",
+        "assets": "illustrations/tavi/manifest.json",
+        "states": [
+          "welcome",
+          "language",
+          "preference:buyer",
+          "preference:grower",
+          "preference:both",
+          "pending",
+          "approved",
+          "recovery",
+          "selected-role-animation:180ms",
+          "reduced-motion:no-animation"
+        ]
+      },
+      {
+        "name": "RolePreferenceChoice",
+        "penpotComponentId": null,
+        "html": "[role=radio][data-goal]",
+        "source": "v1/onboarding-client.mjs",
+        "assets": "illustrations/tavi/manifest.json",
+        "states": [
+          "buyer",
+          "grower",
+          "both",
+          "selected",
+          "unselected"
+        ]
+      },
+      {
+        "name": "IllustratedEmptyState",
+        "penpotComponentId": null,
+        "html": ".trade-empty-illustration",
+        "source": "v1/application.mjs",
+        "assets": "illustrations/tavi/manifest.json",
+        "states": [
+          "incoming-empty",
+          "active-bids-empty",
+          "grower-negotiations-empty",
+          "market-empty",
+          "history-empty"
+        ]
+      },
+      {
+        "name": "SubscriptionPlanChoice",
+        "penpotComponentId": null,
+        "html": ".trade-plan-option",
+        "source": "v1/application.mjs",
+        "assets": null,
+        "states": [
+          "monthly",
+          "annual",
+          "selected",
+          "processing",
+          "failure",
+          "success"
+        ]
+      },
+      {
+        "name": "UnlockedContactActions",
+        "penpotComponentId": null,
+        "html": ".trade-contact-phone + Copy/Call actions",
+        "source": "v1/application.mjs",
+        "assets": "icons/manifest.json",
+        "states": [
+          "locked",
+          "unlocked",
+          "copied",
+          "call"
+        ]
+      },
+      {
+        "name": "ApplicationNavigation",
+        "penpotComponentId": null,
+        "html": ".app-bottom-nav",
+        "source": "v1/app-shell.mjs",
+        "assets": "icons/manifest.json",
+        "states": [
+          "buyer",
+          "grower",
+          "active-route",
+          "role-switch"
+        ]
+      },
+      {
+        "name": "MembershipMascot",
+        "penpotComponentId": null,
+        "html": ".trade-mascot-membership",
+        "source": "v1/application.mjs and v1/app-shell.mjs",
+        "assets": "illustrations/tavi/manifest.json",
+        "states": [
+          "subscription:monthly",
+          "subscription:annual",
+          "payment:processing",
+          "payment:success",
+          "payment:failure"
+        ]
+      },
+      {
+        "name": "ContactUnlockedMascot",
+        "penpotComponentId": null,
+        "html": ".trade-mascot-inline",
+        "source": "v1/application.mjs and v1/app-shell.mjs",
+        "assets": "illustrations/tavi/manifest.json",
+        "states": [
+          "contact:unlocked",
+          "copy-number",
+          "call-number"
+        ]
+      }
+    ],
+    "routePolicy": "Semantic IDs are stable and independent from visual numbering. Existing ?screen=<legacy-key> and ?review=<legacy-key> URLs are preserved.",
+    "routes": {
+      "welcome": {
+        "routeId": "onboarding.welcome",
+        "reviewKey": "welcome",
+        "htmlRoute": "welcome",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "signin": {
+        "routeId": "onboarding.signin",
+        "reviewKey": "signin",
+        "htmlRoute": "signin",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "language": {
+        "routeId": "onboarding.language",
+        "reviewKey": "language",
+        "htmlRoute": "language",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "preference": {
+        "routeId": "onboarding.preference",
+        "reviewKey": "preference",
+        "htmlRoute": "preference",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "introduction": {
+        "routeId": "onboarding.introduction",
+        "reviewKey": "introduction",
+        "htmlRoute": "introduction",
+        "prototypeQuery": "review",
+        "indexQuery": "screen",
+        "visualScreenNumber": "04",
+        "benchmarkName": "How Trading Works"
+      },
+      "mobile": {
+        "routeId": "onboarding.mobile",
+        "reviewKey": "mobile",
+        "htmlRoute": "mobile",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "otp": {
+        "routeId": "onboarding.otp",
+        "reviewKey": "otp",
+        "htmlRoute": "otp",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "business": {
+        "routeId": "onboarding.business",
+        "reviewKey": "business",
+        "htmlRoute": "business",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "pan": {
+        "routeId": "onboarding.pan",
+        "reviewKey": "pan",
+        "htmlRoute": "pan",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "aadhaar": {
+        "routeId": "onboarding.aadhaar",
+        "reviewKey": "aadhaar",
+        "htmlRoute": "aadhaar",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "bank": {
+        "routeId": "onboarding.bank",
+        "reviewKey": "bank",
+        "htmlRoute": "bank",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "review": {
+        "routeId": "onboarding.review",
+        "reviewKey": "review",
+        "htmlRoute": "review",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "pending": {
+        "routeId": "onboarding.pending",
+        "reviewKey": "pending",
+        "htmlRoute": "pending",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "approved": {
+        "routeId": "onboarding.approved",
+        "reviewKey": "approved",
+        "htmlRoute": "approved",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "correction": {
+        "routeId": "onboarding.correction",
+        "reviewKey": "correction",
+        "htmlRoute": "correction",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "buyer-home": {
+        "routeId": "agri.buyer-home",
+        "reviewKey": "buyer-home",
+        "group": "Buyer",
+        "htmlRoute": "buyer-home",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "market": {
+        "routeId": "agri.market",
+        "reviewKey": "market",
+        "legacyPreviewKey": "marketplace",
+        "group": "Buyer",
+        "htmlRoute": "market",
+        "prototypeQuery": "review",
+        "indexQuery": "screen",
+        "visualScreenNumber": "04",
+        "benchmarkName": "Buyer Marketplace"
+      },
+      "search": {
+        "routeId": "agri.search",
+        "reviewKey": "search",
+        "group": "Buyer",
+        "htmlRoute": "search",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "lot-details": {
+        "routeId": "agri.lot-details",
+        "reviewKey": "lot-details",
+        "group": "Buyer",
+        "htmlRoute": "lot-details",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "competition": {
+        "routeId": "agri.competition",
+        "reviewKey": "competition",
+        "group": "Buyer",
+        "htmlRoute": "competition",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "place-bid": {
+        "routeId": "agri.place-bid",
+        "reviewKey": "place-bid",
+        "group": "Buyer",
+        "htmlRoute": "place-bid",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "bid-review": {
+        "routeId": "agri.bid-review",
+        "reviewKey": "bid-review",
+        "group": "Buyer",
+        "htmlRoute": "bid-review",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "active-bids": {
+        "routeId": "agri.active-bids",
+        "reviewKey": "active-bids",
+        "group": "Buyer",
+        "htmlRoute": "active-bids",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "bid-detail": {
+        "routeId": "agri.bid-detail",
+        "reviewKey": "bid-detail",
+        "group": "Buyer",
+        "htmlRoute": "bid-detail",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "bid-edit": {
+        "routeId": "agri.bid-edit",
+        "reviewKey": "bid-edit",
+        "group": "Buyer",
+        "htmlRoute": "bid-edit",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "grower-home": {
+        "routeId": "agri.grower-home",
+        "reviewKey": "grower-home",
+        "group": "Grower",
+        "htmlRoute": "grower-home",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "inventory": {
+        "routeId": "agri.inventory",
+        "reviewKey": "inventory",
+        "group": "Grower",
+        "htmlRoute": "inventory",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "listing-create": {
+        "routeId": "agri.listing-create",
+        "reviewKey": "listing-create",
+        "group": "Grower",
+        "htmlRoute": "listing-create",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "listing-media": {
+        "routeId": "agri.listing-media",
+        "reviewKey": "listing-media",
+        "group": "Grower",
+        "htmlRoute": "listing-media",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "listing-review": {
+        "routeId": "agri.listing-review",
+        "reviewKey": "listing-review",
+        "group": "Grower",
+        "htmlRoute": "listing-review",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "listing-detail": {
+        "routeId": "agri.listing-detail",
+        "reviewKey": "listing-detail",
+        "group": "Grower",
+        "htmlRoute": "listing-detail",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "listing-edit": {
+        "routeId": "agri.listing-edit",
+        "reviewKey": "listing-edit",
+        "group": "Grower",
+        "htmlRoute": "listing-edit",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "incoming": {
+        "routeId": "agri.incoming",
+        "reviewKey": "incoming",
+        "group": "Grower",
+        "htmlRoute": "incoming",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "grower-bid": {
+        "routeId": "agri.grower-bid",
+        "reviewKey": "grower-bid",
+        "group": "Grower",
+        "htmlRoute": "grower-bid",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "counter": {
+        "routeId": "agri.counter",
+        "reviewKey": "counter",
+        "group": "Grower",
+        "htmlRoute": "counter",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "counter-review": {
+        "routeId": "agri.counter-review",
+        "reviewKey": "counter-review",
+        "group": "Grower",
+        "htmlRoute": "counter-review",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "acceptance": {
+        "routeId": "agri.acceptance",
+        "reviewKey": "acceptance",
+        "group": "Trade",
+        "htmlRoute": "acceptance",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "deal-accepted": {
+        "routeId": "agri.deal-accepted",
+        "reviewKey": "deal-accepted",
+        "group": "Trade",
+        "htmlRoute": "deal-accepted",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "contact-pending": {
+        "routeId": "agri.contact-pending",
+        "reviewKey": "contact-pending",
+        "group": "Trade",
+        "htmlRoute": "contact-pending",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "contacts": {
+        "routeId": "agri.contacts",
+        "reviewKey": "contacts",
+        "group": "Trade",
+        "htmlRoute": "contacts",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "history": {
+        "routeId": "agri.history",
+        "reviewKey": "history",
+        "group": "Trade",
+        "htmlRoute": "history",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "deal-history": {
+        "routeId": "agri.deal-history",
+        "reviewKey": "deal-history",
+        "group": "Trade",
+        "htmlRoute": "deal-history",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "subscription": {
+        "routeId": "agri.subscription",
+        "reviewKey": "subscription",
+        "group": "Monetization",
+        "htmlRoute": "subscription",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "account": {
+        "routeId": "agri.account",
+        "reviewKey": "account",
+        "group": "Account",
+        "htmlRoute": "account",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "role-switch": {
+        "routeId": "agri.role-switch",
+        "reviewKey": "role-switch",
+        "group": "Account",
+        "htmlRoute": "role-switch",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "profile": {
+        "routeId": "agri.profile",
+        "reviewKey": "profile",
+        "group": "Account",
+        "htmlRoute": "profile",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "notifications": {
+        "routeId": "agri.notifications",
+        "reviewKey": "notifications",
+        "group": "Account",
+        "htmlRoute": "notifications",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "language-settings": {
+        "routeId": "agri.language-settings",
+        "reviewKey": "language-settings",
+        "group": "Account",
+        "htmlRoute": "language-settings",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      },
+      "help": {
+        "routeId": "agri.help",
+        "reviewKey": "help",
+        "group": "Account",
+        "htmlRoute": "help",
+        "prototypeQuery": "review",
+        "indexQuery": "screen"
+      }
+    },
+    "legacyVisualAliases": {
+      "marketplace": {
+        "routeId": "agri.market",
+        "reviewKey": "market",
+        "visualNumber": "04",
+        "benchmarkName": "Buyer Marketplace",
+        "previewSlug": "04-buyer-marketplace",
+        "visualScreenNumber": "04"
+      },
+      "introduction": {
+        "routeId": "onboarding.introduction",
+        "reviewKey": "introduction",
+        "visualNumber": "04",
+        "benchmarkName": "How Trading Works",
+        "previewSlug": "04-introduction",
+        "visualScreenNumber": "04"
+      }
+    },
+    "responsive": {
+      "baseline": "390×844",
+      "additionalViewports": [
+        "360×800",
+        "430×932",
+        "360×560"
+      ],
+      "touchTargetMin": "48px",
+      "keyboard": "focused inputs and submit actions remain visible in a short viewport",
+      "motion": "150–250ms purposeful transitions; honor prefers-reduced-motion",
+      "localization": "Allow native-script text wrapping without clipping or horizontal overflow"
+    }
+  },
+  "mascots": "illustrations/tavi/manifest.json"
+}

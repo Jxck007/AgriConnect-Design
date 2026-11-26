@@ -1,21 +1,76 @@
-export function mountApplication(map, model) {
+export function mountApplication(map, model, semanticRouteId) {
   const shell=document.getElementById('trade-app'), host=shell.querySelector('.trade-body');
   const onboarding=document.querySelector('main'), modal=document.getElementById('action-sheet');
   const store='agriconnect-v1';
   let s=model.fresh();
   try{const saved=JSON.parse(localStorage.getItem(store));if(saved?.lots)s=saved;}catch{}
-  const save=()=>{try{localStorage.setItem(store,JSON.stringify(s));}catch{}};
+  if(!map.catalog[s.route])s.route='account';
+  s.subscriptionPayment={status:'idle',attempts:0,...(s.subscriptionPayment??{})};
+  s.selectedPlan??='Monthly';
+  s.membershipEvents??=[];
+  s.notificationPreferences={bids:true,trades:true,verification:true,membership:true,...(s.notificationPreferences??{})};
+  let onboardingRecord={};
+  const refreshOnboardingRecord=()=>{try{onboardingRecord=JSON.parse(localStorage.getItem('agriconnect-onboarding-demo')??'{}');}catch{onboardingRecord={};}return onboardingRecord;};
+  refreshOnboardingRecord();
+  s.filters={query:'',category:'All produce',minimum:0,...(s.filters??{})};
+  const reviewKey=new URLSearchParams(location.search).get('review');
+  let reviewGrowerEmpty=false;
+  if(reviewKey){
+    const onboardingKeys=new Set(['welcome','signin','language','preference','introduction','mobile','otp','business','pan','aadhaar','bank','review','pending','approved','correction']);
+    if(onboardingKeys.has(reviewKey)){
+      s=model.fresh();s.returning=reviewKey==='signin';s.route='buyer-home';
+    }else{
+      const growerNegotiationsEmpty=reviewKey==='grower-negotiations-empty';
+      const closedListing=reviewKey==='closed-listing',soldOutListing=reviewKey==='sold-out-listing';
+      const emptySuffix=reviewKey.endsWith('-empty'),openBidVariant=reviewKey==='bid-detail-open',route=openBidVariant?'bid-detail':growerNegotiationsEmpty?'incoming':closedListing||soldOutListing?'listing-detail':emptySuffix?reviewKey.slice(0,-6):reviewKey;
+      if(map.catalog[route]){
+        s=model.fresh();s.verified=true;s.returning=true;s.route=route;
+        const growerRoute=['grower-home','inventory','listing-create','listing-media','listing-review','listing-detail','listing-edit','incoming','grower-bid','counter','counter-review'].includes(route);
+        s.role=(growerRoute||growerNegotiationsEmpty||closedListing||soldOutListing)?'Grower':'Buyer';
+        if(emptySuffix){if(route==='incoming'||route==='active-bids')s.bids=[];if(route==='history')s.deals=[];if(route==='market')s.filters={query:'dragonfruit',category:'All produce',minimum:0};}
+        if(growerNegotiationsEmpty){s.bids=[];reviewGrowerEmpty=true;}
+        if(closedListing)s.lots[0].status='closed';
+        if(soldOutListing)s.lots[0].stock=0;
+        else if(!emptySuffix&&(route==='active-bids'||route==='bid-edit')){
+          const bid=model.bid(s,'M01',100,48);bid.number='01';s.selected=bid.id;
+        }else if(['bid-detail','acceptance','counter','counter-review','grower-bid'].includes(route)){
+          const bid=model.bid(s,'M01',100,48);bid.number='01';
+          if(['bid-detail','acceptance'].includes(route)&&!openBidVariant)model.counter(bid,'Grower',50);
+          s.selected=bid.id;
+        }else if(['deal-accepted','contact-pending','contacts','deal-history'].includes(route)){
+          const bid=model.bid(s,'M01',100,48);bid.number='01';model.counter(bid,'Grower',50);
+          const deal=model.accept(s,bid,'Buyer');s.selected=deal.id;s.selectedLot=deal.lot;
+          if(route==='contacts'||route==='deal-history')deal.unlocked=true;
+          if(route==='contact-pending')deal.confirmedAt=0;
+        }else if(route==='bid-review')s.draft={quantity:100,rate:48};
+        else if(route==='subscription')s.free=false;
+      }
+    }
+  }
+  if(!s.profileDetails){
+    const values=refreshOnboardingRecord().values??{};
+    s.profileDetails={
+      name:values.business?.name??s.profile??'Konkan Orchard Trading',
+      address:values.business?.address??'12 Market Lane, Ratnagiri',
+      pin:values.business?.pin??'415612',
+      mobile:values.mobile?.mobile??'90000 00105'
+    };
+  }
+  const save=()=>{try{localStorage.setItem(store,JSON.stringify(s));return true;}catch{return false;}};
   const money=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
   const when=t=>new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(t)+' IST';
   const home=()=>s.role==='Grower'?'grower-home':'buyer-home';
   const index=()=>s.role==='Grower'?'inventory':'market';
   const bids=()=>s.role==='Grower'?'incoming':'active-bids';
-  let current=s.route, selectedLot=s.selectedLot??'M01', selected=s.selected??'', draft=s.draft??{}, pendingPlan=s.pendingPlan??'', returnAfterPlan=s.returnAfterPlan??'', paymentStatus=s.payment?.status??'', bankAttempts=s.bankAttempts??0, counterRate=0, growing=false, nextAfterAuth='', marketReview=false;
+  let current=s.route, selectedLot=s.selectedLot??'M01', selected=s.selected??'', draft=s.draft??{}, returnAfterUnlock=s.returnAfterUnlock??'', counterRate=s.counterRate??0, growing=reviewGrowerEmpty, nextAfterAuth='', marketReview=false, profileSaveTimer=0;
+  const accountRoutes=new Set(['account','role-switch','profile','verification-details','subscription','language-settings','notification-preferences','privacy-security','legal-information','contact-support','about','help']);
   const l=()=>model.lot(s,selectedLot)??s.lots[0];
   const b=()=>model.get(s,selected);
   const d=()=>s.deals.find(item=>item.id===selected);
-  const status=bid=>!model.active(bid)&&['open','countered'].includes(bid.status)?'Expired':({open:'Open',countered:'Counter quote',accepted:'Accepted',withdrawn:'Withdrawn'})[bid.status];
+  const status=bid=>!model.active(bid)&&['open','countered'].includes(bid.status)?'Expired':({open:'Open',countered:'Counter quote',accepted:'Accepted',withdrawn:'Withdrawn',declined:'Declined'})[bid.status];
+  const lotStatus=lot=>lot.stock<=0?'Sold out':lot.status==='closed'?'Closed':'Open';
   const make=(tag,copy,classes)=>Object.assign(document.createElement(tag),{textContent:copy??'',className:classes??''});
+  const icon=name=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','2');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');const use=document.createElementNS('http://www.w3.org/2000/svg','use');use.setAttribute('href','#icon-'+name);svg.append(use);return svg;};
   function button(copy,to,cls='trade-secondary'){
     const n=make('button',copy,cls);n.type='button';
     n.addEventListener('click',typeof to==='function'?to:()=>route(to));
@@ -46,9 +101,15 @@ export function mountApplication(map, model) {
     const item=model.get(s,id);selected=id;if(item)selectedLot=item.lot;
     go(target);
   }
+  function completePendingUnlock(){
+    const deal=d();
+    if(!deal){error('Choose a completed deal first.');return false;}
+    if(!model.unlock(s,deal)){go('contact-pending');return false;}
+    return true;
+  }
   function go(target,record=true){
     if(!map.catalog[target])return;
-    current=target;Object.assign(s,{route:target,selected,selectedLot,draft,pendingPlan,returnAfterPlan});save();
+    current=target;Object.assign(s,{route:target,selected,selectedLot,draft,returnAfterUnlock,counterRate});save();
     if(record)history.pushState({trade:target},'');
     onboarding.hidden=true;shell.hidden=false;render();
     window.scrollTo(0,0);host.focus({preventScroll:true});
@@ -63,26 +124,70 @@ export function mountApplication(map, model) {
     const words=make('span',null,'trade-row-text');words.append(make('strong',title),make('small',detail));
     n.append(words);
     if(value)n.append(make('b',value,'trade-amount'));
-    else if(action)n.append(make('span','›','trade-chevron'));
+    else if(action){const chevron=make('span',null,'trade-chevron');chevron.append(icon('arrow-right'));n.append(chevron);}
     return n;
   };
+  const settingsSection=(title,...children)=>{const section=make('section',null,'account-section');section.append(make('h2',title));section.append(...children);return section;};
+  const settingRow=(title,detail,symbol,target)=>{
+    const n=button('',target,'account-setting-row');n.setAttribute('aria-label',title+(detail?': '+detail:''));
+    const glyph=make('span',null,'account-setting-icon');glyph.append(icon(symbol));
+    const copy=make('span',null,'account-setting-copy');copy.append(make('strong',title),make('small',detail));
+    const arrow=make('span',null,'account-setting-chevron');arrow.append(icon('arrow-right'));n.append(glyph,copy,arrow);return n;
+  };
+  const membershipState=()=>{
+    if(['pending','processing'].includes(s.subscriptionPayment.status))return 'pending';
+    if(s.plan&&s.planEnds>Date.now())return 'active';
+    if(s.plan)return 'expired';
+    return 'free';
+  };
+  const verificationSummary=()=>{
+    refreshOnboardingRecord();
+    const issues=s.verificationIssues??{};
+    if(Object.keys(issues).length)return 'Action required';
+    if(onboardingRecord.reviewResult==='approved'&&Date.now()>=Number(onboardingRecord.reviewedAt??0))return 'Verified';
+    if(['pan','aadhaar','bank','review','pending'].includes(onboardingRecord.resumeStep)||onboardingRecord.reviewResult==='correction')return 'In progress';
+    return 'Not started';
+  };
+  const documentState=id=>{
+    refreshOnboardingRecord();
+    if(s.verificationIssues?.[id])return 'Action required';
+    if(id==='aadhaar'&&onboardingRecord.reviewResult==='correction')return 'Action required';
+    if(onboardingRecord.reviewResult==='approved'&&Date.now()>=Number(onboardingRecord.reviewedAt??0))return 'Verified';
+    const values=onboardingRecord.values??{};
+    if(id==='aadhaar'&&onboardingRecord.documentFile)return 'Submitted';
+    if(id==='pan'&&values.pan?.pan)return 'Submitted';
+    if(id==='bank'&&values.bank?.account)return 'Submitted';
+    return 'Not submitted';
+  };
+  const membershipLabel=state=>({free:'Free account',active:'Active '+(s.plan==='Annual'?'annual':'monthly')+' membership',expired:'Membership expired',pending:'Payment pending'})[state];
+  const membershipCard=(withAction=true)=>{
+    const state=membershipState(),card=make('section',null,'account-membership-card is-'+state);
+    card.setAttribute('aria-label','Membership status: '+membershipLabel(state));
+    const head=make('div',null,'account-membership-head');head.append(make('strong','Membership'),make('span',membershipLabel(state),'account-status-pill is-'+state));
+    const detail=state==='free'?(s.free?'One free contact unlock is available for this account.':'Your free contact unlock has been used.'):state==='active'?'Shared across Buyer and Grower roles.':state==='expired'?'Existing unlocked contacts remain available.':'Check the latest simulated payment status.';
+    card.append(head,make('p',detail,'account-membership-copy'));
+    if(withAction)card.append(button(state==='active'?'Manage membership':state==='pending'?'Check status':state==='expired'?'Renew membership':'View plans','subscription','account-membership-action'));
+    return card;
+  };
   const img=(which=0)=>{const n=new Image();n.src=map.photos[which];n.alt=which?'Tomatoes in market crates':'Mangoes displayed at market';return n;};
+  const mascot=(name,alt)=>{const src=map.mascot?.[name];if(!src)return null;const n=new Image();n.src=src;n.alt=alt;n.className='trade-mascot-inline';return n;};
   const amount=(label,value,detail)=>{const n=make('div',null,'trade-amount-block');n.append(make('span',label),make('strong',value),make('small',detail));return n;};
   function dynamic(key){
     const lot=l(), bid=b(), deal=d();
-    const list=(title,empty)=>{const p=make('div',null,'trade-list');if(title)p.append(make('h2',title));if(empty)p.append(make('p',empty,'trade-note'));return p;};
+    const list=(title,empty,recovery)=>{const p=make('div',null,'trade-list');if(title)p.append(make('h2',title));if(empty){const box=make('div',null,'trade-empty');const picture=new Image();picture.className='trade-empty-illustration';picture.src=window.agriTaviAssets?.empty??'';picture.alt='';picture.setAttribute('aria-hidden','true');const heading=make('h2',key==='notifications'?'No notifications yet':'Nothing here yet');box.append(picture,heading,make('p',empty));for(const [label,target] of recovery??[])box.append(button(label,target,'trade-primary'));p.append(box);}return p;};
     const group=(...children)=>{const p=list();p.append(...children.filter(Boolean));return p;};
     const term=(item)=>amount('Agreed value',money(item.quantity*item.rate),item.quantity+' kg × '+money(item.rate)+'/kg');
-    const stock=()=>row('Available stock',lot.region,lot.stock+' kg');
+    const stock=()=>group(row('Available stock',lot.region,lot.stock+' kg remaining'),row('Listing status',lotStatus(lot),''));
     const bidRow=(v,target)=>row('Buyer '+v.number,v.quantity+' kg · '+status(v),money(v.rate)+'/kg',target?()=>chooseBid(v.id,target):null);
     const note=t=>make('p',t,'trade-note');
     if(key==='market'||key==='inventory'){
       const f=s.filters;
-      const lots=key==='inventory'?s.lots:s.lots.filter(x=>x.stock>0&&(!f.query||[x.name,x.region].join(' ').toLowerCase().includes(f.query.toLowerCase()))&&x.stock>=f.minimum&&(f.category==='All produce'||(f.category==='Vegetables')===Boolean(x.photo)));
-      const p=list(key==='inventory'?'Available lots':'Produce lots',lots.length?'':'No lots match. Change filters or check back later.');
+      const lots=key==='inventory'?s.lots:s.lots.filter(x=>x.status!=='closed'&&x.stock>0&&(!f.query||[x.name,x.region].join(' ').toLowerCase().includes(f.query.toLowerCase()))&&x.stock>=f.minimum&&(f.category==='All produce'||(f.category==='Vegetables')===Boolean(x.photo)));
+      const empty=lots.length?'':key==='market'?'No lots match these filters. Adjust your search or minimum stock.':'No available lots yet.';
+      const p=list(key==='inventory'?'Available lots':'Produce lots',empty,key==='market'&&!lots.length?[['Edit search and filters','search']]:null);
       for(const [i,v] of lots.entries()){
         const card=make('button',null,i===0?'trade-lot featured':'trade-lot');card.type='button';
-        card.append(img(v.photo),row(v.name,v.region+' · '+v.stock+' kg',money(v.ask)+'/kg'));
+        card.append(img(v.photo),row(v.name,v.region+' · '+v.stock+' kg · '+lotStatus(v),money(v.ask)+'/kg'));
         card.onclick=()=>{selectedLot=v.id;go(key==='inventory'?'listing-detail':'lot-details');};p.append(card);
       }
       return p;
@@ -93,17 +198,22 @@ export function mountApplication(map, model) {
     if(key==='terms'||key==='counterReview')return group(term(key==='terms'?draft:{quantity:bid?.quantity??100,rate:counterRate}),row('Offer expiry',key==='terms'?'12 hours from sending':when(bid.at+model.expiry),''));
     if(key==='buyerBids'||key==='growerBids'){
       const views=s.bids.filter(v=>(key!=='buyerBids'||v.number==='01')&&(!growing||v.status==='countered')).sort((a,b)=>key==='buyerBids'?b.at-a.at:b.rate-a.rate);
-      return views.length?group(...views.map(v=>key==='buyerBids'?row(model.lot(s,v.lot).name,v.quantity+' kg · '+status(v),money(v.rate)+'/kg',()=>chooseBid(v.id,'bid-detail')):bidRow(v,'grower-bid'))):list('', 'There are no bids to review.');
+      const emptyCopy=key==='buyerBids'?'Your bids and counter-offers will appear here.':growing?'No active counter-offers yet. New replies will appear here.':'No bids have arrived for your produce yet. Keep your listings up to date or add produce to reach more buyers.';
+      return views.length?group(...views.map(v=>key==='buyerBids'?row(model.lot(s,v.lot).name,v.quantity+' kg · '+status(v),money(v.rate)+'/kg',()=>chooseBid(v.id,'bid-detail')):bidRow(v,'grower-bid'))):list('',emptyCopy,key==='buyerBids'?[['Browse produce','market']]:[['Manage listings','inventory'],['Add produce','listing-create']]);
     }
     if(key==='bidDetail'||key==='growerBid'){
-      if(!bid)return list('', 'Choose a bid from the list.');
+      if(!bid)return list('', 'Choose a bid to review.', [['View active bids','active-bids']]);
       const p=group(term(bid),row('Status',status(bid),''),
         row('Offer expiry',when(bid.at+model.expiry),''),stock());
       if((bid.history??[]).length>1){
         p.append(make('h2','Quote history'));
         for(const q of bid.history.slice().reverse())p.append(row(q.by+' quote',when(q.at),money(q.rate)+'/kg'));
       }
-      if(model.active(bid)&&bid.by!==s.role){p.append(button('Review acceptance','acceptance','trade-primary'),button('Send a counter quote','counter'));}
+      const bidLot=model.lot(s,bid.lot);
+      if(model.active(bid)&&bid.by!==s.role){
+        if(bidLot&&lotStatus(bidLot)==='Open')p.append(button('Review acceptance','acceptance','trade-primary'),button('Send a counter quote','counter'),button('Decline offer','@decline'));
+        else p.append(note('This lot is '+lotStatus(bidLot).toLowerCase()+'. Existing bid and counter history is preserved.'));
+      }
       if(model.active(bid)&&bid.status==='open'&&s.role==='Buyer'&&bid.number==='01'){p.append(button('Edit bid','bid-edit'),button('Withdraw bid','@withdraw'));}
       if(s.role==='Buyer'&&model.active(bid)&&s.bids.some(x=>x.lot===bid.lot&&x.number!==bid.number&&model.active(x)&&x.rate>bid.rate))p.append(note('A buyer has offered a higher rate. Your bid remains open.'));
       if(!model.active(bid)&&bid.status==='accepted')p.append(button('View deal','deal-history'));
@@ -115,29 +225,96 @@ export function mountApplication(map, model) {
     }
     if(key==='listingDraft')return group(img(draft.photoIndex??0),row(draft.name,draft.region+' · '+draft.stock+' kg',money(draft.ask)+'/kg'),note(draft.notes||''));
     if(key==='counterTerms')return group(stock(),row('Current rate',bid?.quantity+' kg',money(bid?.rate)+'/kg'));
-    if(key==='acceptance')return group(term(bid??{rate:50,quantity:100}),row('Stock after acceptance','For this lot',Math.max(0,lot.stock-(bid?.quantity??0))+' kg'),note(s.free?'Your first contact unlock is included.':model.eligible(s)?'Your subscription covers this connection.':'Choose a subscription to complete this connection.'));
+    if(key==='acceptance')return group(term(bid??{rate:50,quantity:100}),row('Stock after acceptance','For this lot',Math.max(0,lot.stock-(bid?.quantity??0))+' kg'),note(s.free?'One contact unlock is included per account.':'A membership is required only when you unlock another contact. You can continue browsing and negotiating.'));
     if(key==='accepted'||key==='dealHistory'){
-      if(!deal)return list('', 'No deal selected.');
+      if(!deal)return list('', 'Select a completed trade to see its details.', [['View trade history','history']]);
       const p=group(term(deal),row('Remaining stock',model.lot(s,deal.lot).name,deal.remaining+' kg'));
       if(key==='dealHistory')p.append(button(deal.unlocked?'View contacts':'View contact status',deal.unlocked?'contacts':'contact-pending'));
       return p;
     }
     if(key==='contactStatus')return group(row('Confirmation',deal&&Date.now()>=deal.confirmedAt?'Complete':'Preparing email confirmation',''),row('Contacts',deal?.unlocked?'Unlocked':'Available after confirmation',''));
-    if(key==='contacts')return deal?.unlocked?group(row('Business','Konkan Orchard Trading',''),row('Phone','+91 ••••• •0105',''),row('Business address','12 Market Lane, Ratnagiri','')):group(note('Contact details are still locked.'),button('View contact status','contact-pending'));
-    if(key==='history')return s.deals.length?group(...[...s.deals].reverse().map(x=>row(model.lot(s,x.lot).name,x.quantity+' kg · '+when(x.at),money(x.quantity*x.rate),()=>{selected=x.id;selectedLot=x.lot;go('deal-history');}))):list('', 'Completed trades will appear here.');
+    if(key==='contacts'){
+      if(!deal?.unlocked)return group(note('Contact details are still locked.'),button('View contact status','contact-pending'));
+      const phone='+91 90000 00105';
+      const field=make('input');field.type='tel';field.value=phone;field.readOnly=true;field.className='trade-contact-phone';field.setAttribute('aria-label','Unlocked contact phone number');
+      const copy=button('Copy number',async()=>{try{if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(phone);s.notice='Phone number copied.';}catch{field.focus();field.select();try{document.execCommand('copy');}catch{}s.notice='Phone number selected for copying.';}render();},'trade-secondary');
+      const call=make('a','Call number','trade-secondary');call.href='tel:+91900000105';call.setAttribute('aria-label','Call '+phone);
+      return group(row('Business','Konkan Orchard Trading',''),row('Phone number','Unlocked contact',phone),field,copy,call,mascot('contact-unlocked','Tavi celebrates your contact unlock'),row('Business address','12 Market Lane, Ratnagiri',''));
+    }
+    if(key==='history'){
+      const filters=make('div',null,'account-history-filters');filters.setAttribute('role','tablist');filters.setAttribute('aria-label','Filter trade history');
+      for(const label of ['All','Buying','Selling']){const tab=button(label,()=>{s.historyFilter=label;save();render();host.querySelector('[aria-selected="true"]')?.focus();},'account-history-tab');tab.setAttribute('role','tab');tab.setAttribute('aria-selected',String((s.historyFilter??'All')===label));tab.tabIndex=(s.historyFilter??'All')===label?0:-1;tab.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();const order=['All','Buying','Selling'],at=order.indexOf(label),next=event.key==='Home'?order[0]:event.key==='End'?order.at(-1):order[(at+(event.key==='ArrowRight'?1:order.length-1))%order.length];s.historyFilter=next;save();render();host.querySelector('[aria-selected="true"]')?.focus();});filters.append(tab);}
+      const deals=[...s.deals].filter(item=>s.historyFilter==='Buying'?item.accountRole==='Buyer':s.historyFilter==='Selling'?item.accountRole==='Grower':true).reverse();
+      const content=deals.length?group(...deals.map(item=>row(model.lot(s,item.lot)?.name??'Produce trade',item.quantity+' kg · '+money(item.rate)+'/kg · '+when(item.at)+' · '+(item.status??'Accepted'),money(item.quantity*item.rate),()=>{selected=item.id;selectedLot=item.lot;go('deal-history');}))):list('',s.historyFilter==='Buying'?'No buying trades to show yet.':'No selling trades to show yet.',[[s.historyFilter==='Selling'?'Manage listings':'Browse produce',s.historyFilter==='Selling'?'inventory':'market']]);
+      const page=group(filters,content);page.classList.add('account-history');return page;
+    }
     if(key==='subscription'){
-      const expired=s.plan&&Date.now()>=s.planEnds;
-      return group(amount('Plan status',s.plan?(expired?'Expired':s.plan+' active'):'No active plan',s.plan?'Access until '+when(s.planEnds):s.free?'One free contact unlock available':'Your first connection has been used'),button(expired?'Renew subscription':'Choose a plan','plans'),button('View past contacts','history'));
+      const state=membershipState(),p=group(membershipCard(false),note('Prices and billing terms have not been configured. Payment is simulated in this prototype.'));
+      if(state==='free'||state==='expired'){
+        for(const plan of ['Monthly','Annual']){const option=button(plan+' membership · price not configured',()=>{if(s.subscriptionPayment.status==='processing')return;s.selectedPlan=plan;save();render();},'trade-plan-option');option.disabled=s.subscriptionPayment.status==='processing';option.setAttribute('aria-pressed',String(s.selectedPlan===plan));p.append(option);}
+        const art=mascot('membership','TAVI membership illustration');if(art){art.classList.add('trade-mascot-membership');p.append(art);}
+        p.append(button(s.subscriptionPayment.status==='failure'?'Retry payment':'Continue to simulated payment','@subscribe','trade-primary'));
+      }
+      if(['processing','pending'].includes(s.subscriptionPayment.status))p.append(note('Payment is pending. Check its status before starting another payment.'));
+      if(s.subscriptionPayment.status==='failure')p.append(make('p','Payment could not be completed. Membership is unchanged. Retry when ready.','trade-error'));
+      if(s.subscriptionPayment.status==='success')p.append(make('p',s.plan+' membership is active.','trade-success'));
+      p.append(make('h2','Membership activity'));
+      if(s.membershipEvents.length)p.append(...s.membershipEvents.slice().reverse().map(event=>row(event.plan+' membership',when(event.at)+' · '+event.status,'')));
+      else p.append(note('No membership payment activity yet.'));
+      p.append(button('View trade history','history'));
+      return p;
     }
-    if(key==='wallet')return group(amount('Available balance',money(s.wallet),'Subscription funds'),make('h2','Transactions'),...s.transactions.map(t=>row(t.label,when(t.at),(t.amount<0?'−':'+')+money(Math.abs(t.amount)))),s.transactions.length?null:note('No wallet transactions yet.'));
-    if(key==='payment')return group(amount('Wallet recharge',money(draft.paymentAmount??0),'Total payable'));
-    if(key==='paymentStatus'){
-      paymentStatus=s.payment?.status??paymentStatus;
-      if(paymentStatus==='processing')return group(note('Processing your recharge…'));
-      return group(amount('Recharge '+(paymentStatus==='success'?'successful':'unsuccessful'),money(draft.paymentAmount??0),paymentStatus==='success'?'Funds added to your wallet':'Your wallet balance is unchanged'),button(paymentStatus==='success'?'Continue':'Try again',paymentStatus==='success'?'@afterPayment':'payu','trade-primary'),button('View wallet','wallet'));
+    if(key==='account'){
+      const details=s.profileDetails??{},displayName=details.name||s.profile||'AgriConnect account';
+      const initials=displayName.trim().split(/\s+/).slice(0,2).map(part=>part[0]?.toUpperCase()??'').join('')||'A';
+      const verification=verificationSummary();
+      const profile=button('', 'profile','account-profile-summary');profile.setAttribute('aria-label','Personal information for '+displayName+', '+verification);
+      const avatar=make('span',initials,'account-avatar'),identity=make('span',null,'account-profile-copy');identity.append(make('strong',displayName),make('small',details.mobile?'+'+'91 ••••• •'+String(details.mobile).replace(/\D/g,'').slice(-4):'Mobile number not added'),make('small',verification,'account-verification-status'));
+      const edit=make('span',null,'account-edit-chevron');edit.append(icon('arrow-right'));profile.append(avatar,identity,edit);
+      const role=make('section',null,'account-role-panel');const roleCopy=make('div',null,'account-role-copy');roleCopy.append(make('small','Current role'),make('strong',s.role));role.append(roleCopy,button('Switch role','role-switch','account-role-action'));
+      const page=group(profile,role,membershipCard(),
+        settingsSection('Your account',settingRow('Personal information','Business name, address and mobile','user','profile'),settingRow('Verification & bank details','Review PAN, Aadhaar and bank status','shield-check','verification-details'),settingRow('Trading history','Buying and selling activity','history','history')),
+        settingsSection('Preferences',settingRow('Language',s.language,'globe','language-settings'),settingRow('Notifications','Choose update categories','bell','notification-preferences'),settingRow('Privacy & security','Sign-in and policy information','lock-keyhole','privacy-security')),
+        settingsSection('Help & information',settingRow('Help & support','Trading and account help','help-circle','help'),settingRow('Contact support','Contact details are not configured','phone','contact-support'),settingRow('About AgriConnect','Product and app information','info','about'),settingRow('Privacy and terms','Approved policy content','file-text','legal-information'),settingRow('Sign out','End this session','log-out','@logout')));
+      page.classList.add('account-hub');return page;
     }
-    if(key==='profile')return group(row('Business',s.profile,''),row('Verification',s.verified?'Verified':'Verification required',''),row('Bank account','Account ending •••• 0105',''));
-    if(key==='notifications')return s.alerts.length?group(...s.alerts.map(n=>row(n.copy,n.detail+' · '+when(n.at),'',()=>{if(n.id){const target=n.target==='@incoming'?(s.role==='Grower'?'grower-bid':'bid-detail'):n.target==='@counter'?(s.role==='Grower'?'grower-bid':'bid-detail'):n.target;chooseBid(n.id,target);}else go(n.target);} ))):list('', 'You’re up to date.');
+    if(key==='roleSwitch'){
+      s.pendingRole??=s.role;
+      const p=group(note('Your profile, membership, free contact unlock and trading history stay with this account.'));
+      for(const role of ['Buyer','Grower']){const choice=button(role+' mode'+(role===s.role?' · Current role':''),()=>{s.pendingRole=role;save();render();},'trade-role-choice');choice.setAttribute('aria-pressed',String(s.pendingRole===role));p.append(choice);}
+      return p;
+    }
+    if(key==='profile'){
+      const p=group(note('Changes are saved in this prototype. A new mobile number must be verified with a code before it is applied.'));
+      if(s.profileSaving)p.append(make('p','Saving your changes…','trade-note'));
+      if(s.pendingProfileDetails)p.append(note('Verify the new mobile number to finish saving your changes.'));
+      return p;
+    }
+    if(key==='verification'){
+      const issues=s.verificationIssues??{},overall=Object.keys(issues).length?'Action required':s.verified?'Verified':'Verification pending';
+      const vals=onboardingRecord.values??{};
+      const pan=String(vals.pan?.pan??''),aadhaar=String(vals.aadhaar?.aadhaar??''),bank=String(vals.bank?.account??'');
+      const rows=[['pan','PAN',pan?pan.slice(0,2)+'•••••'+pan.slice(-1):'•••• ••••','pan'],['aadhaar','Aadhaar',aadhaar?'•••• •••• '+aadhaar.replace(/\D/g,'').slice(-4):'•••• ••••','aadhaar'],['bank','Bank account',bank?'Account ending •••• '+bank.slice(-4):'Account number not added','bank']];
+      const p=group(row('Identity checks','PAN, Aadhaar and bank details',verificationSummary()));
+      for(const [id,label,masked,target] of rows){const issue=issues[id],state=documentState(id);p.append(row(label,masked,state));if(issue||state==='Action required'){p.append(note(issue?.reason??'Please update this information and submit it again.'),button(id==='aadhaar'?'Replace Aadhaar document':id==='bank'?'Update bank details':'Correct PAN details',()=>window.agriOnboarding(target)));}else if(state==='Not submitted')p.append(button(id==='aadhaar'?'Add Aadhaar document':id==='bank'?'Add bank details':'Add PAN details',()=>window.agriOnboarding(target)));}
+      p.append(note('Sensitive numbers are masked in this overview.'));return p;
+    }
+    if(key==='notifications')return s.alerts.length?group(...s.alerts.map(n=>row(n.copy,n.detail+' · '+when(n.at),'',()=>{if(n.id){const target=n.target==='@incoming'?(s.role==='Grower'?'grower-bid':'bid-detail'):n.target==='@counter'?(s.role==='Grower'?'grower-bid':'bid-detail'):n.target;chooseBid(n.id,target);}else go(n.target);} ))):list('', 'Updates about bids, deals and your account will appear here.');
+    if(key==='language'){
+      const options=make('div',null,'account-language-options');options.setAttribute('role','radiogroup');options.setAttribute('aria-label','Preferred language');
+      for(const label of ['English','தமிழ்','हिन्दी']){const choice=button(label,()=>{s.language=label;save();s.notice=label+' selected.';render();host.querySelector('[aria-checked="true"]')?.focus();},'account-language-choice');choice.setAttribute('role','radio');choice.setAttribute('aria-checked',String(s.language===label));choice.tabIndex=s.language===label?0:-1;choice.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();const order=['English','தமிழ்','हिन्दी'],at=order.indexOf(label),next=event.key==='Home'?order[0]:event.key==='End'?order.at(-1):order[(at+(event.key==='ArrowRight'?1:order.length-1))%order.length];s.language=next;save();s.notice=next+' selected.';render();host.querySelector('[aria-checked="true"]')?.focus();});options.append(choice);}
+      return group(note('Current selection: '+s.language),options);
+    }
+    if(key==='notificationPreferences'){
+      const labels=[['bids','Bid updates','New bids and counter quotes'],['trades','Trade updates','Accepted deals and contact status'],['verification','Verification updates','PAN, Aadhaar and bank review'],['membership','Membership updates','Payment and membership status']];
+      const p=group(note('These controls save preferences in this demo. Notification delivery is not connected.'));
+      for(const [id,title,detail] of labels){const line=make('label',null,'account-toggle-row');const copy=make('span',null,'account-toggle-copy');copy.append(make('strong',title),make('small',detail));const input=document.createElement('input');input.type='checkbox';input.id='notification-pref-'+id;input.checked=s.notificationPreferences[id]!==false;input.setAttribute('aria-label',title);input.addEventListener('change',()=>{s.notificationPreferences[id]=input.checked;save();s.notice='Notification preference saved.';render();host.querySelector('#notification-pref-'+id)?.focus();});line.append(copy,input);p.append(line);}
+      return p;
+    }
+    if(key==='privacySecurity')return group(row('Sign-in','Mobile OTP',s.verified?'Verified':'Verification needed'),settingRow('Update personal information','Change mobile number with OTP','phone','profile'),settingRow('Privacy and terms','Approved policy content','file-text','legal-information'),note('No account deletion or additional security controls are available in this prototype.'));
+    if(key==='legalInformation')return group(note('Approved privacy policy and terms content has not been provided. This prototype does not make additional privacy or legal promises.'));
+    if(key==='contactSupport')return group(note('Support contact details are not configured. Use the in-app Help topics while reviewing this prototype.'),button('Open Help & support','help'));
+    if(key==='about')return group(note('AgriConnect connects Buyers and Growers for produce discovery and trade conversations.'),row('Application version','Not available in this prototype',''));
     return list();
   }
   function values(key){
@@ -148,20 +325,23 @@ export function mountApplication(map, model) {
     if(key==='listing-create')return draft;
     if(key==='listing-edit')return l();
     if(key==='listing-media')return draft;
-    if(key==='recharge')return {amount:draft.paymentAmount??(pendingPlan.startsWith('Annual')?6000:600)};
-    if(key==='language-settings')return {language:s.language};
+    if(key==='profile')return s.profileDraft??s.pendingProfileDetails??s.profileDetails??{};
     return {};
   }
   function render(){
     const spec=map.catalog[current];if(!spec)return;
+    host.setAttribute('data-route-id',semanticRouteId(current));
     const market= current==='lot-details';
     const heading=market?l().name:spec.title;
     const sub=market?l().region+' · Lot '+l().id:spec.copy;
     const nav=shell.querySelector('.trade-nav');
-    nav.replaceChildren(...[['Home','@home'],[s.role==='Grower'?'Inventory':'Market','@index'],['Deals','@bids'],['Account','account']].map(([key,to])=>button(key,to,'trade-nav-button')));
+    nav.replaceChildren(...[['Home','home','@home'],[s.role==='Grower'?'Inventory':'Market',s.role==='Grower'?'box':'search','@index'],['Deals','handshake','@bids'],['Account','user','account']].map(([key,symbol,to])=>{const n=button('',to,'trade-nav-button');const glyph=make('span',null,'trade-nav-icon');glyph.append(icon(symbol));n.append(glyph,make('span',key));if((to==='@home'&&current===home())||(to==='@index'&&current===index())||(to==='@bids'&&current===bids())||(to==='account'&&accountRoutes.has(current)))n.setAttribute('aria-current','page');return n;}));
     const header=shell.querySelector('.trade-header');
-    header.replaceChildren(button('‹ Back','@back','trade-icon'),make('strong','AgriConnect'),button(s.role+' ⇄','@switch','trade-icon'),button('Alerts','notifications','trade-icon'));
+    const back=button('Back','@back','trade-icon');back.prepend(icon('arrow-left'));
+    const alerts=button('Alerts','notifications','trade-icon');alerts.prepend(icon('bell'));
+    header.replaceChildren(back,make('span','','trade-header-spacer'),alerts);
     host.replaceChildren(make('h1',heading),make('p',sub,'trade-intro'));
+    if(s.notice){const status=make('p',s.notice,'trade-success');status.setAttribute('role','status');host.append(status);s.notice='';save();}
     if(spec.photo!==undefined&&current!=='listing-detail')host.append(img(l().photo));
     for(const [title,detail,to] of spec.items??[])host.append(row(title,detail,'',()=>route(to)));
     const entry=values(current);
@@ -169,30 +349,43 @@ export function mountApplication(map, model) {
       const group=make('label',label,'trade-field');
       const control=document.createElement(type==='choice'?'select':'input');control.name=id;
       if(type==='choice')for(const option of choices){const item=make('option',option);item.value=option;control.append(item);}
-      else{control.type=type;if(type==='number'){control.inputMode='decimal';control.step='any';}}
+      else{control.type=type;if(type==='number'){control.inputMode='decimal';control.step='any';if(id==='minimum')control.min='0';}if(current==='profile'){if(id==='pin'){control.inputMode='numeric';control.maxLength=6;}if(id==='mobile'){control.inputMode='tel';control.maxLength=14;}}}
       if(entry[id]!==undefined)control.value=entry[id];group.append(control);host.append(group);
     }
     if(spec.dynamic)host.append(dynamic(spec.dynamic));
     const err=make('p','','trade-error');err.hidden=true;err.setAttribute('role','alert');host.append(err);
     const footer=shell.querySelector('.trade-actions');
-    footer.replaceChildren(...[spec.primary,spec.secondary].filter(Boolean).map(([label,to],j)=>button(label,to,j?'trade-secondary':'trade-primary')));
+    footer.replaceChildren(...[spec.primary,spec.secondary].filter(Boolean).map(([label,to],j)=>{
+      let copy=label;if(current==='role-switch'&&to==='@confirmRole')copy=s.pendingRole===s.role?'Continue as '+s.role:'Switch to '+s.pendingRole;if(current==='profile'&&to==='@saveProfile'&&s.profileSaving)copy='Saving…';
+      const action=button(copy,to,j?'trade-secondary':'trade-primary');if(current==='profile'&&s.profileSaving&&to==='@saveProfile'){action.disabled=true;action.setAttribute('aria-busy','true');}return action;
+    }));
     footer.hidden=!footer.children.length;
   }
-  function finishPayment(){
-    if(s.payment?.status!=='processing')return;
+  function finishSubscriptionPayment(){
+    if(s.subscriptionPayment?.status!=='processing')return;
     setTimeout(()=>{
-      if(s.payment?.status!=='processing')return;
-      if(s.payment.method==='Bank transfer'&&bankAttempts++===0)paymentStatus='failure';
-      else {model.credit(s,s.payment.value);paymentStatus='success';}
-      s.bankAttempts=bankAttempts;s.payment.status=paymentStatus;save();
-      if(current==='payment-status'&&!shell.hidden)render();
-    },Math.max(0,s.payment.due-Date.now()));
+      if(s.subscriptionPayment?.status!=='processing')return;
+      const event=s.membershipEvents.at(-1);
+      if(s.subscriptionPayment.attempts===1){s.subscriptionPayment.status='failure';if(event)event.status='Payment failed';}
+      else{
+        s.subscriptionPayment.status='success';if(event)event.status='Membership active';model.subscribe(s,s.subscriptionPayment.plan??s.selectedPlan??'Monthly');
+        if(returnAfterUnlock){
+          selected=returnAfterUnlock;returnAfterUnlock='';const deal=d();
+          if(deal)selectedLot=deal.lot;
+          Object.assign(s,{selected,selectedLot,returnAfterUnlock});save();
+          if(deal&&Date.now()>=deal.confirmedAt&&completePendingUnlock()){go('contacts');return;}
+          go('contact-pending');return;
+        }
+      }
+      save();if(current==='subscription'&&!shell.hidden)render();
+    },900);
   }
   function route(dest){
     try{
       if(!dest)return;
       const v=clearForm();
       if(dest==='@back'){
+        if(current==='profile'){s.profileDraft={...v};save();}
         if(current==='market'&&marketReview){marketReview=false;window.agriOnboarding('introduction');return;}
         return route(map.parent[current]??'@home');
       }
@@ -204,7 +397,11 @@ export function mountApplication(map, model) {
         const role=s.role==='Buyer'?'Grower':'Buyer';
         return sheet('Switch trading mode','Your bids, listings and account stay together.',[button('Switch to '+role,()=>{s.role=role;modal.close();go(home());},'trade-primary'),button('Keep '+s.role,()=>modal.close())]);
       }
-      if(dest==='@search'){s.filters={query:v.query.trim(),category:v.category,minimum:Number(v.minimum)||0};return go('market');}
+      if(dest==='@search'){
+        const minimum=v.minimum===''?0:Number(v.minimum);
+        if(!Number.isFinite(minimum)||minimum<0)throw Error('Minimum available stock must be 0 kg or more.');
+        s.filters={query:(v.query??'').trim(),category:v.category??'All produce',minimum};return go('market');
+      }
       if(dest==='@clearSearch'){s.filters={query:'',category:'All produce',minimum:0};return go('search');}
       if(dest==='place-bid'&&requireVerified(dest))return;
       if(dest==='listing-create'&&requireVerified(dest))return;
@@ -219,12 +416,12 @@ export function mountApplication(map, model) {
       }
       if(dest==='@reviewListing'){draft.notes=v.notes;return go('listing-review');}
       if(dest==='@publish'){
-        const item={id:'L'+crypto.randomUUID().slice(0,5),name:draft.name.trim(),region:draft.region.trim(),stock:+draft.stock,ask:+draft.ask,notes:draft.notes,photo:draft.photoIndex??0};
+        const item={id:'L'+crypto.randomUUID().slice(0,5),name:draft.name.trim(),region:draft.region.trim(),stock:+draft.stock,ask:+draft.ask,notes:draft.notes,photo:draft.photoIndex??0,status:'open'};
         s.lots.push(item);selectedLot=item.id;draft={};return go('listing-detail');
       }
       if(dest==='@saveListing'){
         if(!Number.isInteger(+v.stock)||+v.stock<0||+v.ask<=0)throw Error('Check available stock and asking rate.');
-        Object.assign(l(),{stock:+v.stock,ask:+v.ask,notes:v.notes});return go('listing-detail');
+        Object.assign(l(),{stock:+v.stock,ask:+v.ask,notes:v.notes,status:v.status==='Closed'?'closed':'open'});return go('listing-detail');
       }
       if(dest==='@prepareBid'){
         if(!Number.isInteger(+v.quantity)||+v.quantity<1||+v.quantity>l().stock||+v.rate<=0)throw Error('Enter a valid rate and a quantity within available stock.');
@@ -235,7 +432,8 @@ export function mountApplication(map, model) {
         chooseBid(item.id,'bid-detail');return;
       }
       if(dest==='@editBid'){model.edit(s,b(),+v.quantity,+v.rate);return go('bid-detail');}
-      if(dest==='@withdraw')return confirm('Withdraw this bid?','You can place a new bid while stock is available.','Withdraw',()=>{model.withdraw(b());go('bid-detail');});
+      if(dest==='@withdraw')return confirm('Withdraw this bid?','You can place a new bid while stock is available.','Withdraw',()=>{model.withdraw(b());s.notice='Bid withdrawn.';go('bid-detail');});
+      if(dest==='@decline')return confirm('Decline this offer?','The offer will close, its quote history will remain available, and no stock will be deducted.','Decline offer',()=>{model.decline(b(),s.role);s.notice='Offer declined.';go(s.role==='Grower'?'grower-bid':'bid-detail');});
       if(dest==='@prepareCounter'){
         if(!Number.isFinite(+v.rate)||+v.rate<=0)throw Error('Enter a valid counter rate.');
         counterRate=+v.rate;return go('counter-review');
@@ -247,44 +445,60 @@ export function mountApplication(map, model) {
       if(dest==='@accept'){
         if(requireVerified('acceptance'))return;
         if(!model.active(b())||b().by===s.role)throw Error('The offer is no longer actionable.');
+        if(l().status==='closed'||l().stock<=0)throw Error('This lot is closed or sold out. The bid history is preserved.');
         if(b().quantity>l().stock)throw Error('Available stock has changed. This quantity can no longer be accepted.');
-        if(!model.eligible(s)){returnAfterPlan='acceptance';return go('plans');}
         model.accept(s,b(),s.role);notify('Deal confirmed',l().name,'deal-history',b().id);return go('deal-accepted');
       }
       if(dest==='@unlock'){
         if(!d())throw Error('Choose a completed deal.');
-        if(!model.unlock(s,d())){render();error('Confirmation is still being prepared. Check again shortly.');return;}
+        if(d().unlocked)return go('contacts');
+        if(Date.now()<d().confirmedAt){render();error('Confirmation is still being prepared. Check again shortly.');return;}
+        if(!model.eligible(s)){
+          returnAfterUnlock=selected;s.returnAfterUnlock=selected;save();
+          return sheet('Choose a membership','Your free contact unlock has been used. Choose monthly or annual membership to unlock this contact. Existing unlocked contacts remain available. Prices are not confirmed.',[
+            button('Choose monthly plan · price to be confirmed',()=>{s.selectedPlan='Monthly';save();modal.close();go('subscription');},'trade-primary'),
+            button('Choose annual plan · price to be confirmed',()=>{s.selectedPlan='Annual';save();modal.close();go('subscription');}),
+            button('Not now',()=>modal.close())]);
+        }
+        if(!model.unlock(s,d()))throw Error('Contact access is not available yet.');
         notify('Contacts unlocked',l().name,'contacts',d().id);return go('contacts');
       }
-      if(dest==='@choosePlan'){
-        pendingPlan=v.plan;
-        const cost=v.plan.startsWith('Annual')?6000:600;
-        if(s.wallet<cost){draft.paymentAmount=cost-s.wallet;return go('recharge');}
-        return confirm('Activate '+v.plan.split(' · ')[0].toLowerCase()+' plan?',money(cost)+' will be deducted from your wallet.','Activate plan',()=>{
-          model.subscribe(s,pendingPlan);pendingPlan='';const target=returnAfterPlan||'subscription';returnAfterPlan='';go(target);
-        });
+      if(dest==='@subscribe'){
+        if(s.plan&&s.planEnds>Date.now())return render();
+        if(['processing','pending'].includes(s.subscriptionPayment.status))return;
+        s.subscriptionPayment={status:'processing',plan:s.selectedPlan,attempts:(s.subscriptionPayment.attempts??0)+1};
+        s.membershipEvents.push({id:'M'+Date.now(),plan:s.selectedPlan,at:Date.now(),status:'Processing'});
+        save();render();finishSubscriptionPayment();return;
       }
-      if(dest==='@preparePayment'){
-        if(!Number.isFinite(+v.amount)||+v.amount<=0)throw Error('Enter a valid amount.');
-        draft.paymentAmount=+v.amount;return go('payu');
+      if(dest==='@saveProfile'){
+        const details={name:String(v.name??'').trim(),address:String(v.address??'').trim(),pin:String(v.pin??'').trim(),mobile:String(v.mobile??'').trim()};
+        const invalid=details.name.length<2?'Enter a trading name.':details.address.length<3?'Enter a business address.':!/^\d{6}$/.test(details.pin.replace(/\s/g,''))?'Enter a 6-digit PIN code.':!/^\d{10}$/.test(details.mobile.replace(/\D/g,''))?'Enter a 10-digit mobile number.':'';
+        if(invalid){error(invalid);const field=host.querySelector('[name="'+(invalid.includes('trading')?'name':invalid.includes('address')?'address':invalid.includes('PIN')?'pin':'mobile')+'"]');field?.setAttribute('aria-invalid','true');field?.focus();return;}
+        s.profileDraft=details;s.profileSaving=true;s.notice='';if(!save()){s.profileSaving=false;error('Changes could not be saved on this device. Keep this screen open and retry.');return;}render();
+        clearTimeout(profileSaveTimer);profileSaveTimer=setTimeout(()=>{
+          s.profileSaving=false;
+          if(details.mobile.replace(/\D/g,'')!==String(s.profileDetails.mobile).replace(/\D/g,'')){
+            s.pendingProfileDetails=details;save();window.agriAccountMobileChange=details.mobile;window.agriOnboarding('mobile');return;
+          }
+          s.profileDetails=details;s.profile=details.name;s.profileDraft=null;s.pendingProfileDetails=null;s.notice='Changes saved on this device.';
+          if(!save())s.notice='Changes are only in this prototype session. Storage is unavailable; retry before leaving this screen.';
+          render();
+        },350);return;
       }
-      if(dest==='@pay'){
-        const value=draft.paymentAmount,method=v.payment;
-        if(!value)throw Error('Choose a recharge amount.');
-        if(s.payment?.status==='processing')return go('payment-status');
-        s.payment={status:'processing',method,value,due:Date.now()+1300};
-        paymentStatus='processing';go('payment-status');finishPayment();
-        return;
+      if(dest==='@cancelProfile'){clearTimeout(profileSaveTimer);s.profileSaving=false;s.profileDraft=null;s.pendingProfileDetails=null;save();return go('account');}
+      if(dest==='@confirmRole'){
+        const next=s.pendingRole??s.role;if(!['Buyer','Grower'].includes(next))throw Error('Choose Buyer or Grower.');
+        if(next===s.role){s.pendingRole=next;return go('account');}
+        s.role=next;s.pendingRole=next;save();return go(home());
       }
-      if(dest==='@afterPayment'){return go(pendingPlan?'plans':'wallet');}
-      if(dest==='@saveLanguage'){s.language=v.language;return go('account');}
+      if(dest==='@saveLanguage'){s.language=v.language??s.language;save();return go('account');}
       if(dest==='@verification'){return window.agriOnboarding(s.verified?'approved':'mobile');}
-      if(dest==='@logout')return confirm('Sign out?','You can verify your mobile again to return to your account.','Sign out',()=>{s.verified=false;save();window.agriOnboarding('welcome');});
+      if(dest==='@logout')return confirm('Sign out?','Sign in with your registered mobile to return to this shared account.','Sign out',()=>{s.verified=false;s.returning=true;save();window.agriOnboarding('welcome');});
       if(dest.startsWith('@help')){
         return sheet('Help and support',({
           '@helpBids':'An offer expires 12 hours after it is placed. An open bid can be changed or withdrawn before a counter quote.',
           '@helpContacts':'After acceptance, the parties receive confirmation before contact details become available. Contacts stay in Trade history.',
-          '@helpWallet':'Your first contact unlock is included. Later connections use an account subscription funded from your wallet.'
+          '@helpSubscription':'One contact unlock is included per account. Monthly or annual membership is required for later contact unlocks. Final price and renewal details are pending confirmation.'
         })[dest],[button('Close',()=>modal.close())]);
       }
       if(dest==='counter'&&(!model.active(b())||b().by===s.role))throw Error('This quote cannot be countered.');
@@ -293,6 +507,15 @@ export function mountApplication(map, model) {
     }catch(err){error(err.message);}
   }
   window.agriOpen=(target,from,preference)=>{
+    if(target==='account-mobile-cancel'){
+      window.agriAccountMobileChange=null;s.profileSaving=false;s.notice='Mobile change cancelled. Your other edits remain saved as a draft.';save();go('profile');return true;
+    }
+    if(target==='account-mobile-verified'){
+      const details=s.pendingProfileDetails;if(!details)return false;
+      details.mobile=String(from??details.mobile);s.profileDetails=details;s.profile=details.name;s.profileDraft=null;s.pendingProfileDetails=null;s.profileSaving=false;s.notice='New mobile number verified. Profile changes saved.';
+      if(!save())s.notice='Mobile number verified in this prototype session, but device storage is unavailable.';
+      go('account');return true;
+    }
     if(target==='marketplace'){
       marketReview=from==='introduction';
       if(from==='approved'){
@@ -308,7 +531,9 @@ export function mountApplication(map, model) {
     return false;
   };
   window.agriSession=()=>({returning:s.returning,verified:s.verified,role:s.role});
+  window.agriVerificationIssues=()=>s.verificationIssues??{};
+  window.agriResolveVerificationIssue=key=>{if(s.verificationIssues){delete s.verificationIssues[key];save();}};
   window.addEventListener('popstate',e=>{if(e.state?.trade){go(e.state.trade,false);}else shell.hidden=true;});
   if(s.verified&&map.catalog[current])go(current,false);
-  finishPayment();
+  finishSubscriptionPayment();
 }

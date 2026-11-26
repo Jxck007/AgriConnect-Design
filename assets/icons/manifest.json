@@ -1,0 +1,5 @@
+{
+  "library": "Lucide-compatible outline symbols",
+  "source": "Project-authored subset; 24px viewBox and 2px stroke, currentColor",
+  "symbols": ["home", "search", "box", "handshake", "user", "check", "clock", "inbox", "bell", "sprout", "phone", "arrow-left", "arrow-right", "shield-check", "history", "globe", "lock-keyhole", "help-circle", "info", "file-text", "log-out"]
+}

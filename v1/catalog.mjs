@@ -9,8 +9,8 @@ export const parent={
  'listing-media':'listing-create','listing-review':'listing-media','listing-detail':'inventory','listing-edit':'listing-detail',
  incoming:'grower-home','grower-bid':'incoming',counter:'@bidBack','counter-review':'counter',
  acceptance:'@bidBack','deal-accepted':'history','contact-pending':'deal-accepted',contacts:'deal-accepted','deal-history':'history',
- plans:'subscription',subscription:'account',wallet:'account',recharge:'wallet',payu:'recharge','payment-status':'wallet',
- profile:'account',notifications:'@home','language-settings':'account',help:'account'
+ subscription:'account',
+ 'role-switch':'account',profile:'account','verification-details':'account',notifications:'@home','notification-preferences':'account','language-settings':'account','privacy-security':'account','legal-information':'privacy-security','contact-support':'help',about:'account',help:'account'
 };
 export const samples={
  market:[['Alphonso mangoes','Ratnagiri · 500 kg available','₹55/kg'],['Nashik tomatoes','Nashik · 800 kg available','₹22/kg']],
@@ -34,10 +34,7 @@ export const samples={
  contacts:[['Business','Konkan Orchard Trading',''],['Phone','+91 ••••• •0105',''],['Business address','12 Market Lane, Ratnagiri','']],
  history:[['Alphonso mangoes','Accepted · 100 kg','₹5,000']],
  dealHistory:[['Alphonso mangoes','100 kg × ₹50/kg','₹5,000'],['Contact access','Unlocked','']],
- subscription:[['Connection allowance','First contact unlock included',''],['Subscription','Monthly or annual access','']],
- wallet:[['Available balance','₹600',''],['Wallet recharge','Debit or credit activity','+₹600']],
- payment:[['Wallet recharge','Total payable','₹600']],
- paymentStatus:[['Recharge','Wallet credited','₹600']],
+ subscription:[['Contact allowance','One free contact unlock per account',''],['Membership','One monthly plan; price pending confirmation','']],
  profile:[['Business','Konkan Orchard Trading',''],['Verification','Verified',''],['Bank account','Account ending •••• 0105','']],
  notifications:[['Counter quote received','Alphonso mangoes · ₹50/kg',''],['Bid received','Buyer 01 · ₹48/kg','']]
 };

@@ -81,19 +81,17 @@ any static host or straight off the filesystem.
 Do not commit secrets, credentials, client-confidential material or
 machine-specific paths.
 
-## Deploy to Cloudflare Pages
+## Private review deployment
 
-```bash
-npm i -g wrangler            # or: npx wrangler
-wrangler login               # one-time
-./deploy.sh
-```
+The guarded deployment is configured in
+`.github/workflows/deploy-private-review.yml`. It runs prototype regression QA
+and packages only the self-contained interactive prototype, review index and
+security headers. The root `index.html` is the review index. The workflow only
+deploys verified pushes to `main`; it requires the Cloudflare Access gate and
+repository-scoped GitHub Actions configuration documented in that workflow.
 
-Deployments are public by default — restrict access with **Cloudflare Access**
-(free tier, up to 50 users) on the Pages subdomain:
-`Trust & Safety → Access → Add an application → Self-hosted → <pages-domain>`
-with an email OTP or allow-list policy. Until Access is enabled, treat every
-deployment URL as sensitive.
+Do not use `deploy.sh` for this private client review site. It is a legacy
+direct upload path and does not enforce the protected GitHub workflow.
 
 ## Collaboration (real-time)
 
