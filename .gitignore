@@ -11,6 +11,7 @@ Thumbs.db
 tmp/
 build-tmp/
 *.tmp
+dist/
 
 # Editor/OS noise
 *.swp

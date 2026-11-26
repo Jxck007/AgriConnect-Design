@@ -1,18 +1,20 @@
 export function onboardingClient(map, show, current, preferences) {
-  map.controls.language.find(c=>c.label==='Continue').aim='mobile';
-  map.controls.mobile.find(c=>c.label==='Action / Back').aim='language';
-  map.steps.otp.primary[1]='preference';
-  map.controls.otp.find(c=>c.label==='Verify code').aim='preference';
+  map.controls.language.find(c=>c.label==='Continue').aim='preference';
+  map.steps.mobile.primary[1]='otp';
+  map.controls.mobile.find(c=>c.label==='Action / Back').aim='location';
+  map.steps.otp.primary[1]='business';
+  map.controls.otp.find(c=>c.label==='Verify code').aim='business';
   for(const key of ['preference','preference-1','preference-2']){
     const items=map.controls[key];if(!items)continue;
-    const next=items.find(c=>c.label==='Continue');if(next)next.aim='business';
-    const back=items.find(c=>c.label==='Action / Back');if(back)back.aim='otp';
+    const next=items.find(c=>c.label==='Continue');if(next)next.aim='location';
+    const back=items.find(c=>c.label==='Action / Back');if(back)back.aim='language';
   }
-  map.controls.business.find(c=>c.label==='Action / Back').aim='preference';
-  map.steps.pan.primary[1]='bank';
-  map.controls.pan.find(c=>c.label==='Continue').aim='bank';
-  map.controls.bank.find(c=>c.label==='Action / Back').aim='pan';
-  const byId=id=>document.querySelector('[data-open-pencil-node-id="'+id+'"]');
+  map.steps.location.primary[1]='mobile';
+  map.controls.business.find(c=>c.label==='Action / Back').aim='otp';
+  map.steps.pan.primary[1]='aadhaar';
+  map.controls.pan.find(c=>c.label==='Continue').aim='aadhaar';
+  map.controls.bank.find(c=>c.label==='Action / Back').aim='aadhaar';
+  const byId=id=>[...document.querySelectorAll('[data-open-pencil-node-id],[data-agri-control-id]')].find(node=>node.dataset.openPencilNodeId===id||node.dataset.agriControlId===id);
   const step=key=>map.steps[key];
   const slot=(key,name)=>byId(step(key)?.slots[name]);
   const fields={};
@@ -81,7 +83,7 @@ export function onboardingClient(map, show, current, preferences) {
   const expiryText=element('p');
   const autofill=action('Use code from Messages',activateAutofill,'text-button');
   otpExtras.append(expiryText,autofill);
-  document.querySelector('[data-view="otp"]').firstElementChild.append(otpExtras);
+  document.querySelector('[data-view="otp"] [data-onboarding-slot="otp"]').append(otpExtras);
   const resendNode=byId(map.controls.otp.find(c=>c.aim==='@resend').id);
   const otpMode=format=>String(Math.floor(format/60)).padStart(2,'0')+':'+String(format%60).padStart(2,'0');
   function otpTick(){
@@ -122,29 +124,25 @@ export function onboardingClient(map, show, current, preferences) {
   notification.querySelector('.sms-use').addEventListener('click',activateAutofill);
   notification.querySelector('.sms-close').addEventListener('click',()=>{notification.hidden=true;});
   const identityTools=element('div','','identity-tools');
-  const identityHeading=element('h2','Aadhaar document');
-  const identityHint=element('p','Choose a clear image or PDF with all details visible.');
   const identityStatus=element('p','No document attached');identityStatus.setAttribute('role','status');
-  const identityPick=action('Choose document',()=>chooseDocument(),'identity-pick');
-  const identityCancel=action('Cancel upload',()=>cancelUpload.click(),'text-button');
-  identityTools.append(identityHeading,identityHint,identityStatus,identityPick,identityCancel);
-  document.querySelector('[data-view="pan"]').firstElementChild.append(identityTools);
+  identityTools.append(identityStatus);
+  document.querySelector('[data-view="aadhaar"] [data-onboarding-slot="identity"]').append(identityTools);
   const documentTools=element('div','','document-tools');
   const meter=element('progress');meter.max=100;meter.setAttribute('aria-label','Upload progress');
   const docStatus=element('p');docStatus.setAttribute('role','status');
   const viewFile=action('View attachment',()=>viewDocument(documentFile),'text-button');
   const cancelUpload=action('Cancel upload',()=>{clearInterval(uploadTimer);progress=0;documentFile=previousFile;previousFile=null;uploadCancelled=true;drawDocument();persist();const message=documentFile?'Upload cancelled. Your previous attachment is still selected.':'Upload cancelled. Choose a document to retry.';identityStatus.textContent=documentFile?`${documentFile.name} · ${message}`:message;note('aadhaar',message,'info');},'text-button');
   documentTools.append(meter,docStatus,viewFile,cancelUpload);
-  document.querySelector('[data-view="aadhaar"]').firstElementChild.append(documentTools);
+  document.querySelector('[data-view="aadhaar"] [data-onboarding-slot="document"]').append(documentTools);
   function drawDocument(){
     slot('aadhaar','upload-status').textContent=documentFile?documentFile.name:progress?'Uploading document…':'No document attached';
     meter.hidden=!(progress>0&&progress<100);
     meter.value=progress;
     viewFile.hidden=!documentFile;
     const uploading=progress>0&&progress<100;
-    cancelUpload.hidden=!uploading;identityCancel.hidden=!uploading;
+    documentTools.hidden=!(documentFile||uploading);
+    cancelUpload.hidden=!uploading;
     identityStatus.textContent=documentFile?documentFile.name:uploading?'Uploading · '+progress+'%':'No document attached';
-    identityPick.textContent=documentFile?'Replace document':uploadCancelled?'Retry upload':'Choose document';identityPick.disabled=uploading;
     byId(map.controls.pan.find(c=>c.aim===step('pan').primary[1]).id).setAttribute('aria-disabled',String(uploading));
     const next=byId(map.controls.aadhaar.find(c=>c.aim===step('aadhaar').primary[1]).id);
     next.setAttribute('aria-disabled',String(uploading));
@@ -197,6 +195,8 @@ export function onboardingClient(map, show, current, preferences) {
     for(const [id,label,value,mode,max] of d.fields??[]){
       const holder=slot(key,id);
       const input=element('input');
+      input.id='agri-field-'+key+'-'+id;
+      if(mode==='tel')input.type='tel';
       input.value=value;input.inputMode=mode;input.maxLength=max;
       if(saved.values?.[key]?.[id]!==undefined)input.value=saved.values[key][id];
       input.autocomplete=key==='otp'?'one-time-code':'off';input.spellcheck=false;
@@ -249,11 +249,11 @@ export function onboardingClient(map, show, current, preferences) {
         note(key,'Check your '+label.toLowerCase()+'.');return false;
       }
     }
-    if(key==='pan'&&!documentFile){note(key,progress?'Wait for the upload to finish.':'Choose an Aadhaar document to continue.');return false;}
     return true;
   }
   function showStep(key){
     if(key==='signin'||key==='welcome')return;
+    if(key==='mobile'&&window.agriAccountMobileChange&&fields.mobile?.mobile)fields.mobile.mobile.value=window.agriAccountMobileChange;
     saved.current=key;
     if(key==='approved'){saved.complete=true;saved.resumeStep='';}
     else if(!(signinMode&&['mobile','otp'].includes(key))){saved.complete=false;saved.resumeStep=key==='otp'?'mobile':key;}
@@ -265,7 +265,7 @@ export function onboardingClient(map, show, current, preferences) {
       if(issue?.reason)note(key,issue.reason,'error');
     }
     if(key==='review'){
-      if(documentFile)slot(key,'summary:aadhaar').textContent=documentFile.name;
+      slot(key,'summary:aadhaar').textContent=documentFile?documentFile.name:'No document attached';
       const business=slot(key,'summary:business');if(business)business.textContent=fields.business.name.value;
       const mobile=slot(key,'summary:mobile');if(mobile)mobile.textContent='+91 ••••• •'+fields.mobile.mobile.value.replace(/\D/g,'').slice(-4);
       const pan=slot(key,'summary:pan');if(pan)pan.textContent=fields.pan.pan.value.slice(0,5)+'••••'+fields.pan.pan.value.slice(-1);
@@ -282,6 +282,7 @@ export function onboardingClient(map, show, current, preferences) {
       if(Date.now()>=resendAt)pending(node,'Sending code…',issueCode);
       return true;
     }
+    if(control.label==='Action / Back'&&window.agriAccountMobileChange){const mobile=window.agriAccountMobileChange;window.agriAccountMobileChange=null;window.agriOpen?.('account-mobile-cancel',mobile);return true;}
     if(dest==='@upload'){chooseDocument();return true;}
     if(dest==='@status'){pending(node,'Checking status…',checkStatus);return true;}
     if(key==='review'&&control.label.startsWith('Edit ')){returnToReview=true;show(dest);return true;}
@@ -309,7 +310,7 @@ export function onboardingClient(map, show, current, preferences) {
     const next=reviewReturn?'review':dest;
     if(next==='review'){returnToReview=false;replacing=false;}
     if(key==='otp'){
-      pending(node,'Verifying…',()=>{otpVerified=true;code='';expires=0;clearInterval(codeTimer);notification.hidden=true;if(signinMode){signinMode=false;saved.signinMode=false;persist();if(window.agriSession?.().returning&&!reviewReturn){window.agriOpen('authenticated');return;}if(saved.resumeStep){const resume=saved.resumeStep;show(resume);return;}show('signin');const feedback=document.querySelector('#signin-error');if(feedback){feedback.textContent='This account needs registration. Choose Create account to continue.';feedback.hidden=false;}return;}if(window.agriSession?.().returning&&!reviewReturn){window.agriOpen('authenticated');}else show(next);});return true;
+      pending(node,'Verifying…',()=>{otpVerified=true;code='';expires=0;clearInterval(codeTimer);notification.hidden=true;if(window.agriAccountMobileChange){const mobile=window.agriAccountMobileChange;window.agriAccountMobileChange=null;window.agriOpen?.('account-mobile-verified',mobile);return;}if(signinMode){signinMode=false;saved.signinMode=false;persist();if(window.agriSession?.().returning&&!reviewReturn){window.agriOpen('authenticated');return;}if(saved.resumeStep){const resume=saved.resumeStep;show(resume);return;}show('signin');const feedback=document.querySelector('#signin-error');if(feedback){feedback.textContent='This account needs registration. Choose Create account to continue.';feedback.hidden=false;}return;}if(window.agriSession?.().returning&&!reviewReturn){window.agriOpen('authenticated');}else show(next);});return true;
     }
     show(next);return true;
   }

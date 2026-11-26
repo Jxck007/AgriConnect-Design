@@ -6,9 +6,9 @@ import {screenIdentity} from '../v1/route-identities.mjs';
 
 const target=resolve(process.argv[2]??fileURLToPath(new URL('../candidates/release-review/Review-index.html',import.meta.url)));
 const onboarding={
-  welcome:'Welcome',signin:'Sign in',language:'Language',preference:'Trading preference',introduction:'How trading works',
-  mobile:'Verify your mobile',otp:'Enter verification code',business:'Personal details',pan:'Identity verification · PAN and Aadhaar',
-  aadhaar:'Aadhaar document replacement',bank:'Bank details',review:'Review and submit',pending:'Verification pending',
+  welcome:'Welcome',signin:'Sign in',language:'Language',preference:'Trading preference',introduction:'How trading works',location:'Trading area',
+  mobile:'Verify your mobile',otp:'Enter verification code',business:'Business details',pan:'PAN details',
+  aadhaar:'Aadhaar document upload',bank:'Bank details',review:'Review and submit',pending:'Verification pending',
   approved:'Account ready',correction:'Aadhaar correction'
 };
 const pages={Onboarding:onboarding};

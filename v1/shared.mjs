@@ -10,10 +10,16 @@ export const monetization={
  subscription:{title:'Subscription',copy:'Monthly and annual membership is shared across Buyer and Grower modes.',dynamic:'subscription',nav:false}
 };
 export const account={
- account:{title:'Your account',copy:'Manage your business profile and shared access.',items:[['Profile','Business and verification details','profile'],['Switch trading role','Choose Buyer or Grower mode','role-switch'],['Language','English, Tamil and Hindi','language-settings'],['Subscription','Membership and contact access','subscription'],['Help and support','Find answers about trading','help']],dynamic:'account',primary:['Sign out','@logout'],nav:true},
- 'role-switch':{title:'Switch trading role',copy:'Your identity, subscription, contacts and trade history stay with this account.',dynamic:'roleSwitch'},
- profile:{title:'Business profile',copy:'Your registered business and verification details.',dynamic:'profile',items:[['Verification status','Review your account verification','@verification']]},
+ account:{title:'Account',copy:'Manage your profile, preferences and trading account.',dynamic:'account',nav:true},
+ 'role-switch':{title:'Switch role',copy:'Your Buyer and Grower activity stays with this account.',dynamic:'roleSwitch',primary:['Switch role','@confirmRole'],secondary:['Cancel','@back']},
+ profile:{title:'Personal information',copy:'Update the business details you use to trade.',dynamic:'profile',fields:[['name','Trading name','text'],['address','Business address','text'],['pin','PIN code','text'],['mobile','Mobile number','tel']],primary:['Save changes','@saveProfile'],secondary:['Cancel','@cancelProfile']},
+ 'verification-details':{title:'Verification & bank details',copy:'Review the status of your submitted information.',dynamic:'verification'},
  notifications:{title:'Notifications',copy:'Stay up to date on bids, deals and your account.',dynamic:'notifications'},
- 'language-settings':{title:'Language',copy:'Choose your preferred app language.',fields:[['language','Language','choice',['English','தமிழ்','हिन्दी']]],primary:['Save language','@saveLanguage']},
- help:{title:'Help and support',copy:'Find answers to common questions.',items:[['Bids and counter quotes','Understand offer eligibility and expiry','@helpBids'],['Contact access','Find out when contacts become available','@helpContacts'],['Membership','Manage monthly or annual subscription access','@helpSubscription']]}
+ 'notification-preferences':{title:'Notification preferences',copy:'Choose which account updates to see in this prototype.',dynamic:'notificationPreferences'},
+ 'language-settings':{title:'Language',copy:'Choose your preferred app language.',dynamic:'language'},
+ 'privacy-security':{title:'Privacy & security',copy:'Review the security options currently available for your account.',dynamic:'privacySecurity'},
+ 'legal-information':{title:'Privacy and terms',copy:'Approved policy content is not configured in this prototype.',dynamic:'legalInformation'},
+ 'contact-support':{title:'Contact support',copy:'Support contact details are not configured in this prototype.',dynamic:'contactSupport'},
+ about:{title:'About AgriConnect',copy:'AgriConnect helps Buyers and Growers discover produce and manage trade conversations.',dynamic:'about'},
+ help:{title:'Help & support',copy:'Find answers to common trading and account questions.',items:[['Bids and counter quotes','Understand offer eligibility and expiry','@helpBids'],['Contact access','Find out when contacts become available','@helpContacts'],['Membership','Manage monthly or annual contact access','@helpSubscription']]}
 };

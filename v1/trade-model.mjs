@@ -2,7 +2,9 @@ export function tradeModel() {
   const hour=3600000, day=24*hour;
   const fresh=()=>({
     role:'Buyer',verified:false,returning:false,language:'English',free:true,plan:null,planEnds:0,selectedPlan:'Monthly',
-    profile:'Konkan Orchard Trading',lots:[
+    profile:'Konkan Orchard Trading',profileDetails:null,profileDraft:null,pendingProfileDetails:null,pendingRole:null,historyFilter:'All',
+    notificationPreferences:{bids:true,trades:true,verification:true,membership:true},
+    membershipEvents:[],lots:[
       {id:'M01',name:'Alphonso mangoes',region:'Ratnagiri',stock:500,ask:55,photo:0,notes:'Whole fruit, packed in ventilated crates.'},
       {id:'T02',name:'Nashik tomatoes',region:'Nashik',stock:800,ask:22,photo:1,notes:'Firm red tomatoes, sorted and crated.'}],
     bids:[{id:'B02',lot:'M01',number:'02',quantity:100,rate:49,status:'open',by:'Buyer',at:Date.now()},
@@ -44,7 +46,7 @@ export function tradeModel() {
     if(l.status==='closed'||l.stock<=0)throw Error('This lot is closed or sold out. The bid history is preserved.');
     if(b.quantity>l.stock)throw Error('Stock has changed. The requested quantity is no longer available.');
     l.stock-=b.quantity;b.status='accepted';
-    const d={id:b.id,lot:l.id,quantity:b.quantity,rate:b.rate,at:now,unlocked:false,confirmedAt:now+2500,remaining:l.stock};
+    const d={id:b.id,lot:l.id,quantity:b.quantity,rate:b.rate,at:now,accountRole:role,unlocked:false,confirmedAt:now+2500,remaining:l.stock,status:'Accepted'};
     s.deals.push(d);return d;
   }
   function unlock(s,d,now=Date.now()){

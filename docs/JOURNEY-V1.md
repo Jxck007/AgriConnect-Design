@@ -2,7 +2,7 @@
 
 | Stage | Buyer | Grower | Shared system |
 |---|---|---|---|
-| Join | Choose language and trading preference. Verify mobile and submit business details. | Same account flow. Switch mode from the trading header. | SMS notification, one-time code, document picker, verification review and correction. |
+| Join | Choose language and trading preference. Add a trading area if useful, verify mobile, and submit business and identity details. | Same account flow. Switch mode from the trading header. | Manual area entry is available and location is optional. SMS notification, one-time code, document picker, verification review and correction are simulated in the prototype. |
 | Discover | Find a lot using crop, region and minimum stock. Compare anonymous rates. | Publish a lot with photo, quality, asking rate and available quantity. | One editable inventory record drives both views. |
 | Negotiate | Send a quantity and rate. Edit or withdraw before a counter. | Compare incoming bids. Accept an eligible buyer bid or send a counter. | Original offer expires after 12 hours in the prototype. Each counter updates the current quote and history. |
 | Agree | Accept a grower counter, where available. | Accept the buyer bid, where available. | Acceptance checks stock and subscription access, closes the offer once, and deducts quantity. |
