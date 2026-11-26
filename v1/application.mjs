@@ -170,7 +170,7 @@ export function mountApplication(map, model, semanticRouteId) {
     return card;
   };
   const img=(which=0)=>{const n=new Image();n.src=map.photos[which];n.alt=which?'Tomatoes in market crates':'Mangoes displayed at market';return n;};
-  const mascot=(name,alt)=>{const src=map.mascot?.[name];if(!src)return null;const n=new Image();n.src=src;n.alt=alt;n.className='trade-mascot-inline';return n;};
+  const mascot=(name,alt)=>{const src=window.agriTaviAssets?.[name]??map.mascots?.['tavi-'+name+'.png'];if(!src)return null;const n=new Image();n.src=src;n.alt=alt;n.className='trade-mascot-inline';return n;};
   const amount=(label,value,detail)=>{const n=make('div',null,'trade-amount-block');n.append(make('span',label),make('strong',value),make('small',detail));return n;};
   function dynamic(key){
     const lot=l(), bid=b(), deal=d();

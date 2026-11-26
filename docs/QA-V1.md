@@ -1,27 +1,70 @@
-# Accelerated Prototype v1 QA
+# AgriConnect prototype QA
 
-## Delivered
+## Onboarding coverage
 
-54 editable mobile screens, five interaction-state examples and six independent module files. The 16 approved frames retain their node IDs. Buyer and Grower definitions live in separate modules. The shared trade service owns stock, bids, deals, contact access and the account wallet.
+The functional HTML flow covers Welcome, language, buyer/grower preference,
+optional trading area, mobile OTP, business details, PAN, Aadhaar upload, bank
+details, review, pending, approved, and correction states. The location stage
+offers manual entry and requests browser location only after the user selects
+that action. OTP, file selection, and verification outcomes are simulated;
+there is no production identity service or external message delivery.
 
-## Verified
+## Regression commands
 
-- OpenPencil exported the master, six module files, 54 individual screen PNGs and five interaction-state PNGs. Reviewed the full contact sheet, plus larger samples across all modules.
-- OpenPencil lint found zero errors. The nine touch-target warnings identify 20 px radio indicators inside existing 76 px interactive rows.
-- Browser walkthrough covered OTP autofill, account verification, buyer bid, grower counter, buyer acceptance and contact unlock. The accepted 100 kg reduced the mango lot from 500 kg to 400 kg.
-- A second trade exercised the subscription gate, wallet funding, PayU processing, failed bank transfer, UPI retry, plan activation and return to acceptance. No external payment or messages were sent.
-- Also exercised listing creation and edits, persistence after refresh, role switching, notification navigation, empty search and recovery, language preference, logout and returning verification.
-- Checked the packaged prototype at 360 × 800. The trading viewport had no horizontal overflow, and the measured primary and secondary actions were 56 px and 48 px.
-- `node v1/test.mjs` verifies route references, expiry, counter eligibility, editing, withdrawal, duplicate acceptance protection, stock conflicts, contact gates and wallet arithmetic.
+- `node v1/test.mjs` — route, expiry, role, edit, trade, contact-access and
+  membership assertions.
+- `scripts/qa-onboarding-journey.mjs` — full browser journey through language,
+  role, optional area, OTP, business details, PAN, Aadhaar upload, bank, review,
+  edit recovery, pending and verified completion.
+- `scripts/qa-onboarding-matrix.mjs` — rendered onboarding screens at 360×800,
+  390×844, 430×932, and 360×560. Checks route resolution, horizontal overflow,
+  48 px targets, accessible names, browser errors, and keyboard focus visibility
+  in the short viewport.
+- `./scripts/qa-offline.sh` — prototype regression, JavaScript syntax, and
+  available offline snapshot lint. Snapshot lint does not validate Penpot.
+- `node scripts/build-review-index.mjs` — regenerate the screen review index.
 
-## Remaining verification
+Use the repository-pinned Chromium and Playwright paths in `AGENTS.md` when
+running browser checks. Screenshot directories and JSON result files can be
+placed under `/tmp` for review without adding machine-specific test output to
+the repository.
 
-Regional language names render in their scripts and the chosen language is persisted. The remaining strings are English and need translation and native-speaker review. Dates, rates and service outcomes use fictional data. No usability study with buyers or growers was run.
+## Reported evidence
 
-Native links do not persist reliably in the installed OpenPencil CLI. Browser interactions use the generated prototype map. The desktop bridge was unavailable, so the six module files and consolidated master are ready for manual OpenPencil Cloud import.
+Record the actual command, screen sizes, route count, failed checks, and
+browser errors for each run. Keep HTML screenshots separate from Penpot
+screenshots. A disconnected Penpot session leaves live design inspection,
+supported Penpot lint, and presentation-mode interaction verification pending;
+do not infer those results from generated HTML.
 
-See [customer journey and decision register](JOURNEY-V1.md) for unresolved business rules.
+### 2026-11-26 redesign run
 
-## Rebuild
+- `node v1/test.mjs`: passed registration, OTP, edit/back, trading, contact,
+  subscription and route assertions.
+- `scripts/qa-onboarding-journey.mjs`: passed language → role → optional area →
+  mobile OTP → business → PAN → Aadhaar → bank → review → verified completion,
+  including validation and edit recovery.
+- `scripts/qa-onboarding-matrix.mjs`: 60 rendered views across 360×800,
+  390×844, 430×932, and 360×560; zero route, overflow, target, focus, accessible
+  name, or browser error failures.
+- `scripts/qa-onboarding-recovery.mjs` and
+  `scripts/qa-onboarding-states.mjs`: verify document correction/replacement,
+  upload cancellation, OTP expiry, and resend recovery.
+- `scripts/qa-account-settings.mjs`: 13 Account routes across the same four
+  viewports; all journeys passed with zero console errors.
+- `scripts/qa-product-feedback.mjs`: 34 Buyer/Grower/trading screens across
+  360×800, 390×844, and 430×932; returning-user sign-in, verification resume,
+  upload replacement, membership retry, contact unlock, role switching, and
+  trade recovery passed with no browser exceptions.
+- `./scripts/qa-offline.sh`: passed prototype regression and syntax checks;
+  optional legacy snapshot lint reported 262 findings and zero errors. This
+  lints a recovery snapshot, not the canonical Penpot file.
+- HTML screenshots and browser results were captured under `/tmp` in
+  `agri-onboarding-final` and `agri-product-feedback` for this machine.
 
-Run `node build.mjs` for the OpenPencil master, previews and browser prototype. Run `node v1/export-modules.mjs` to re-export the independent files from an existing master. The approved `AgriConnect-Onboarding.fig` is the retained source design.
+The Penpot editor was disconnected during this run. Live screen rendering,
+Penpot lint, prototype presentation connections, and before/after Penpot
+screenshots remain unverified.
+
+Use fictional mobile, PAN, Aadhaar, and bank values only. Never store real
+identity information or credentials in screenshots, fixtures, or Git.

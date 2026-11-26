@@ -1,10 +1,34 @@
-# AgriConnect Codex instructions
-Read DESIGN.md and PRODUCT_FLOWS.md first; they override generic UI skill aesthetics. Read original client questionnaire when available. Use reference patterns rather than replicating branded screens. Do not overwrite existing Stitch/Figma assets; create a new draft file or isolated pages. No real identity/bank data, payments, OTPs or production messages. Keep unresolved decisions annotated and never silently choose production policy.
+# AgriConnect contributor instructions
 
-## Workflow
-1. Inspect current repository/design assets, determine installed skills/MCP tools, permissions and available Figma write/prototype operations. Produce requirements traceability, reference board and decision register. Do not blindly install third-party scripts; inspect and pin before installation.
-2. Establish style tile, typography, variables, spacing and core components. Design 5 representative frames (Welcome, language/goal, Market, lot detail, negotiation) before expanding. Use only approved DESIGN.md semantics. Review screenshots and fix first.
-3. Prefer official Figma MCP skills: figma-create-new-file, figma-use, figma-generate-library, figma-generate-design. Load each relevant skill according to its instructions. If supported, use native editable components, variants, text styles and variables; no screenshot-only frames. Create pages: 00 Readme & Decisions; 01 Research & Flows; 02 Foundations; 03 Components; 04 Onboarding; 05 Buyer; 06 Grower; 07 Deals; 08 Wallet & Subscription; 09 Account & States; 10 Prototype QA; 11 Operator (optional).
-4. Create all screens from the matrix in batches. Use semantic layer names, auto layout, responsive constraints, reusable component instances; keep consistent status data and sample prices. Connect interactions with prototype links/overlays/variants where MCP supports it; otherwise provide exact manual wiring checklist and optionally a local interactive prototype. Do not claim links were created if unavailable. Label main entry points and alternative paths. Use reduced-motion alternate transitions.
-5. If building a local reference implementation is needed for code-to-Figma capture, use React + TypeScript + CSS variables, lightweight Lucide icons and accessible native controls. No default shadcn template aesthetic, production backend or unrelated web dashboard. Use Playwright at mobile viewports and capture screenshots. Keep the native design editable; capture is an alternative route, not a substitute for proper design system.
-6. QA: screenshots, contrast, localized layout, no overlap, no dead ends, complete state paths, component reuse, keyboard/safe areas, amount consistency. Provide actual file links only when created/verified, report missing capabilities, manual work and pending client decisions. Stop at prototype fidelity, not production implementation.
+Read the repository-root `AGENTS.md` first. It contains the binding source of
+truth, Penpot preflight, branch, generated-file, privacy, and QA rules.
+
+## Product and design
+
+- Read `DESIGN.md` and `PRODUCT_FLOWS.md`; preserve their Harvest Ledger
+  tokens, established routes, verification behavior, and fictional data.
+- The active editable design is the shared Penpot Cloud file
+  `AgriConnect-Shared-Master-Candidate`. Confirm its live MCP session and exact
+  file name before edits. The old OpenPencil/Figma/snapshot directions in older
+  prompts are superseded by the repository-root `AGENTS.md`.
+- Create a recoverable native Penpot version checkpoint before removing any
+  superseded design. Do not keep duplicate active onboarding collections.
+- Use native, editable, responsive layouts and semantic names. Connect
+  interactions only where the live Penpot MCP supports them and verify them in
+  presentation mode. Never describe static frames as a prototype.
+
+## HTML prototype and review
+
+- Implement in `v1/` and regenerate with `node v1/build-html.mjs`; rebuild the
+  review index with `node scripts/build-review-index.mjs`.
+- Do not hand-edit generated `Prototype.html`, `prototype-map.json`, previews,
+  `.fig` exports, or `public/` artifacts.
+- Review rendered UI at 360×800, 390×844, 430×932, and a short keyboard-height
+  viewport. Check keyboard focus, touch targets, responsive wrapping, contrast,
+  reduced motion, errors, recovery paths, and route completeness.
+- Run `./scripts/qa-offline.sh` and the affected browser regression suites.
+  Report Penpot checks separately; offline HTML QA cannot stand in for a live
+  Penpot review.
+
+Use only fictional identity and financial information. Preserve user changes,
+latest main, monetization, Account behavior, and deployment configuration.

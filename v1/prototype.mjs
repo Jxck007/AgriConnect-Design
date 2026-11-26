@@ -1,13 +1,14 @@
 import {onboardingClient} from './onboarding-client.mjs';
 import {marketClient} from './market-client.mjs';
 import {semanticRouteId} from './route-identities.mjs';
+import {onboardingRendererSource} from './onboarding-view.mjs';
 import {existsSync,readFileSync} from 'node:fs';
 
 const fontPath=new URL('../assets/Manrope.ttf',import.meta.url);
 const headingFont=existsSync(fontPath)?readFileSync(fontPath).toString('base64'):'';
 const taviRasterArt=Object.fromEntries(['welcome','buyer','grower','verification-success','onboarding-guide','membership','contact-unlocked'].map(name=>{const file=new URL('../assets/mascot/tavi/tavi-'+name+'.webp',import.meta.url);return [name,existsSync(file)?'data:image/webp;base64,'+readFileSync(file).toString('base64'):''];}));
 const guide=taviRasterArt['onboarding-guide'];
-const taviArt={welcome:taviRasterArt.welcome,language:guide,buyer:taviRasterArt.buyer,grower:taviRasterArt.grower,both:guide,'verification-pending':guide,'verification-approved':taviRasterArt['verification-success'],recovery:guide,empty:guide};
+  const taviArt={welcome:taviRasterArt.welcome,language:guide,buyer:taviRasterArt.buyer,grower:taviRasterArt.grower,both:guide,'verification-pending':guide,'verification-approved':taviRasterArt['verification-success'],recovery:guide,empty:guide,membership:taviRasterArt.membership,'contact-unlocked':taviRasterArt['contact-unlocked']};
 const iconSprite=readFileSync(new URL('../assets/icons/lucide-sprite.svg',import.meta.url),'utf8');
 
 export function assemblePrototype(views, controls, fragments, map=null) {
@@ -35,7 +36,8 @@ ${headingFont?'@font-face {font-family:Manrope;font-style:normal;font-weight:200
   --color-success:#17633d;--color-surface:#fff;--color-text:#17251e;
   --color-warning:#805000;--color-warning-soft:#fff1d1;
   --size-action:56px;--size-base:16px;--size-card:16px;--size-md:12px;
-  --size-round:12px;--size-sm:8px;--size-xl:24px;--size-xs:4px}
+  --size-round:12px;--size-sm:8px;--size-xl:24px;--size-xs:4px;caret-color:#18543c;accent-color:#18543c;scrollbar-color:#aeb9ae #f8f8f3}
+::selection{background:#e5f0e8;color:#17251e}
 body {margin:0;display:grid;place-items:start center;min-height:100dvh;overflow-x:hidden;overflow-y:auto;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 main {width:390px;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box}
 [hidden] {display:none!important}
@@ -90,6 +92,105 @@ input[aria-invalid=true] {outline:2px solid #a52a31;outline-offset:-2px}
 .illustration-slot img {transition:opacity .18s ease,transform .18s ease}
 @media(prefers-reduced-motion:reduce){.tavi-illustration,.illustration-slot img{transition:none}}
 @media(max-height:620px){body{place-items:start center}.screen:not([hidden]){min-height:844px}.screen [role=button],.screen [role=radio]{scroll-margin-block:16px}}
+/* Harvest Ledger onboarding rebuild */
+body{display:block;background:var(--color-canvas);padding:0}
+main{width:100%;max-width:390px;min-height:100svh;margin-inline:auto;padding-bottom:env(safe-area-inset-bottom)}
+.screen:not([hidden]){min-height:0;animation:arrive .24s cubic-bezier(.2,0,0,1)}
+.onboarding-shell{position:relative;box-sizing:border-box;width:100%;max-width:390px;min-height:100svh;margin:0 auto;padding:18px 24px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;background:var(--color-canvas);color:var(--color-text)}
+.onboarding-header{height:48px;display:flex;align-items:center;justify-content:center;flex:none}
+.brand-small{font:700 16px/24px Manrope,"Noto Sans",sans-serif;color:var(--color-primary);letter-spacing:-.02em}
+.brand-small span{font-weight:500}
+.onboarding-back,.native-onboarding-back{position:absolute!important;left:18px!important;top:18px!important;width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;border:1px solid var(--color-border)!important;border-radius:50%!important;background:var(--color-surface)!important;color:var(--color-primary)!important;display:grid!important;place-items:center!important;cursor:pointer}
+.native-onboarding-back svg{width:20px!important;height:20px!important}
+.onboarding-body{display:flex;flex:1;flex-direction:column;align-items:stretch;gap:14px;min-width:0;padding-bottom:10px}
+.onboarding-body h1{margin:2px 0 0;font:700 clamp(28px,8vw,34px)/1.16 Manrope,"Noto Sans",sans-serif;letter-spacing:-.035em;color:var(--color-text);text-wrap:balance}
+.onboarding-copy{margin:0;color:var(--color-secondary);font:400 16px/1.55 "Noto Sans",sans-serif}
+.step-label{margin:0;color:var(--color-primary);font:700 12px/18px "Noto Sans",sans-serif;letter-spacing:.08em}
+.step-label{display:flex;justify-content:space-between;gap:12px;letter-spacing:.035em;color:var(--color-primary)}
+.step-label span{font-weight:500;color:var(--color-secondary);letter-spacing:0}
+.onboarding-progress{height:5px;overflow:hidden;border-radius:999px;background:#e4e9e2;margin:0 0 2px}
+.onboarding-progress span{display:block;width:var(--progress);height:100%;border-radius:inherit;background:var(--color-primary);transition:width .24s cubic-bezier(.2,0,0,1)}
+.onboarding-art{height:clamp(132px,34vw,190px);display:grid;place-items:center;overflow:hidden}
+.onboarding-art img{width:100%;height:100%;max-width:220px;object-fit:contain}
+.onboarding-shell[data-onboarding-view="welcome"]{padding-top:28px;gap:16px}
+.onboarding-shell[data-onboarding-view="welcome"] .onboarding-body{justify-content:center;gap:16px}
+.onboarding-shell[data-onboarding-view="welcome"] .onboarding-art{height:clamp(220px,62vw,310px);border-radius:24px;background:var(--color-selected)}
+.onboarding-shell[data-onboarding-view="welcome"] .onboarding-art img{max-width:276px}
+.onboarding-shell[data-onboarding-view="welcome"] .onboarding-art img{width:204px!important;height:204px!important;max-width:100%!important}
+.onboarding-shell[data-onboarding-view="welcome"] h1{font-size:clamp(34px,9vw,40px);max-width:13ch}
+.onboarding-actions{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.onboarding-control{box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--color-control);border-radius:12px;background:var(--color-surface);color:var(--color-primary);font:600 15px/22px "Noto Sans",sans-serif;text-align:left;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease,opacity .18s ease}
+.onboarding-control:hover{border-color:var(--color-primary);background:#f2f7f2}
+.onboarding-control:active{transform:scale(.985)}
+.onboarding-control:focus-visible{outline:3px solid var(--color-focus,#24558a);outline-offset:2px}
+.onboarding-control.primary{position:static;min-height:56px;margin-top:auto;padding:15px 18px;border-color:var(--color-primary);background:var(--color-primary);color:white;text-align:center;font-size:16px}
+.onboarding-control.primary:hover{background:#12452f}
+.onboarding-control.secondary{min-height:52px;border-color:var(--color-border);background:transparent;text-align:center}
+.control-binding{display:none!important}
+.choice-list,.role-options{display:grid;gap:10px;margin:8px 0}
+.choice-card,.role-card{display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 16px;border-color:var(--color-border);text-align:left}
+.choice-card span:first-child,.role-card .role-text{display:flex;flex:1;flex-direction:column;gap:3px}
+.choice-card strong,.role-card strong{font-size:16px;color:var(--color-text)}
+.choice-subtitle,.role-card small{font:400 14px/20px "Noto Sans",sans-serif;color:var(--color-secondary)}
+.choice-card i,.role-card i{width:22px;height:22px;flex:none;border:1.5px solid var(--color-control);border-radius:50%;display:grid;place-items:center;color:transparent;font:700 14px/1 "Noto Sans",sans-serif}
+.choice-card[aria-checked=true],.role-card[aria-checked=true]{border-color:var(--color-primary);background:var(--color-selected);box-shadow:inset 0 0 0 1px var(--color-primary)}
+.choice-card[aria-checked=true] i,.role-card[aria-checked=true] i{border-color:var(--color-primary);background:var(--color-primary);color:white}
+.role-card{min-height:86px}
+.screen[data-view^="preference"] .role-art{height:88px;min-height:88px}
+.screen[data-view^="preference"] .role-art img{max-width:128px}
+.role-icon,.feature-icon,.upload-icon{width:44px;height:44px;flex:none;border-radius:14px;background:var(--color-selected);color:var(--color-primary);display:grid;place-items:center}
+.role-icon svg,.feature-icon svg,.upload-icon svg,.location-device svg,.privacy-note svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.role-guidance{padding:11px 13px;border:1px solid var(--color-border);border-radius:12px;background:#f1f3e9;color:var(--color-secondary);font:400 14px/21px "Noto Sans",sans-serif}
+.guidance-copy{color:var(--color-secondary)}
+.onboarding-field{display:grid;gap:7px;margin-top:5px}
+.onboarding-field label{font:600 14px/20px "Noto Sans",sans-serif;color:var(--color-text)}
+.optional-label{float:right;font:400 13px/20px "Noto Sans",sans-serif;color:var(--color-secondary)}
+.field-slot,.input-shell{height:56px;box-sizing:border-box;border:1px solid var(--color-control);border-radius:12px;background:var(--color-surface);overflow:hidden}
+.field-slot input,.input-shell input{width:100%;height:100%;box-sizing:border-box;padding:0 15px;border:0;border-radius:inherit;background:transparent;color:var(--color-text);font:400 16px/24px "Noto Sans",sans-serif;outline:none}
+.screen[data-view="otp"] .field-slot input{font:700 23px/30px Manrope,"Noto Sans",sans-serif;letter-spacing:.28em;text-align:center}
+.field-slot:focus-within,.input-shell:focus-within{border-color:#24558a;box-shadow:0 0 0 2px #24558a33}
+.field-slot:has(input[aria-invalid=true]){border-color:var(--color-error);box-shadow:0 0 0 2px #a52a3133}
+.field-hint{min-height:18px;margin:0;color:var(--color-secondary);font:400 13px/19px "Noto Sans",sans-serif}
+.form-feedback:empty{display:none}
+.form-feedback:not(:empty){margin-top:2px}
+.privacy-note{display:flex;align-items:center;gap:9px;margin:0;padding:11px 12px;border-radius:10px;background:var(--color-selected);color:var(--color-secondary);font:400 13px/19px "Noto Sans",sans-serif}
+.privacy-note svg{width:18px;height:18px;flex:none;color:var(--color-primary)}
+.otp-tools{position:static!important;display:grid;gap:6px;width:auto!important;margin:0!important}
+.otp-tools p,.document-tools p{font:400 14px/21px "Noto Sans",sans-serif;color:var(--color-secondary)}
+.text-button{min-height:48px;padding:8px 0;border:0;background:transparent;color:var(--color-primary);font:600 14px/20px "Noto Sans",sans-serif;text-align:left;cursor:pointer}
+.identity-tools,.document-tools{position:static!important;display:grid;gap:8px;width:auto!important;margin:0!important;padding:14px;border-radius:14px;background:var(--color-selected)}
+.upload-panel .identity-tools,.upload-panel .document-tools{padding:0;border:0;border-radius:0;background:transparent}
+.identity-tools h2{margin:0;color:var(--color-text);font:700 16px/24px Manrope,"Noto Sans",sans-serif}
+.identity-tools p{margin:0;color:var(--color-secondary);font:400 14px/21px "Noto Sans",sans-serif}
+.identity-pick{min-height:48px;border:1px solid var(--color-control);border-radius:12px;background:white;color:var(--color-primary);font:600 14px "Noto Sans",sans-serif}
+.upload-panel{display:grid;justify-items:center;gap:8px;padding:20px 16px;border:1px dashed var(--color-control);border-radius:16px;background:#fff;text-align:center}
+.upload-panel>strong{font:600 16px/24px "Noto Sans",sans-serif}
+.upload-panel>p{margin:0;color:var(--color-secondary);font:400 14px/21px "Noto Sans",sans-serif}
+.upload-icon{width:48px;height:48px}
+.upload-choose{width:auto;min-width:180px;text-align:center}
+.upload-status{width:100%;color:var(--color-secondary);font:400 13px/20px "Noto Sans",sans-serif}
+.upload-status:empty{display:none}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.document-tools progress{width:100%;accent-color:var(--color-primary)}
+.location-device{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-color:var(--color-border);background:transparent}
+.location-device svg{color:var(--color-primary)}
+.onboarding-feature-list{display:grid;gap:10px;margin:10px 0}
+.onboarding-feature-list p{display:flex;align-items:center;gap:12px;margin:0;padding:12px;border-radius:12px;background:#fff;font:400 14px/21px "Noto Sans",sans-serif}
+.onboarding-feature-list b{color:var(--color-primary);font:700 15px/20px Manrope,sans-serif}
+.review-list{display:grid;gap:9px;margin:8px 0}
+.review-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 12px;border:1px solid var(--color-border);border-radius:13px;background:#fff}
+.review-row>div{display:grid;gap:3px;min-width:0}
+.review-row>div>span{font:600 13px/19px "Noto Sans",sans-serif;color:var(--color-secondary)}
+.review-value{overflow-wrap:anywhere;font:600 15px/22px "Noto Sans",sans-serif;color:var(--color-text)}
+.review-edit{width:auto;min-width:60px;min-height:44px;padding:8px;border:0;background:transparent;text-align:center;font-size:14px}
+.completion-copy{display:grid;gap:12px}
+.status-badge{display:flex;align-items:center;gap:9px;width:max-content;padding:8px 11px;border-radius:999px;background:var(--color-warning-soft);color:var(--color-warning);font:600 13px/18px "Noto Sans",sans-serif}
+.status-badge span{width:8px;height:8px;border-radius:50%;background:#b47711}
+.approved-summary{padding:13px;border-radius:12px;background:var(--color-selected);color:var(--color-primary);font:600 14px/21px "Noto Sans",sans-serif}
+.screen [aria-busy=true]{opacity:.7}
+@media(max-width:360px){.onboarding-shell{padding-inline:20px}.role-card{padding-inline:12px;gap:10px}}
+@media(max-height:650px){.onboarding-shell{min-height:100svh}.onboarding-shell[data-onboarding-view="welcome"] .onboarding-art{height:clamp(148px,30svh,210px)}.onboarding-shell[data-onboarding-view="welcome"] .onboarding-body{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.screen:not([hidden]),.onboarding-control,.onboarding-progress span,.choice-card,.role-card,.tavi-illustration{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 dialog::backdrop {background:#17251eb3}
 dialog h2 {font-size:22px;margin:0 0 10px}
 dialog button {background:#18543c;color:white;border:0;border-radius:12px;min-height:48px;width:100%;font:inherit}
@@ -119,6 +220,8 @@ ${iconSprite}
 <script>
 (() => {
   const map = ${JSON.stringify(map).replaceAll('<','\\u003c')};
+  ${onboardingRendererSource}
+  renderOnboarding(map);
   const controls = map?.controls??${JSON.stringify(controls).replaceAll('<','\\u003c')};
   let savedOnboarding={};try{savedOnboarding=JSON.parse(localStorage.getItem('agriconnect-onboarding-demo'))??{};}catch{}
   let goal = Number(savedOnboarding.preference??0);
@@ -126,15 +229,13 @@ ${iconSprite}
   const dialog = document.querySelector('[aria-labelledby="dialog-title"]');
   const screens = [...document.querySelectorAll('.screen')];
   const activePreference = () => map?.selectionTargets[goal]??(goal ? 'preference-'+goal : 'preference');
-  const nodeForId=id=>[...document.querySelectorAll('[data-open-pencil-node-id]')].find(node=>node.dataset.openPencilNodeId===id);
+  const nodeForId=id=>[...document.querySelectorAll('[data-open-pencil-node-id],[data-agri-control-id]')].find(node=>node.dataset.openPencilNodeId===id||node.dataset.agriControlId===id);
   let active='welcome';
   const onboarding = map?.service ? (${onboardingClient.toString()})(map,show,()=>active,()=>({goal,language})) : null;
   const signinControl=map?.controls?.welcome?.find(control=>control.label==='Browse produce');
   if(signinControl){signinControl.label='Sign in';signinControl.aim='signin';const node=document.querySelector('[data-open-pencil-node-id="'+signinControl.id+'"]');node?.setAttribute('aria-label','Sign in');const text=[...(node?.querySelectorAll('span')??[])].find(span=>span.textContent.trim()==='Browse produce');if(text)text.textContent='Sign in';}
   const market = map?.marketControls ? (${marketClient.toString()})(map,show) : null;
   window.agriOnboarding=next=>show(next);
-  const fit=()=>{document.querySelector('main').style.zoom=Math.min(1,window.innerWidth/390);};
-  window.addEventListener('resize',fit);fit();
   const keepFocusedControlVisible=target=>{const vv=window.visualViewport;const rect=target.getBoundingClientRect();const bottom=(vv?.offsetTop??0)+(vv?.height??innerHeight)-20;if(rect.bottom>bottom)window.scrollBy({top:rect.bottom-bottom,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(rect.top<(vv?.offsetTop??0)+12)window.scrollBy({top:rect.top-(vv?.offsetTop??0)-12,behavior:'auto'});};
   document.querySelector('main').addEventListener('focusin',e=>{if(e.target.matches('input,select,textarea'))requestAnimationFrame(()=>keepFocusedControlVisible(e.target));});
   window.visualViewport?.addEventListener('resize',()=>{const focused=document.activeElement;if(focused?.matches?.('input,select,textarea'))requestAnimationFrame(()=>keepFocusedControlVisible(focused));});
@@ -174,8 +275,8 @@ ${iconSprite}
   }
 
   const preferenceCopy={0:'Find fresh lots, compare offers and connect with growers.',1:'List your harvest, respond to offers and connect with buyers.',2:'Buy and sell from one account. Switch roles whenever you need.'};
-  const progressStage={language:1,mobile:1,otp:1,preference:2,'preference-1':2,'preference-2':2,introduction:2,business:3,pan:3,aadhaar:3,bank:3,review:4,pending:4,approved:4,correction:3};
-  const progressName={1:'Account setup',2:'Trading preference',3:'Business verification',4:'Review and submit'};
+  const progressStage={language:1,preference:1,'preference-1':1,'preference-2':1,introduction:1,location:1,mobile:2,otp:2,business:3,pan:3,aadhaar:3,bank:3,review:4,pending:4,approved:4,correction:3};
+  const progressName={1:'Your trading area',2:'Mobile verification',3:'Business verification',4:'Review and submit'};
   function updateProgress(view){
     const stage=progressStage[view];if(!stage)return;
     const section=screens.find(item=>item.dataset.view===view);if(!section)return;
@@ -191,7 +292,7 @@ ${iconSprite}
   function ensureBackControl(view){
     const control=controls[view]?.find(item=>item.label==='Action / Back');if(!control)return;
     const section=screens.find(item=>item.dataset.view===view);if(!section)return;
-    const node=[...section.querySelectorAll('[data-open-pencil-node-id]')].find(item=>item.dataset.openPencilNodeId===control.id);if(!node)return;
+    const node=[...section.querySelectorAll('[data-open-pencil-node-id],[data-agri-control-id]')].find(item=>item.dataset.openPencilNodeId===control.id||item.dataset.agriControlId===control.id);if(!node)return;
     node.removeAttribute('role');node.removeAttribute('aria-label');node.setAttribute('aria-hidden','true');node.tabIndex=-1;node.style.visibility='hidden';
     const frame=section.firstElementChild;if(!frame)return;
     let button=frame.querySelector('.native-onboarding-back');
@@ -274,7 +375,7 @@ ${iconSprite}
   chooseLanguage(language);
   saveOnboardingPreference();
   const reviewScreen=new URLSearchParams(location.search).get('review');
-  const reviewScreens=['welcome','signin','language','preference','preference-1','preference-2','introduction','mobile','otp','business','pan','aadhaar','bank','review','pending','approved','correction'];
+  const reviewScreens=['welcome','signin','language','preference','preference-1','preference-2','introduction','location','mobile','otp','business','pan','aadhaar','bank','review','pending','approved','correction'];
   const resume=onboarding?.resume?.();
   if(reviewScreens.includes(reviewScreen))show(reviewScreen,false,false);
   else if(resume)show(resume,false,false);

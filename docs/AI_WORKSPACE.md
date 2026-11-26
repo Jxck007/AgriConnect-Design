@@ -1,79 +1,67 @@
 # AgriConnect AI workspace contract
 
-This repository documents the safe operating contract for the shared
-AgriConnect design workspace. The editable source is the live OpenPencil Cloud
-document; repository `.fig` files are reviewed snapshots only.
+The authoritative editable design is the Penpot Cloud file
+`AgriConnect-Shared-Master-Candidate` in the Agri-Mobile team, AgriConnect
+Migration project. GitHub is backup storage and the home of the functional HTML
+prototype; local `.fig` exports and the former OpenPencil Cloud documents are
+recovery references only.
 
-## Agents and prompts
+## Before a Penpot edit
 
-**Design agent.** Use the live document and existing variables/components. Make
-the smallest scoped change that completes the requested journey. Preserve
-semantic layer names, auto layout, 48 px minimum hit targets, fictional data,
-and the rules in `DESIGN.md`. Never regenerate or replace the Cloud document.
+1. Keep the Penpot editor open on the canonical file and confirm `MCP connected`.
+2. Read Penpot `high_level_overview`; use read-only `execute_code` to confirm
+   `penpot.currentFile.name` is exactly `AgriConnect-Shared-Master-Candidate`
+   and record the focused page.
+3. Confirm a recoverable native Penpot version checkpoint before removing
+   superseded frames. If no verified checkpoint operation is available, do not
+   delete old material.
+4. Edit incrementally in that live file, keep test content out of the final
+   document, and verify the result with a fresh read and rendered inspection.
 
-**Review agent.** Review correctness first, then accessibility, visual
-consistency, interaction recovery, localization, and privacy. Report blockers
-with node/page paths and a concrete fix. Treat unresolved product policy as a
-decision, not an implementation detail.
+If the live Penpot connection is missing or points at another file, stop design
+edits and report the blocker. Do not switch to OpenPencil, a `.fig` file, a
+static import, or a generator as a substitute.
 
-**Vision review.** Inspect rendered frames at 360×800, 390×844, and 430×932.
-Check clipping, overlap, hierarchy, contrast, focus visibility, touch targets,
-Indic-script wrapping, and safe-area behavior. Do not approve from a screenshot
-alone when an editable node inspection is available.
+## Agents and source files
 
-Use high reasoning for multi-screen flow changes and review; use medium
-reasoning for token-preserving copy or spacing edits. Reduce motion in review
-captures when possible.
+The design agent reads `docs/DESIGN.md`, `docs/PRODUCT_FLOWS.md`, and the
+relevant AgriConnect skills. Those product rules take precedence over generic
+design suggestions. Keep fictional identity and financial values. Preserve
+verified registration, subscription, Account, and trading journeys.
 
-## Supported transports
+The HTML source is maintained in `v1/`. Regenerate `Prototype.html` and
+`prototype-map.json` with `node v1/build-html.mjs`; regenerate the review index
+with `node scripts/build-review-index.mjs`. Never hand-edit these build outputs
+or `public/`.
 
-The working primary transport is the OpenPencil CLI (`openpencil` 0.17.0),
-which connects to the running app through the discovered MCP socket. The
-Codex stdio bridge is configured as `open_pencil` and must be tested with an
-MCP `initialize` handshake before use. The local compatibility wrapper for the
-HTTP bridge must remain intact. If the integrated MCP client is unavailable,
-use the CLI and record the blocker; do not start a competing server.
+The review agent checks function first, then accessibility, visual consistency,
+interaction recovery, localization, and privacy. Report concrete route and
+screen names. Do not claim prototype connections or Penpot edits that were not
+observed in the live file.
 
-The current shared document is discovered dynamically with:
+## Visual and functional QA
 
-```sh
-openpencil documents list --json
-openpencil tool call list_pages --document-id <discovered-id> --json --args '{}'
-```
+Review rendered screens at 360×800, 390×844, 430×932, and a short viewport with
+the keyboard visible. Check clipping, hierarchy, contrast, native-script
+wrapping, focus visibility, 48 px targets, keyboard-safe scrolling, reduced
+motion, complete route paths, and working recovery states. Run the existing
+functional suites and `./scripts/qa-offline.sh` before committing.
 
-Do not use `openpencil documents save --path` for Cloud backup: v0.17.0
-repoints the active tab to the local snapshot. The guarded
-`scripts/snapshot-live.sh` fails closed until a non-repointing export operation
-is available. Restore a tab showing `AgriConnect-Master` from the desktop share
-room before future edits.
+For Penpot edits, add live visual inspection and supported Penpot lint to the
+HTML regression evidence. If Penpot is disconnected, label this gate blocked;
+an offline snapshot or HTML screenshot is not Penpot verification.
 
-## Review gates
+## Skills and third-party code
 
-Every design change requires: live read, scoped edit, live lint, visual review,
-and a prototype regression run. Offline checks are repeatable with:
+Use the portable, reviewed skill copies in `ai-config/skills/third-party/` and
+`ai-config/THIRD_PARTY_SKILLS.md` for collaborator setup and licenses. Keep
+AgriConnect product/design/QA skills intact; generic skills do not override
+them. Do not run unreviewed remote installation scripts or install unrelated
+packages.
 
-```sh
-./scripts/qa-offline.sh
-```
+## Backups and release
 
-Warnings are triaged, not hidden. Current live warnings are three 20×20 radio
-outlines inside larger language-choice rows; the row is interactive, but the
-indicator itself should be enlarged or padded in a future focused cleanup.
-Informational findings are grouped into layout structure, pixel rounding,
-default vector names, and hardcoded-but-token-matching colors.
-
-## Collaboration and backups
-
-Never edit the live document concurrently with another OpenPencil share-room
-participant. Test synchronization only in a disposable document. Export a
-temporary reviewed snapshot for GitHub, validate it, commit on the current
-topic branch, and push without force. Never commit discovery files, tokens,
-credentials, or temporary backup directories.
-
-## Unverified / blocked
-
-OpenPencil settings expose chat display, agent-step, preview, follow-agent,
-and design-check controls, but not named Design/Review/Vision assignment
-fields. Those assignments remain prompt-level configuration unless the desktop
-UI exposes additional fields. Browser-to-desktop Cloud parity also requires a
-visible browser/desktop session; CLI live synchronization is verified.
+Commit reviewed source and QA evidence on a topic branch. Generated previews
+and exports are backups, not the active design surface. Never commit credentials,
+tokens, private data, or real identity/bank details. Before any push, confirm the
+repository visibility and ensure the intended material is not being made public.

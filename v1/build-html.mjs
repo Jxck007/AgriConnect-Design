@@ -5,6 +5,13 @@ import {catalog,parent} from './catalog.mjs';
 
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const map=JSON.parse(read('prototype-map.json'));
+map.steps??={};map.controls??={};map.screens??={};
+map.steps.location??={title:'Trading area',copy:'Choose an area to see relevant produce and trading partners.',slots:{},fields:[],primary:['Continue','mobile'],back:'preference'};
+map.controls.location??=[
+  {id:'agri-location-back',label:'Action / Back',aim:'preference',option:'',language:''},
+  {id:'agri-location-continue',label:'Continue',aim:'mobile',option:'',language:''}
+];
+map.screens.location??={routeId:'onboarding.location',slug:'04-trading-area'};
 const base=read('Prototype.html');
 const fragments=Object.fromEntries([...base.matchAll(/<section class="screen" data-view="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)].map(m=>[m[1],m[2]]));
 const mascotFiles={
