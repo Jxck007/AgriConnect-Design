@@ -1161,10 +1161,9 @@
         ]
       },
       "history": {
-        "title": "Trade history",
-        "copy": "Find agreed terms, completed deals and previously unlocked contacts.",
-        "dynamic": "history",
-        "nav": true
+        "title": "Trading history",
+        "copy": "",
+        "dynamic": "history"
       },
       "deal-history": {
         "title": "Deal record",
@@ -1178,10 +1177,15 @@
         "nav": false
       },
       "account": {
-        "title": "Account",
-        "copy": "Manage your profile, preferences and trading account.",
+        "title": "Settings",
+        "copy": "",
         "dynamic": "account",
         "nav": true
+      },
+      "trading-preferences": {
+        "title": "Trading preferences",
+        "copy": "",
+        "dynamic": "tradingPreferences"
       },
       "role-switch": {
         "title": "Switch role",
@@ -1197,29 +1201,34 @@
         ]
       },
       "profile": {
-        "title": "Personal information",
-        "copy": "Update the business details you use to trade.",
+        "title": "Profile",
+        "copy": "",
         "dynamic": "profile",
         "fields": [
           [
-            "name",
-            "Trading name",
-            "text"
-          ],
-          [
-            "address",
-            "Business address",
-            "text"
-          ],
-          [
-            "pin",
-            "PIN code",
+            "fullName",
+            "Full name",
             "text"
           ],
           [
             "mobile",
             "Mobile number",
             "tel"
+          ],
+          [
+            "name",
+            "Business name",
+            "text"
+          ],
+          [
+            "address",
+            "Address",
+            "text"
+          ],
+          [
+            "pin",
+            "PIN code",
+            "text"
           ]
         ],
         "primary": [
@@ -1232,8 +1241,8 @@
         ]
       },
       "verification-details": {
-        "title": "Verification & bank details",
-        "copy": "Review the status of your submitted information.",
+        "title": "Verification",
+        "copy": "",
         "dynamic": "verification"
       },
       "notifications": {
@@ -1241,56 +1250,45 @@
         "copy": "Stay up to date on bids, deals and your account.",
         "dynamic": "notifications"
       },
+      "app-preferences": {
+        "title": "App preferences",
+        "copy": "",
+        "dynamic": "appPreferences"
+      },
       "notification-preferences": {
         "title": "Notification preferences",
-        "copy": "Choose which account updates to see in this prototype.",
+        "copy": "",
         "dynamic": "notificationPreferences"
       },
       "language-settings": {
         "title": "Language",
-        "copy": "Choose your preferred app language.",
+        "copy": "",
         "dynamic": "language"
       },
       "privacy-security": {
         "title": "Privacy & security",
-        "copy": "Review the security options currently available for your account.",
+        "copy": "",
         "dynamic": "privacySecurity"
       },
       "legal-information": {
-        "title": "Privacy and terms",
-        "copy": "Approved policy content is not configured in this prototype.",
+        "title": "Legal information",
+        "copy": "",
         "dynamic": "legalInformation"
       },
       "contact-support": {
         "title": "Contact support",
-        "copy": "Support contact details are not configured in this prototype.",
+        "copy": "",
         "dynamic": "contactSupport"
       },
       "about": {
-        "title": "About AgriConnect",
-        "copy": "AgriConnect helps Buyers and Growers discover produce and manage trade conversations.",
+        "title": "About",
+        "copy": "",
         "dynamic": "about"
       },
       "help": {
         "title": "Help & support",
-        "copy": "Find answers to common trading and account questions.",
-        "items": [
-          [
-            "Bids and counter quotes",
-            "Understand offer eligibility and expiry",
-            "@helpBids"
-          ],
-          [
-            "Contact access",
-            "Find out when contacts become available",
-            "@helpContacts"
-          ],
-          [
-            "Membership",
-            "Manage monthly or annual contact access",
-            "@helpSubscription"
-          ]
-        ]
+        "copy": "",
+        "dynamic": "help"
       }
     },
     "parent": {
@@ -1319,14 +1317,17 @@
       "contacts": "deal-accepted",
       "deal-history": "history",
       "subscription": "account",
-      "role-switch": "account",
+      "history": "account",
+      "role-switch": "trading-preferences",
+      "trading-preferences": "account",
       "profile": "account",
       "verification-details": "account",
       "notifications": "@home",
-      "notification-preferences": "account",
-      "language-settings": "account",
+      "app-preferences": "account",
+      "notification-preferences": "app-preferences",
+      "language-settings": "app-preferences",
       "privacy-security": "account",
-      "legal-information": "privacy-security",
+      "legal-information": "about",
       "contact-support": "help",
       "about": "account",
       "help": "account"
@@ -3056,7 +3057,7 @@
       "source": "interactive HTML prototype"
     },
     "history": {
-      "title": "Trade history",
+      "title": "Trading history",
       "source": "interactive HTML prototype"
     },
     "deal-history": {
@@ -3068,7 +3069,11 @@
       "source": "interactive HTML prototype"
     },
     "account": {
-      "title": "Account",
+      "title": "Settings",
+      "source": "interactive HTML prototype"
+    },
+    "trading-preferences": {
+      "title": "Trading preferences",
       "source": "interactive HTML prototype"
     },
     "role-switch": {
@@ -3076,15 +3081,19 @@
       "source": "interactive HTML prototype"
     },
     "profile": {
-      "title": "Personal information",
+      "title": "Profile",
       "source": "interactive HTML prototype"
     },
     "verification-details": {
-      "title": "Verification & bank details",
+      "title": "Verification",
       "source": "interactive HTML prototype"
     },
     "notifications": {
       "title": "Notifications",
+      "source": "interactive HTML prototype"
+    },
+    "app-preferences": {
+      "title": "App preferences",
       "source": "interactive HTML prototype"
     },
     "notification-preferences": {
@@ -3100,7 +3109,7 @@
       "source": "interactive HTML prototype"
     },
     "legal-information": {
-      "title": "Privacy and terms",
+      "title": "Legal information",
       "source": "interactive HTML prototype"
     },
     "contact-support": {
@@ -3108,7 +3117,7 @@
       "source": "interactive HTML prototype"
     },
     "about": {
-      "title": "About AgriConnect",
+      "title": "About",
       "source": "interactive HTML prototype"
     },
     "help": {

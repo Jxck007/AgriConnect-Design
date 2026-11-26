@@ -311,6 +311,7 @@ ${iconSprite}
   }
 
   function activate(control,node) {
+    if(active==='location'&&window.agriSettingsLocationReturn&&(control.label==='Continue'||control.label==='Action / Back')){window.agriOpen?.(control.label==='Continue'?'account-location-done':'account-location-cancel',active);return;}
     if(onboarding?.route(active,control,node))return;
     if (control.language) return chooseLanguage(control.language);
     if (control.option !== '') {
