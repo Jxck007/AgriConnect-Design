@@ -10,17 +10,17 @@ const click=(key,name)=>view(key).getByRole('button',{name,exact:true}).click();
 
 try{
   await page.goto(url);await page.evaluate(()=>window.agriOnboarding('aadhaar'));
-  await click('aadhaar','Choose document');
+  await click('identity','Choose document');
   await page.getByRole('button',{name:'aadhaar-photo.jpg · 1.2 MB'}).click();
   await page.getByRole('button',{name:'Attach file'}).click();await page.waitForTimeout(2000);
-  await click('aadhaar','Continue');await click('bank','Continue');
+  await click('identity','Continue');await click('bank','Continue');
   await click('review','Submit for verification');await page.getByRole('button',{name:'Submit',exact:true}).click();
   await page.waitForTimeout(5000);assert.equal(await view('correction').isVisible(),true);
-  await click('correction','Replace document');assert.equal(await view('aadhaar').isVisible(),true);
-  await click('aadhaar','Replace document');
+  await click('correction','Replace document');assert.equal(await view('identity').isVisible(),true);
+  await click('identity','Replace document');
   await page.getByRole('button',{name:'aadhaar-front.pdf · 248 KB'}).click();
   await page.getByRole('button',{name:'Attach file'}).click();await page.waitForTimeout(2000);
-  await click('aadhaar','Continue');assert.equal(await view('review').isVisible(),true);
+  await click('identity','Continue');assert.equal(await view('review').isVisible(),true);
   assert.match(await view('review').innerText(),/aadhaar-front.pdf/);
   console.log('PASS unreadable-document correction and replacement recovery');
 }finally{await browser.close();}

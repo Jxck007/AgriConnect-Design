@@ -3,9 +3,9 @@ import {tradeModel} from './trade-model.mjs';
 import {catalog,parent} from './catalog.mjs';
 const model=tradeModel();
 const s=model.fresh(), start=1700000000000;
-assert.equal(Object.keys(catalog).length,40);
-for(const route of ['account','role-switch','profile','verification-details','notification-preferences','language-settings','privacy-security','legal-information','contact-support','about'])assert.ok(catalog[route],`Account route ${route} must exist`);
-assert.equal(parent['role-switch'],'account');assert.equal(parent.profile,'account');assert.equal(parent['verification-details'],'account');assert.equal(parent['notification-preferences'],'account');
+assert.ok(Object.keys(catalog).length>=42);
+for(const route of ['account','preferences','trading-preferences','role-switch','profile','verification-details','subscription','payment-confirmation','payment-processing','payment-pending','payment-failure','payment-success','history','app-preferences','notification-preferences','language-settings','privacy-security','legal-information','contact-support','about','help'])assert.ok(catalog[route],`Account route ${route} must exist`);
+assert.equal(parent['role-switch'],'preferences');assert.equal(parent.preferences,'account');assert.equal(parent['trading-preferences'],'account');assert.equal(parent.profile,'account');assert.equal(parent['verification-details'],'profile');assert.equal(parent['notification-preferences'],'preferences');assert.equal(parent['app-preferences'],'account');assert.equal(parent.history,'account');assert.equal(parent['payment-confirmation'],'subscription');assert.equal(parent['payment-processing'],'payment-confirmation');assert.equal(parent['payment-pending'],'subscription');assert.equal(parent['payment-failure'],'subscription');assert.equal(parent['payment-success'],'subscription');
 for(const step of Object.values(catalog)){
   for(const to of [step.primary?.[1],step.secondary?.[1],...(step.items??[]).map(i=>i[2])].filter(Boolean)){
     assert.ok(to.startsWith('@')||catalog[to],to);

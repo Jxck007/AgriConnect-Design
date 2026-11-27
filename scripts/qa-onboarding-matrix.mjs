@@ -2,9 +2,9 @@ import {pathToFileURL} from 'node:url';
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 
 const {chromium}=await import(process.env.AGRI_PLAYWRIGHT||'playwright');
-const url=process.env.AGRI_PROTOTYPE_URL||pathToFileURL(new URL('../candidates/product-refinement/Prototype.html',import.meta.url).pathname).href;
+const url=process.env.AGRI_PROTOTYPE_URL||pathToFileURL(new URL('../candidates/release-review/Prototype.html',import.meta.url).pathname).href;
 const map=JSON.parse(readFileSync(new URL('../prototype-map.json',import.meta.url)));
-const keys=[...new Set(['welcome','language','preference','introduction','location',...Object.keys(map.steps)])];
+const keys=[...new Set(['welcome','language','preference',...Object.keys(map.steps)])];
 const folder=process.env.AGRI_SCREENSHOTS||'/tmp/agri-screen-matrix';mkdirSync(folder,{recursive:true});
 const browser=await chromium.launch({headless:true,executablePath:process.env.AGRI_CHROMIUM||undefined,chromiumSandbox:true});
 const results=[];

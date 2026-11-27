@@ -1,6 +1,6 @@
 [
   {
-    "test": "Tavi assets load in six onboarding contexts; role choice updates illustration, guidance, selection and persists",
+    "test": "TAVI assets load in welcome/status contexts and each role selection; role choice and persistence work",
     "pass": true
   },
   {
@@ -8,7 +8,7 @@
     "pass": true
   },
   {
-    "test": "12 onboarding screens at 360×800, 390×844 and 430×932; no horizontal overflow, unnamed controls or targets under 48px",
+    "test": "13 onboarding screens at 360×800, 390×844 and 430×932; no horizontal overflow, unnamed controls or targets under 48px",
     "pass": true
   },
   {
