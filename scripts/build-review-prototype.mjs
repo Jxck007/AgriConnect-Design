@@ -12,7 +12,8 @@ const fragments=Object.fromEntries([...html.matchAll(/<section class="screen" da
 const views=Object.fromEntries(Object.keys(fragments).map(key=>[key,map.screens?.[key]?.id??key]));
 if(!map.controls||!map.app?.photos?.length)throw new Error('Prototype map is missing onboarding controls or embedded produce photos.');
 const mascot=Object.fromEntries(['membership','contact-unlocked'].map(name=>{const file=fileURLToPath(new URL(`../assets/mascot/tavi/tavi-${name}.webp`,import.meta.url));return [name,'data:image/webp;base64,'+readFileSync(file).toString('base64')];}));
-map.app={...map.app,catalog,parent,mascot};
+const paymentMascots=Object.fromEntries(Object.entries({'tavi-payment-processing.png':'assets/tavi-payment-processing.png','tavi-payment-pending.png':'assets/tavi-payment-pending.png','tavi-payment-failure.png':'assets/tavi-payment-failure.png','tavi-payment-success.png':'assets/tavi-payment-success.png'}).map(([name,path])=>[name,'data:image/png;base64,'+readFileSync(fileURLToPath(new URL('../'+path,import.meta.url))).toString('base64')]));
+map.app={...map.app,catalog,parent,mascot,mascots:paymentMascots};
 const output=applicationHtml(views,fragments,map);
 writeFileSync(target,output);
 console.log(`Built interactive prototype from v1 source at ${target}; ${Object.keys(fragments).length} editable reference screens and ${Object.keys(catalog).length} interactive routes.`);

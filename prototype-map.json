@@ -1171,9 +1171,67 @@
         "dynamic": "dealHistory"
       },
       "subscription": {
-        "title": "Subscription",
-        "copy": "Monthly and annual membership is shared across Buyer and Grower modes.",
+        "title": "Membership",
+        "copy": "",
         "dynamic": "subscription",
+        "nav": false
+      },
+      "payment-confirmation": {
+        "title": "Confirm membership",
+        "copy": "Review your membership before continuing.",
+        "dynamic": "paymentConfirmation",
+        "primary": [
+          "Continue to simulated payment",
+          "@startSubscriptionPayment"
+        ],
+        "secondary": [
+          "Change plan",
+          "@back"
+        ],
+        "nav": false
+      },
+      "payment-processing": {
+        "title": "Payment processing",
+        "copy": "Your simulated payment is being checked.",
+        "dynamic": "paymentProcessing",
+        "nav": false
+      },
+      "payment-pending": {
+        "title": "Payment pending",
+        "copy": "Check the status before trying again.",
+        "dynamic": "paymentPending",
+        "primary": [
+          "Check payment status",
+          "@checkSubscriptionPayment"
+        ],
+        "secondary": [
+          "View membership",
+          "subscription"
+        ],
+        "nav": false
+      },
+      "payment-failure": {
+        "title": "Payment not completed",
+        "copy": "Your membership has not changed.",
+        "dynamic": "paymentFailure",
+        "primary": [
+          "Retry payment",
+          "@retrySubscriptionPayment"
+        ],
+        "secondary": [
+          "Return to membership",
+          "subscription"
+        ],
+        "nav": false
+      },
+      "payment-success": {
+        "title": "Payment complete",
+        "copy": "Your AgriConnect membership is active.",
+        "dynamic": "paymentSuccess",
+        "primary": [
+          "View membership",
+          "@paymentContinue"
+        ],
         "nav": false
       },
       "account": {
@@ -1317,6 +1375,11 @@
       "contacts": "deal-accepted",
       "deal-history": "history",
       "subscription": "account",
+      "payment-confirmation": "subscription",
+      "payment-processing": "payment-confirmation",
+      "payment-pending": "subscription",
+      "payment-failure": "subscription",
+      "payment-success": "subscription",
       "history": "account",
       "role-switch": "trading-preferences",
       "trading-preferences": "account",
@@ -3065,7 +3128,27 @@
       "source": "interactive HTML prototype"
     },
     "subscription": {
-      "title": "Subscription",
+      "title": "Membership",
+      "source": "interactive HTML prototype"
+    },
+    "payment-confirmation": {
+      "title": "Confirm membership",
+      "source": "interactive HTML prototype"
+    },
+    "payment-processing": {
+      "title": "Payment processing",
+      "source": "interactive HTML prototype"
+    },
+    "payment-pending": {
+      "title": "Payment pending",
+      "source": "interactive HTML prototype"
+    },
+    "payment-failure": {
+      "title": "Payment not completed",
+      "source": "interactive HTML prototype"
+    },
+    "payment-success": {
+      "title": "Payment complete",
       "source": "interactive HTML prototype"
     },
     "account": {

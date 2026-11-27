@@ -7,7 +7,12 @@ export const trade={
  'deal-history':{title:'Deal record',copy:'Agreed terms and connection details.',dynamic:'dealHistory'}
 };
 export const monetization={
- subscription:{title:'Subscription',copy:'Monthly and annual membership is shared across Buyer and Grower modes.',dynamic:'subscription',nav:false}
+ subscription:{title:'Membership',copy:'',dynamic:'subscription',nav:false},
+ 'payment-confirmation':{title:'Confirm membership',copy:'Review your membership before continuing.',dynamic:'paymentConfirmation',primary:['Continue to simulated payment','@startSubscriptionPayment'],secondary:['Change plan','@back'],nav:false},
+ 'payment-processing':{title:'Payment processing',copy:'Your simulated payment is being checked.',dynamic:'paymentProcessing',nav:false},
+ 'payment-pending':{title:'Payment pending',copy:'Check the status before trying again.',dynamic:'paymentPending',primary:['Check payment status','@checkSubscriptionPayment'],secondary:['View membership','subscription'],nav:false},
+ 'payment-failure':{title:'Payment not completed',copy:'Your membership has not changed.',dynamic:'paymentFailure',primary:['Retry payment','@retrySubscriptionPayment'],secondary:['Return to membership','subscription'],nav:false},
+ 'payment-success':{title:'Payment complete',copy:'Your AgriConnect membership is active.',dynamic:'paymentSuccess',primary:['View membership','@paymentContinue'],nav:false}
 };
 export const account={
  account:{title:'Settings',copy:'',dynamic:'account',nav:true},

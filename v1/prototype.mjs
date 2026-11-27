@@ -12,6 +12,10 @@ const guide=taviRasterArt['onboarding-guide'];
 const iconSprite=readFileSync(new URL('../assets/icons/lucide-sprite.svg',import.meta.url),'utf8');
 
 export function assemblePrototype(views, controls, fragments, map=null) {
+  const runtimeTaviArt={...taviArt};
+  for(const [key,file] of Object.entries({'payment-processing':'tavi-payment-processing.png','payment-pending':'tavi-payment-pending.png','payment-failure':'tavi-payment-failure.png','payment-success':'tavi-payment-success.png'})){
+    if(map?.app?.mascots?.[file])runtimeTaviArt[key]=map.app.mascots[file];
+  }
   const labels = {
     welcome:'Welcome', language:'Language selection', preference:'Trading preference',
     'preference-1':'Trading preference', 'preference-2':'Trading preference',
@@ -366,7 +370,7 @@ ${iconSprite}
       node.dataset.agriBound='true';
     }
   }
-  const taviArt=${JSON.stringify(taviArt)};
+  const taviArt=${JSON.stringify(runtimeTaviArt)};
   window.agriTaviAssets=taviArt;
   const illustrations={'1675660942:182':['welcome','tavi-welcome'],'1675660942:231':['language','tavi-language'],'1675660942:294':['buyer','tavi-preference'],'1675660942:361':['grower','tavi-preference'],'1675660942:427':['both','tavi-preference'],'989915087:388':['verification-pending','tavi-status'],'989915087:478':['verification-approved','tavi-status'],'989915087:433':['recovery','tavi-status']};
   for (const [id,[asset,kind]] of Object.entries(illustrations)) {
