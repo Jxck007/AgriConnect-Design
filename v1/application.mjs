@@ -263,6 +263,12 @@ export function mountApplication(map, model, semanticRouteId) {
     }
     if(key==='subscription'){
       const state=membershipState(),p=group(membershipCard(false));
+      const lastPayment=s.membershipEvents.at(-1);
+      const paymentStatus=lastPayment?.status??'No payment yet';
+      const paymentDetail=lastPayment?paymentStatus+' · '+when(lastPayment.at):'No membership payment has been made on this account.';
+      const paymentIndicator=make('span','Last payment · '+paymentStatus,'membership-last-payment');
+      paymentIndicator.tabIndex=0;paymentIndicator.title=paymentDetail;paymentIndicator.setAttribute('aria-label',paymentDetail);
+      p.append(paymentIndicator);
       if(state==='free'||state==='expired'){
         p.append(make('h2',state==='expired'?'Renew membership':'Choose a membership'));
         p.append(note(s.free?'One free contact unlock is included per account. Membership is shared across Buyer and Grower.':'Your free contact unlock has been used. Choose a membership to unlock additional contacts.'));
@@ -274,8 +280,7 @@ export function mountApplication(map, model, semanticRouteId) {
           const marker=make('span',s.selectedPlan===plan?'Selected':'Select','trade-plan-marker');option.append(copy,marker);options.append(option);
         }
         p.append(options,note('Payment is simulated in this prototype. No amount is charged.'));
-        const art=paymentArt('membership','TAVI presents the AgriConnect membership');if(art)p.append(art);
-        p.append(button('Review membership','payment-confirmation','trade-primary'));
+        // The plan picker keeps its primary action in the fixed sheet footer.
       }else if(state==='pending'){
         p.append(make('h2','Payment status pending'),note('Check the latest status before starting another payment.'),button('Check payment status','payment-pending','trade-primary'));
         const art=paymentArt('payment-pending','TAVI checks payment status');if(art)p.append(art);
@@ -284,9 +289,6 @@ export function mountApplication(map, model, semanticRouteId) {
         if(state==='active')p.append(row('Selected plan',s.plan+' membership',''),row('Access through',new Date(s.planEnds).toLocaleDateString('en-IN'),'',''));
         if(state==='expired')p.append(make('p','Membership expired. Existing unlocked contacts remain available.','trade-note'),button('Renew membership','subscription','trade-primary'));
       }
-      p.append(make('h2','Membership activity'));
-      if(s.membershipEvents.length)p.append(...s.membershipEvents.slice().reverse().map(event=>row(event.plan+' membership',when(event.at)+' · '+event.status,'')));
-      else p.append(note('No membership payment activity yet.'));
       return p;
     }
     if(key==='paymentConfirmation')return group(row('Selected plan',s.selectedPlan+' membership',''),row('Price','To be confirmed',''),row('Shared account','Buyer and Grower',''),note('Review your selected billing period. Prices and renewal terms are not configured.'),note('Payment is simulated. AgriConnect does not collect produce payments.'));
@@ -378,6 +380,10 @@ export function mountApplication(map, model, semanticRouteId) {
   }
   function render(){
     const spec=map.catalog[current];if(!spec)return;
+    const isMonetization=current==='subscription'||paymentRoutes.has(current);
+    shell.classList.toggle('is-monetization',isMonetization);
+    if(isMonetization){shell.setAttribute('role','dialog');shell.setAttribute('aria-modal','true');shell.setAttribute('aria-label',spec.title+' dialog');}
+    else{shell.removeAttribute('role');shell.removeAttribute('aria-modal');shell.removeAttribute('aria-label');shell.setAttribute('aria-label','Trading workspace');}
     host.setAttribute('data-route-id',semanticRouteId(current));
     const market= current==='lot-details';
     const heading=market?l().name:spec.title;
@@ -391,6 +397,7 @@ export function mountApplication(map, model, semanticRouteId) {
     nav.hidden=settingsChild;
     if(current==='account'){header.hidden=true;header.replaceChildren();}
     else{header.hidden=false;if(settingsChild){const title=make('strong',heading,'trade-settings-header-title');header.replaceChildren(...(current==='payment-processing'?[title]:[back,title]));}else header.replaceChildren(back,make('span','','trade-header-spacer'),alerts);}
+    if(isMonetization){const grabber=make('span','','monetization-grabber');grabber.setAttribute('aria-hidden','true');header.prepend(grabber);}
     host.replaceChildren(make('h1',heading),...(sub?[make('p',sub,'trade-intro')]:[]));
     if(s.notice){const status=make('p',s.notice,'trade-success');status.setAttribute('role','status');host.append(status);s.notice='';save();}
     if(spec.photo!==undefined&&current!=='listing-detail')host.append(img(l().photo));
@@ -406,7 +413,12 @@ export function mountApplication(map, model, semanticRouteId) {
     if(spec.dynamic)host.append(dynamic(spec.dynamic));
     const err=make('p','','trade-error');err.hidden=true;err.setAttribute('role','alert');host.append(err);
     const footer=shell.querySelector('.trade-actions');
-    footer.replaceChildren(...[spec.primary,spec.secondary].filter(Boolean).map(([label,to],j)=>{
+    let footerActions=[spec.primary,spec.secondary].filter(Boolean);
+    if(current==='subscription'){
+      const state=membershipState();
+      footerActions=state==='free'||state==='expired'?[[state==='expired'?'Review renewal':'Review membership','payment-confirmation']]:state==='pending'?[['Check payment status','payment-pending']]:[];
+    }
+    footer.replaceChildren(...footerActions.map(([label,to],j)=>{
       let copy=label;if(current==='role-switch'&&to==='@confirmRole')copy=s.pendingRole===s.role?'Continue as '+s.role:'Switch to '+s.pendingRole;if(current==='profile'&&to==='@saveProfile'&&s.profileSaving)copy='Saving…';if(current==='payment-success'&&to==='@paymentContinue'&&returnAfterUnlock)copy='Continue to unlock contact';
       const action=button(copy,to,j?'trade-secondary':'trade-primary');if(current==='profile'&&s.profileSaving&&to==='@saveProfile'){action.disabled=true;action.setAttribute('aria-busy','true');}return action;
     }));
