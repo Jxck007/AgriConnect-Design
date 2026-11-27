@@ -1150,10 +1150,15 @@
         "dynamic": "account",
         "nav": true
       },
-      "trading-preferences": {
-        "title": "Trading preferences",
+      "preferences": {
+        "title": "Preferences",
         "copy": "",
-        "dynamic": "tradingPreferences"
+        "dynamic": "preferences"
+      },
+      "trading-preferences": {
+        "title": "Preferences",
+        "copy": "",
+        "dynamic": "preferences"
       },
       "role-switch": {
         "title": "Switch role",
@@ -1209,7 +1214,7 @@
         ]
       },
       "verification-details": {
-        "title": "Verification",
+        "title": "Profile",
         "copy": "",
         "dynamic": "verification"
       },
@@ -1219,14 +1224,14 @@
         "dynamic": "notifications"
       },
       "app-preferences": {
-        "title": "App preferences",
+        "title": "Preferences",
         "copy": "",
-        "dynamic": "appPreferences"
+        "dynamic": "preferences"
       },
       "notification-preferences": {
-        "title": "Notification preferences",
+        "title": "Preferences",
         "copy": "",
-        "dynamic": "notificationPreferences"
+        "dynamic": "preferences"
       },
       "language-settings": {
         "title": "Language",
@@ -1291,14 +1296,15 @@
       "payment-failure": "subscription",
       "payment-success": "subscription",
       "history": "account",
-      "role-switch": "trading-preferences",
+      "role-switch": "preferences",
+      "preferences": "account",
       "trading-preferences": "account",
       "profile": "account",
-      "verification-details": "account",
+      "verification-details": "profile",
       "notifications": "@home",
       "app-preferences": "account",
-      "notification-preferences": "app-preferences",
-      "language-settings": "app-preferences",
+      "notification-preferences": "preferences",
+      "language-settings": "preferences",
       "privacy-security": "account",
       "legal-information": "about",
       "contact-support": "help",
@@ -2113,191 +2119,195 @@
   "prototypeRoutes": {
     "buyer-home": {
       "title": "Buyer home",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "market": {
       "title": "Find produce",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "search": {
       "title": "Search and filters",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "lot-details": {
       "title": "Alphonso mangoes",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "competition": {
       "title": "Competing bids",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "place-bid": {
       "title": "Place your bid",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "bid-review": {
       "title": "Review your bid",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "active-bids": {
       "title": "Active bids",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "bid-detail": {
       "title": "Bid details",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "bid-edit": {
       "title": "Edit bid",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "grower-home": {
       "title": "Grower home",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "inventory": {
       "title": "Your inventory",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "listing-create": {
       "title": "Create a listing",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "listing-media": {
       "title": "Photo and quality",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "listing-review": {
       "title": "Review your listing",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "listing-detail": {
       "title": "Listing details",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "listing-edit": {
       "title": "Update listing",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "incoming": {
       "title": "Incoming bids",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "grower-bid": {
       "title": "Review incoming bid",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "counter": {
       "title": "Send a counter quote",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "counter-review": {
       "title": "Review counter quote",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "acceptance": {
       "title": "Confirm acceptance",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "deal-accepted": {
       "title": "Deal accepted",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "contact-pending": {
       "title": "Contact unlock pending",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "contacts": {
       "title": "Contacts unlocked",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "history": {
       "title": "Trading history",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "deal-history": {
       "title": "Deal record",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "subscription": {
       "title": "Membership",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "payment-confirmation": {
       "title": "Confirm membership",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "payment-processing": {
       "title": "Payment processing",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "payment-pending": {
       "title": "Payment pending",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "payment-failure": {
       "title": "Payment not completed",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "payment-success": {
       "title": "Payment complete",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "account": {
       "title": "Settings",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
+    },
+    "preferences": {
+      "title": "Preferences",
+      "source": "prototype"
     },
     "trading-preferences": {
-      "title": "Trading preferences",
-      "source": "interactive HTML prototype"
+      "title": "Preferences",
+      "source": "prototype"
     },
     "role-switch": {
       "title": "Switch role",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "profile": {
       "title": "Profile",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "verification-details": {
-      "title": "Verification",
-      "source": "interactive HTML prototype"
+      "title": "Profile",
+      "source": "prototype"
     },
     "notifications": {
       "title": "Notifications",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "app-preferences": {
-      "title": "App preferences",
-      "source": "interactive HTML prototype"
+      "title": "Preferences",
+      "source": "prototype"
     },
     "notification-preferences": {
-      "title": "Notification preferences",
-      "source": "interactive HTML prototype"
+      "title": "Preferences",
+      "source": "prototype"
     },
     "language-settings": {
       "title": "Language",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "privacy-security": {
       "title": "Privacy & security",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "legal-information": {
       "title": "Legal information",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "contact-support": {
       "title": "Contact support",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "about": {
       "title": "About",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     },
     "help": {
       "title": "Help & support",
-      "source": "interactive HTML prototype"
+      "source": "prototype"
     }
   }
 }

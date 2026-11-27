@@ -10,7 +10,7 @@ export const parent={
  incoming:'grower-home','grower-bid':'incoming',counter:'@bidBack','counter-review':'counter',
  acceptance:'@bidBack','deal-accepted':'history','contact-pending':'deal-accepted',contacts:'deal-accepted','deal-history':'history',
  subscription:'account','payment-confirmation':'subscription','payment-processing':'payment-confirmation','payment-pending':'subscription','payment-failure':'subscription','payment-success':'subscription',history:'account',
- 'role-switch':'trading-preferences','trading-preferences':'account',profile:'account','verification-details':'account',notifications:'@home','app-preferences':'account','notification-preferences':'app-preferences','language-settings':'app-preferences','privacy-security':'account','legal-information':'about','contact-support':'help',about:'account',help:'account'
+ 'role-switch':'preferences',preferences:'account','trading-preferences':'account',profile:'account','verification-details':'profile',notifications:'@home','app-preferences':'account','notification-preferences':'preferences','language-settings':'preferences','privacy-security':'account','legal-information':'about','contact-support':'help',about:'account',help:'account'
 };
 export const samples={
  market:[['Alphonso mangoes','Ratnagiri · 500 kg available','₹55/kg'],['Nashik tomatoes','Nashik · 800 kg available','₹22/kg']],

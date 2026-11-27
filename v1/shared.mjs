@@ -16,13 +16,14 @@ export const monetization={
 };
 export const account={
  account:{title:'Settings',copy:'',dynamic:'account',nav:true},
- 'trading-preferences':{title:'Trading preferences',copy:'',dynamic:'tradingPreferences'},
+ preferences:{title:'Preferences',copy:'',dynamic:'preferences'},
+ 'trading-preferences':{title:'Preferences',copy:'',dynamic:'preferences'},
  'role-switch':{title:'Switch role',copy:'Your Buyer and Grower activity stays with this account.',dynamic:'roleSwitch',primary:['Switch role','@confirmRole'],secondary:['Cancel','@back']},
  profile:{title:'Profile',copy:'',dynamic:'profile',fields:[['fullName','Full name','text'],['mobile','Mobile number','tel'],['name','Business name','text'],['address','Address','text'],['pin','PIN code','text']],primary:['Save changes','@saveProfile'],secondary:['Cancel','@cancelProfile']},
- 'verification-details':{title:'Verification',copy:'',dynamic:'verification'},
+ 'verification-details':{title:'Profile',copy:'',dynamic:'verification'},
  notifications:{title:'Notifications',copy:'Stay up to date on bids, deals and your account.',dynamic:'notifications'},
- 'app-preferences':{title:'App preferences',copy:'',dynamic:'appPreferences'},
- 'notification-preferences':{title:'Notification preferences',copy:'',dynamic:'notificationPreferences'},
+ 'app-preferences':{title:'Preferences',copy:'',dynamic:'preferences'},
+ 'notification-preferences':{title:'Preferences',copy:'',dynamic:'preferences'},
  'language-settings':{title:'Language',copy:'',dynamic:'language'},
  'privacy-security':{title:'Privacy & security',copy:'',dynamic:'privacySecurity'},
  'legal-information':{title:'Legal information',copy:'',dynamic:'legalInformation'},

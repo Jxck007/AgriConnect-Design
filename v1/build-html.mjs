@@ -62,7 +62,7 @@ const mascotFiles={
 };
 const mascotAssets=Object.keys(mascotFiles);
 map.app={catalog,parent,photos:map.app?.photos??[],mascotAssets};
-map.prototypeRoutes=Object.fromEntries(Object.entries(catalog).map(([key,spec])=>[key,{title:spec.title,source:'interactive HTML prototype'}]));
+map.prototypeRoutes=Object.fromEntries(Object.entries(catalog).map(([key,spec])=>[key,{title:spec.title,source:'prototype'}]));
 for(const stale of ['subscription','plans','wallet','recharge','payu','payment-status'])delete map.screens?.[stale];
 const runtimeMap={...map};delete runtimeMap.sourceOnboarding;
 runtimeMap.app.mascots=Object.fromEntries(Object.entries(mascotFiles).map(([name,path])=>[

@@ -72,7 +72,7 @@ export function mountApplication(map, model, semanticRouteId) {
   const index=()=>s.role==='Grower'?'inventory':'market';
   const bids=()=>s.role==='Grower'?'incoming':'active-bids';
   let current=s.route, selectedLot=s.selectedLot??'M01', selected=s.selected??'', draft=s.draft??{}, returnAfterUnlock=s.returnAfterUnlock??'', counterRate=s.counterRate??0, growing=reviewGrowerEmpty, nextAfterAuth='', marketReview=false, profileSaveTimer=0;
-  const accountRoutes=new Set(['account','role-switch','trading-preferences','profile','verification-details','subscription','history','app-preferences','language-settings','notification-preferences','privacy-security','legal-information','contact-support','about','help']);
+  const accountRoutes=new Set(['account','role-switch','preferences','trading-preferences','profile','verification-details','subscription','history','app-preferences','language-settings','notification-preferences','privacy-security','legal-information','contact-support','about','help']);
   const paymentRoutes=new Set(['payment-confirmation','payment-processing','payment-pending','payment-failure','payment-success']);
   const l=()=>model.lot(s,selectedLot)??s.lots[0];
   const b=()=>model.get(s,selected);
@@ -169,6 +169,15 @@ export function mountApplication(map, model, semanticRouteId) {
     if(id==='pan'&&values.pan?.pan)return 'Submitted';
     if(id==='bank'&&values.bank?.account)return 'Submitted';
     return 'Not submitted';
+  };
+  const profileVerification=()=>{
+    const issues=s.verificationIssues??{},vals=onboardingRecord.values??{};
+    const pan=String(vals.pan?.pan??''),aadhaar=String(vals.aadhaar?.aadhaar??''),bank=String(vals.bank?.account??'');
+    const rows=[['pan','PAN',pan?pan.slice(0,2)+'•••••'+pan.slice(-1):'•••• ••••','pan'],['aadhaar','Aadhaar',aadhaar?'•••• •••• '+aadhaar.replace(/\D/g,'').slice(-4):'•••• ••••','aadhaar'],['bank','Bank details',bank?'Account ending •••• '+bank.slice(-4):'Account number not added','bank']];
+    const p=settingsSection('Verification',row('Overall status','Identity and bank checks',verificationSummary()));
+    for(const [id,label,masked,target] of rows){const issue=issues[id],rawState=documentState(id),state=rawState==='Submitted'?'Verification pending':rawState;p.append(row(label,masked,state));if(issue||state==='Action required'){p.append(make('p',issue?.reason??'Please update this information and submit it again.','trade-note'),button(id==='aadhaar'?'Replace Aadhaar document':id==='bank'?'Update bank details':'Correct PAN details',()=>window.agriOnboarding(target)));}else if(state==='Not submitted')p.append(button(id==='aadhaar'?'Add Aadhaar document':id==='bank'?'Add bank details':'Add PAN details',()=>window.agriOnboarding(target)));}
+    p.append(make('p','Sensitive numbers are masked in this profile.','trade-note'));
+    return p;
   };
   const membershipLabel=state=>({free:'Free account',active:'Active '+(s.plan==='Annual'?'annual':'monthly')+' membership',expired:'Membership expired',pending:'Payment pending'})[state];
   const membershipCard=(withAction=true)=>{
@@ -302,27 +311,35 @@ export function mountApplication(map, model, semanticRouteId) {
       const profile=button('', 'profile','account-profile-summary');profile.setAttribute('aria-label','Profile: '+displayName);
       const avatar=make('span',initials,'account-avatar'),identity=make('span',null,'account-profile-copy');identity.append(make('strong',displayName),make('small',details.mobile?'+'+'91 ••••• •'+String(details.mobile).replace(/\D/g,'').slice(-4):'Mobile number not added'));
       const edit=make('span',null,'account-edit-chevron');edit.append(icon('arrow-right'));profile.append(avatar,identity,edit);
-      const terms=[['Trading preferences','sliders','trading-preferences'],['Subscription','credit-card','subscription'],['Trading history','history','history'],['Verification','shield-check','verification-details'],['App preferences','globe','app-preferences'],['Privacy & security','lock-keyhole','privacy-security'],['Help & support','help-circle','help'],['About','info','about']];
+      const terms=[['Preferences','sliders','preferences'],['Subscription','credit-card','subscription'],['Trading history','history','history'],['Privacy & security','lock-keyhole','privacy-security'],['Help & support','help-circle','help'],['About','info','about']];
       const grouped=make('section',null,'account-settings-group');for(const [title,symbol,target] of terms)grouped.append(settingRow(title,'',symbol,target));
       const signout=settingRow('Sign out','','log-out','@logout');signout.classList.add('account-signout-row');
       const search=make('div',null,'account-search');search.append(icon('search'));const input=document.createElement('input');input.type='search';input.placeholder='Search settings';input.setAttribute('aria-label','Search settings');input.value=s.settingsSearch??'';input.addEventListener('input',()=>{s.settingsSearch=input.value;save();clear.hidden=!input.value;renderSettingsResults();});search.append(input);const clear=button('','@clearSettingsSearch','account-search-clear');clear.setAttribute('aria-label','Clear search');clear.textContent='×';clear.hidden=!(s.settingsSearch??'');search.append(clear);
       const page=group(profile,search);const results=make('div',null,'account-search-results');results.dataset.settingsResults='';page.append(results,group(grouped),signout);
       const renderSettingsResults=()=>{const q=(s.settingsSearch??'').trim().toLowerCase();results.replaceChildren();grouped.hidden=!!q;signout.hidden=!!q;if(!q)return;
-        const entries=[['Profile','profile','profile personal name mobile business address'],['Trading preferences','trading-preferences','trading buyer grower farmer produce location விவசாயி किसान'],['Subscription','subscription','subscription payment monthly annual'],['Trading history','history','history trade buying selling'],['Verification','verification-details','verification pan aadhaar bank'],['App preferences','app-preferences','settings language tamil தமிழ் hindi हिंदी notifications மொழி भाषा'],['Privacy & security','privacy-security','privacy security otp'],['Help & support','help','help support faq'],['About','about','about terms privacy policy'],['Sign out','@logout','logout sign out log out']];
+        const entries=[['Profile','profile','profile personal name mobile business address verification pan aadhaar bank'],['Preferences','preferences','settings language tamil தமிழ் hindi हिंदी notifications produce product preferences trading location buyer grower விவசாயி किसान'],['Subscription','subscription','subscription payment monthly annual'],['Trading history','history','history trade buying selling'],['Privacy & security','privacy-security','privacy security otp'],['Help & support','help','help support faq'],['About','about','about terms privacy policy'],['Sign out','@logout','logout sign out log out']];
         const matches=entries.filter(([, ,terms])=>terms.toLowerCase().includes(q));if(matches.length)for(const [label,target] of matches)results.append(settingRow(label,'','arrow-right',target));else results.append(make('p','No settings found. Try another search.','trade-note'));};
       renderSettingsResults();page.classList.add('account-hub');return page;
     }
-    if(key==='tradingPreferences'){
-      const place=refreshOnboardingRecord().location||'Add a trading area',selected=s.producePreferences??[];
-      const p=group(row('Current role','',s.role),button('Switch role','role-switch','trade-secondary'),row('Produce preferences',selected.length?selected.join(', '):'Choose produce','',()=>{
+    if(key==='preferences'){
+      const locationRecord=refreshOnboardingRecord(),place=locationRecord.values?.['location-settings']?.location||locationRecord.location||locationRecord.values?.business?.location||'Add a trading area',selected=s.producePreferences??[];
+      const produceRow=row('Produce preferences',selected.length?selected.join(', '):'Choose produce','',()=>{
         const items=['Mangoes','Tomatoes','Onions','Rice','Coconut'];const controls=items.map(name=>{const input=document.createElement('input');input.type='checkbox';input.checked=selected.includes(name);input.value=name;input.setAttribute('aria-label',name);const label=make('label',name);label.append(input);return {input,label};});
-        modal.querySelector('h2').textContent='Produce preferences';const options=make('div',null,'settings-produce-options');options.replaceChildren(...controls.map(c=>c.label));modal.querySelector('.sheet-body').replaceChildren(options);modal.querySelector('.sheet-actions').replaceChildren(button('Save preferences',()=>{s.producePreferences=controls.filter(c=>c.input.checked).map(c=>c.input.value);save();modal.close();render();},'trade-primary'),button('Cancel',()=>modal.close()));modal.showModal();
-      }),row('Trading location',place,'',()=>{window.agriSettingsLocationReturn=true;window.agriOnboarding('location');}));return p;
+        modal.querySelector('h2').textContent='Produce preferences';const options=make('div',null,'settings-produce-options');options.replaceChildren(...controls.map(c=>c.label));modal.querySelector('.sheet-body').replaceChildren(options);modal.querySelector('.sheet-actions').replaceChildren(button('Save preferences',()=>{s.producePreferences=controls.filter(c=>c.input.checked).map(c=>c.input.value);save();modal.close();render();host.querySelector('[aria-label^="Produce preferences"]')?.focus();},'trade-primary'),button('Cancel',()=>modal.close()));modal.showModal();
+      });
+      const languageRow=row('Language',s.language,'',()=>{
+        const labels=['English','தமிழ்','हिन्दी'];
+        const choices=labels.map(label=>{const choice=button(label,()=>{s.language=label;save();modal.close();s.notice='Language updated.';render();host.querySelector('[aria-label^="Language"]')?.focus();},'account-language-choice');choice.setAttribute('role','radio');choice.setAttribute('aria-checked',String(s.language===label));choice.tabIndex=s.language===label?0:-1;choice.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();const i=labels.indexOf(label),next=event.key==='Home'?labels[0]:event.key==='End'?labels.at(-1):labels[(i+(event.key==='ArrowRight'?1:labels.length-1))%labels.length];s.language=next;save();choices.forEach((c,j)=>{c.setAttribute('aria-checked',String(labels[j]===next));c.tabIndex=labels[j]===next?0:-1;});choices[labels.indexOf(next)].focus();});return choice;});
+        modal.querySelector('h2').textContent='Language';const choicesGroup=make('div',null,'account-language-options');choicesGroup.setAttribute('role','radiogroup');choicesGroup.setAttribute('aria-label','Preferred language');choicesGroup.append(...choices);modal.querySelector('.sheet-body').replaceChildren(make('p','Choose your preferred language.','trade-note'),choicesGroup);modal.querySelector('.sheet-actions').replaceChildren(button('Done',()=>modal.close(),'trade-secondary'));modal.showModal();
+      });
+      const trading=settingsSection('Trading',row('Current role','',s.role),button('Switch trading mode','role-switch','trade-secondary'),produceRow,row('Trading location',place,'',()=>{window.agriSettingsLocationReturn=true;window.agriOnboarding('location');}));
+      const app=settingsSection('App',languageRow);
+      const notifications=settingsSection('Notifications',make('p','Preferences are saved on this device. Essential security and verification messages may still be sent when needed.','trade-note'));
+      const labels=[['bids','Bid updates','New bids and counter quotes'],['trades','Trade updates','Accepted deals and contact status'],['verification','Verification updates','PAN, Aadhaar and bank review'],['membership','Membership updates','Payment and membership status']];
+      for(const [id,title,detail] of labels){const line=make('label',null,'account-toggle-row');const copy=make('span',null,'account-toggle-copy');copy.append(make('strong',title),make('small',detail));const input=document.createElement('input');input.type='checkbox';input.id='notification-pref-'+id;input.checked=id==='verification'||s.notificationPreferences[id]!==false;input.setAttribute('aria-label',title);if(id==='verification'){input.disabled=true;input.setAttribute('aria-describedby','verification-notice');}input.addEventListener('change',()=>{s.notificationPreferences[id]=input.checked;save();s.notice='Notification preference saved.';render();host.querySelector('#notification-pref-'+id)?.focus();});line.append(copy,input);notifications.append(line);}
+      const requiredNotice=make('p','Verification updates are always on.','trade-note');requiredNotice.id='verification-notice';notifications.append(requiredNotice);
+      const p=group(trading,app,notifications);return p;
     }
-    if(key==='appPreferences')return group(row('Language',s.language,'',()=>{
-      const choices=['English','தமிழ்','हिन्दी'].map(label=>{const choice=button(label,()=>{s.language=label;save();modal.close();s.notice='Language updated.';render();host.querySelector('[aria-label^="Language:"]')?.focus();},'account-language-choice');choice.setAttribute('role','radio');choice.setAttribute('aria-checked',String(s.language===label));choice.tabIndex=s.language===label?0:-1;choice.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();const order=['English','தமிழ்','हिन्दी'],i=order.indexOf(label),next=event.key==='Home'?order[0]:event.key==='End'?order.at(-1):order[(i+(event.key==='ArrowRight'?1:order.length-1))%order.length];s.language=next;save();choices.forEach((c,j)=>{c.setAttribute('aria-checked',String(order[j]===next));c.tabIndex=order[j]===next?0:-1;});choices[order.indexOf(next)].focus();});return choice;});
-      modal.querySelector('h2').textContent='Language';const group=make('div',null,'account-language-options');group.setAttribute('role','radiogroup');group.setAttribute('aria-label','Preferred language');group.append(...choices);modal.querySelector('.sheet-body').replaceChildren(make('p','Choose your preferred language.'),group);modal.querySelector('.sheet-actions').replaceChildren(button('Done',()=>modal.close(),'trade-secondary'));modal.showModal();
-    }),row('Notification preferences','Bids, trades, verification and membership','',()=>route('notification-preferences')));
     if(key==='roleSwitch'){
       s.pendingRole??=s.role;
       const p=group(note('Your profile, membership, free contact unlock and trading history stay with this account.'));
@@ -333,28 +350,15 @@ export function mountApplication(map, model, semanticRouteId) {
       const p=group(note('Changes are saved in this prototype. A new mobile number must be verified with a code before it is applied.'));
       if(s.profileSaving)p.append(make('p','Saving your changes…','trade-note'));
       if(s.pendingProfileDetails)p.append(note('Verify the new mobile number to finish saving your changes.'));
+      p.append(profileVerification());
       return p;
     }
-    if(key==='verification'){
-      const issues=s.verificationIssues??{},overall=Object.keys(issues).length?'Action required':s.verified?'Verified':'Verification pending';
-      const vals=onboardingRecord.values??{};
-      const pan=String(vals.pan?.pan??''),aadhaar=String(vals.aadhaar?.aadhaar??''),bank=String(vals.bank?.account??'');
-      const rows=[['pan','PAN',pan?pan.slice(0,2)+'•••••'+pan.slice(-1):'•••• ••••','pan'],['aadhaar','Aadhaar',aadhaar?'•••• •••• '+aadhaar.replace(/\D/g,'').slice(-4):'•••• ••••','aadhaar'],['bank','Bank details',bank?'Account ending •••• '+bank.slice(-4):'Account number not added','bank']];
-      const p=group(row('Identity checks','PAN, Aadhaar and bank details',verificationSummary()));
-      for(const [id,label,masked,target] of rows){const issue=issues[id],rawState=documentState(id),state=rawState==='Submitted'?'Verification pending':rawState;p.append(row(label,masked,state));if(issue||state==='Action required'){p.append(note(issue?.reason??'Please update this information and submit it again.'),button(id==='aadhaar'?'Replace Aadhaar document':id==='bank'?'Update bank details':'Correct PAN details',()=>window.agriOnboarding(target)));}else if(state==='Not submitted')p.append(button(id==='aadhaar'?'Add Aadhaar document':id==='bank'?'Add bank details':'Add PAN details',()=>window.agriOnboarding(target)));}
-      p.append(note('Sensitive numbers are masked in this overview.'));return p;
-    }
+    if(key==='verification')return profileVerification();
     if(key==='notifications')return s.alerts.length?group(...s.alerts.map(n=>row(n.copy,n.detail+' · '+when(n.at),'',()=>{if(n.id){const target=n.target==='@incoming'?(s.role==='Grower'?'grower-bid':'bid-detail'):n.target==='@counter'?(s.role==='Grower'?'grower-bid':'bid-detail'):n.target;chooseBid(n.id,target);}else go(n.target);} ))):list('', 'Updates about bids, deals and your account will appear here.');
     if(key==='language'){
       const options=make('div',null,'account-language-options');options.setAttribute('role','radiogroup');options.setAttribute('aria-label','Preferred language');
       for(const label of ['English','தமிழ்','हिन्दी']){const choice=button(label,()=>{s.language=label;save();s.notice=label+' selected.';render();host.querySelector('[aria-checked="true"]')?.focus();},'account-language-choice');choice.setAttribute('role','radio');choice.setAttribute('aria-checked',String(s.language===label));choice.tabIndex=s.language===label?0:-1;choice.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();const order=['English','தமிழ்','हिन्दी'],at=order.indexOf(label),next=event.key==='Home'?order[0]:event.key==='End'?order.at(-1):order[(at+(event.key==='ArrowRight'?1:order.length-1))%order.length];s.language=next;save();s.notice=next+' selected.';render();host.querySelector('[aria-checked="true"]')?.focus();});options.append(choice);}
       return group(note('Current selection: '+s.language),options);
-    }
-    if(key==='notificationPreferences'){
-      const labels=[['bids','Bid updates','New bids and counter quotes'],['trades','Trade updates','Accepted deals and contact status'],['verification','Verification updates','PAN, Aadhaar and bank review'],['membership','Membership updates','Payment and membership status']];
-      const p=group(note('Preferences are saved on this device. Essential security and verification messages may still be sent when needed.'));
-      for(const [id,title,detail] of labels){const line=make('label',null,'account-toggle-row');const copy=make('span',null,'account-toggle-copy');copy.append(make('strong',title),make('small',detail));const input=document.createElement('input');input.type='checkbox';input.id='notification-pref-'+id;input.checked=id==='verification'||s.notificationPreferences[id]!==false;input.setAttribute('aria-label',title);if(id==='verification'){input.disabled=true;input.setAttribute('aria-describedby','verification-notice');}input.addEventListener('change',()=>{s.notificationPreferences[id]=input.checked;save();s.notice='Notification preference saved.';render();host.querySelector('#notification-pref-'+id)?.focus();});line.append(copy,input);p.append(line);}
-      return p;
     }
     if(key==='privacySecurity')return group(row('Sign-in','Mobile OTP',s.verified?'Verified':'Verification needed'),settingRow('Update personal information','Change mobile number with OTP','phone','profile'),settingRow('Privacy and terms','Approved policy content','file-text','legal-information'),note('No account deletion or additional security controls are available in this prototype.'));
     if(key==='legalInformation')return group(note('Approved privacy policy and terms content has not been provided. This prototype does not make additional privacy or legal promises.'));
@@ -562,7 +566,7 @@ export function mountApplication(map, model, semanticRouteId) {
       }
       if(dest==='@saveLanguage'){s.language=v.language??s.language;save();return go('account');}
       if(dest==='@verification'){return window.agriOnboarding(s.verified?'approved':'mobile');}
-      if(dest==='@logout')return sheet('Sign out?','You can sign in again using your mobile number.',[button('Cancel',()=>modal.close()),button('Sign out',()=>{modal.close();s.verified=false;s.returning=true;save();window.agriOnboarding('welcome');},'trade-primary')]);
+      if(dest==='@logout')return sheet('Sign out?','You can sign in again using your mobile number.',[button('Cancel',()=>modal.close()),button('Sign out',()=>{modal.close();s.verified=false;s.returning=true;save();window.agriOnboarding('welcome');},'trade-danger')]);
       if(dest.startsWith('@help')){
         return sheet('Help and support',({
           '@helpBids':'An offer expires 12 hours after it is placed. An open bid can be changed or withdrawn before a counter quote.',
