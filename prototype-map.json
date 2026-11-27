@@ -280,6 +280,48 @@
       "slots": {
         "location": "agri-settings-location"
       }
+    },
+    "otp-invalid": {
+      "title": "That code didn’t match",
+      "phase": 2,
+      "copy": "Check the latest text message and enter the six-digit code again.",
+      "primary": [
+        "Try again",
+        "otp"
+      ],
+      "secondary": [
+        "Change mobile number",
+        "mobile"
+      ],
+      "back": "otp"
+    },
+    "mobile-unavailable": {
+      "title": "We can’t verify this number right now",
+      "phase": 2,
+      "copy": "We couldn’t send a verification code. Check your connection and try again, or update the mobile number.",
+      "primary": [
+        "Try again",
+        "mobile"
+      ],
+      "secondary": [
+        "Change mobile number",
+        "mobile"
+      ],
+      "back": "mobile"
+    },
+    "verification-rejected": {
+      "title": "We couldn’t verify your details",
+      "phase": 4,
+      "copy": "Some information needs another look. Review your details or contact support for help.",
+      "primary": [
+        "Contact support",
+        "@support"
+      ],
+      "secondary": [
+        "Review details",
+        "review"
+      ],
+      "back": "pending"
     }
   },
   "controls": {
@@ -440,6 +482,20 @@
         "id": "989915087:97",
         "label": "Send code",
         "aim": "otp",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "agri-mobile-trouble",
+        "label": "Having trouble receiving a code?",
+        "aim": "mobile-unavailable",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "agri-mobile-trouble",
+        "label": "Having trouble receiving a code?",
+        "aim": "mobile-unavailable",
         "option": "",
         "language": ""
       }
@@ -603,6 +659,20 @@
         "aim": "pending",
         "option": "",
         "language": ""
+      },
+      {
+        "id": "agri-correction-support",
+        "label": "Contact support",
+        "aim": "@support",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "agri-correction-support",
+        "label": "Contact support",
+        "aim": "@support",
+        "option": "",
+        "language": ""
       }
     ],
     "identity": [
@@ -643,6 +713,75 @@
         "option": "",
         "language": ""
       }
+    ],
+    "otp-invalid": [
+      {
+        "id": "agri-otp-invalid-back",
+        "label": "Action / Back",
+        "aim": "otp",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "agri-otp-invalid-retry",
+        "label": "Try again",
+        "aim": "@retryOtp",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "agri-otp-invalid-change",
+        "label": "Change mobile number",
+        "aim": "@changeMobile",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "mobile-unavailable": [
+      {
+        "id": "agri-mobile-unavailable-back",
+        "label": "Action / Back",
+        "aim": "mobile",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "agri-mobile-unavailable-retry",
+        "label": "Try again",
+        "aim": "@retryMobile",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "agri-mobile-unavailable-change",
+        "label": "Change mobile number",
+        "aim": "@changeMobile",
+        "option": "",
+        "language": ""
+      }
+    ],
+    "verification-rejected": [
+      {
+        "id": "agri-verification-rejected-back",
+        "label": "Action / Back",
+        "aim": "pending",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "agri-verification-rejected-support",
+        "label": "Contact support",
+        "aim": "@support",
+        "option": "",
+        "language": ""
+      },
+      {
+        "id": "agri-verification-rejected-review",
+        "label": "Review details",
+        "aim": "review",
+        "option": "",
+        "language": ""
+      }
     ]
   },
   "selectionTargets": [
@@ -673,7 +812,8 @@
   },
   "serviceRoutes": {
     "verified": "approved",
-    "unreadable": "correction"
+    "unreadable": "correction",
+    "rejected": "verification-rejected"
   },
   "app": {
     "catalog": {
@@ -2114,6 +2254,18 @@
     "location-settings": {
       "routeId": "agri.location-settings",
       "slug": "trading-area-settings"
+    },
+    "otp-invalid": {
+      "routeId": "onboarding.otp-invalid",
+      "slug": "05a-code-not-accepted"
+    },
+    "mobile-unavailable": {
+      "routeId": "onboarding.mobile-unavailable",
+      "slug": "04a-mobile-unavailable"
+    },
+    "verification-rejected": {
+      "routeId": "onboarding.verification-rejected",
+      "slug": "12a-verification-rejected"
     }
   },
   "prototypeRoutes": {

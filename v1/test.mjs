@@ -1,6 +1,7 @@
 import {strict as assert} from 'node:assert';
 import {tradeModel} from './trade-model.mjs';
 import {catalog,parent} from './catalog.mjs';
+import {semanticRouteId} from './route-identities.mjs';
 const model=tradeModel();
 const s=model.fresh(), start=1700000000000;
 assert.ok(Object.keys(catalog).length>=42);
@@ -12,6 +13,7 @@ for(const step of Object.values(catalog)){
   }
 }
 for(const next of Object.values(parent))assert.ok(next.startsWith('@')||catalog[next],next);
+for(const route of ['otp-invalid','mobile-unavailable','verification-rejected'])assert.equal(semanticRouteId(route),`onboarding.${route}`);
 const b=model.bid(s,'M01',100,48,start);
 model.edit(s,b,100,48,start+5);
 model.counter(b,'Grower',50,start+50);

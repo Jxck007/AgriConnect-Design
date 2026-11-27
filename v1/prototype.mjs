@@ -193,6 +193,19 @@ main{width:100%;max-width:390px;min-height:100svh;margin-inline:auto;padding-bot
 .completion-copy{display:grid;gap:12px}
 .status-badge{display:flex;align-items:center;gap:9px;width:max-content;padding:8px 11px;border-radius:999px;background:var(--color-warning-soft);color:var(--color-warning);font:600 13px/18px "Noto Sans",sans-serif}
 .status-badge span{width:8px;height:8px;border-radius:50%;background:#b47711}
+.onboarding-state-art{width:136px;height:136px;align-self:center;display:grid;place-items:center;position:relative;margin:4px auto 2px;border-radius:36px;background:var(--color-error-soft);color:var(--color-error)}
+.onboarding-state-art::before,.onboarding-state-art::after{content:"";position:absolute;border:1px solid currentColor;border-radius:50%;opacity:.18}
+.onboarding-state-art::before{inset:14px}.onboarding-state-art::after{inset:25px}
+.onboarding-state-art svg{width:52px;height:52px;z-index:1;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.onboarding-state-art[data-state="mobile"]{background:var(--color-warning-soft);color:var(--color-warning)}
+.onboarding-state-label{align-self:center;margin:0;color:var(--color-secondary);font:600 12px/18px "Noto Sans",sans-serif}
+.onboarding-state-detail{display:grid;gap:6px;padding:14px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-surface)}
+.onboarding-state-detail strong{font:650 14px/20px "Noto Sans",sans-serif;color:var(--color-text)}
+.onboarding-state-detail span{font:400 13px/19px "Noto Sans",sans-serif;color:var(--color-secondary)}
+.onboarding-state-actions{display:grid;gap:8px;margin-top:auto;padding-top:6px}
+.onboarding-state-actions .primary{margin-top:0}
+.onboarding-state-actions .secondary{background:var(--color-surface)}
+.mobile-help-link{display:flex;justify-content:center;margin-top:0}
 .approved-summary{padding:13px;border-radius:12px;background:var(--color-selected);color:var(--color-primary);font:600 14px/21px "Noto Sans",sans-serif}
 .screen [aria-busy=true]{opacity:.7}
 @media(max-width:360px){.onboarding-shell{padding-inline:20px}.role-card{padding-inline:12px;gap:10px}}
@@ -381,7 +394,7 @@ ${iconSprite}
   chooseLanguage(language);
   saveOnboardingPreference();
   const reviewScreen=new URLSearchParams(location.search).get('review');
-  const reviewScreens=['welcome','signin','language','preference','preference-1','preference-2','introduction','location','mobile','otp','business','identity','pan','aadhaar','bank','review','pending','approved','correction'];
+  const reviewScreens=['welcome','signin','language','preference','preference-1','preference-2','introduction','location','mobile','mobile-unavailable','otp','otp-invalid','business','identity','pan','aadhaar','bank','review','pending','approved','correction','verification-rejected'];
   const canonicalScreen={location:'business',pan:'identity',aadhaar:'identity'};
   const resume=onboarding?.resume?.();
   if(reviewScreens.includes(reviewScreen))show(canonicalScreen[reviewScreen]??reviewScreen,false,false);

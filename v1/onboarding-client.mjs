@@ -33,7 +33,8 @@ export function onboardingClient(map, show, current, preferences) {
   let returnToReview=false, replacing=false, busy=false, notificationTimer=0;
   const files=[
     {name:'aadhaar-front.pdf',size:'248 KB',kind:'PDF',readable:true},
-    {name:'aadhaar-photo.jpg',size:'1.2 MB',kind:'JPG',readable:false}
+    {name:'aadhaar-photo.jpg',size:'1.2 MB',kind:'JPG',readable:false},
+    {name:'aadhaar-details-review.pdf',size:'302 KB',kind:'PDF',readable:true,outcome:'rejected'}
   ];
   const element=(tag,copy,cls)=>{
     const n=document.createElement(tag);
@@ -192,7 +193,7 @@ export function onboardingClient(map, show, current, preferences) {
     if(status)status.textContent='Still under review';
   }
   function submit(){
-    reviewResult=documentFile.readable?map.serviceRoutes.verified:map.serviceRoutes.unreadable;
+    reviewResult=documentFile.outcome==='rejected'?map.serviceRoutes.rejected:documentFile.readable?map.serviceRoutes.verified:map.serviceRoutes.unreadable;
     reviewedAt=Date.now()+service.reviewMs;
     saved.reviewResult=reviewResult;saved.reviewedAt=reviewedAt;persist();
     clearTimeout(reviewTimer);
@@ -242,8 +243,8 @@ export function onboardingClient(map, show, current, preferences) {
       if(otpVerified)return true;
       if(!code||Date.now()>=expires){note(key,'This code has expired. Request a new one.');return false;}
       if(fields.otp.otp.value!==code){
-        fields.otp.otp.setAttribute('aria-invalid','true');fields.otp.otp.focus();
-        note(key,'That code doesn’t match. Check Messages and try again.');return false;
+        fields.otp.otp.setAttribute('aria-invalid','true');
+        show('otp-invalid');return false;
       }
       return true;
     }
@@ -292,6 +293,18 @@ export function onboardingClient(map, show, current, preferences) {
     if(dest==='@resend'){
       if(Date.now()>=resendAt)pending(node,'Sending code…',issueCode);
       return true;
+    }
+    if(dest==='@retryOtp'){
+      fields.otp.otp.value='';fields.otp.otp.removeAttribute('aria-invalid');show('otp');fields.otp.otp.focus();return true;
+    }
+    if(dest==='@changeMobile'){show('mobile');fields.mobile.mobile.focus();return true;}
+    if(dest==='@retryMobile'){
+      if(!validate('mobile')){show('mobile');return true;}
+      pending(node,'Sending code…',()=>{show('otp');issueCode();});return true;
+    }
+    if(dest==='@support'){
+      if(window.agriOpen?.('contact-support',key))return true;
+      show('welcome');return true;
     }
     if(control.label==='Action / Back'&&window.agriAccountMobileChange){const mobile=window.agriAccountMobileChange;window.agriAccountMobileChange=null;window.agriOpen?.('account-mobile-cancel',mobile);return true;}
     if(dest==='@upload'){chooseDocument();return true;}

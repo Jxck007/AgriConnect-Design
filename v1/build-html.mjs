@@ -34,6 +34,34 @@ map.steps.review.slots['summary:identity']??=map.steps.review.slots['summary:pan
 map.steps.correction.title='Replace identity document';
 map.steps.correction.primary[1]='identity';
 map.controls.correction.find(c=>c.label==='Replace document').aim='identity';
+map.controls.mobile.push({id:'agri-mobile-trouble',label:'Having trouble receiving a code?',aim:'mobile-unavailable',option:'',language:''});
+map.controls.correction.push({id:'agri-correction-support',label:'Contact support',aim:'@support',option:'',language:''});
+map.steps['otp-invalid']={title:'That code didn’t match',phase:2,copy:'Check the latest text message and enter the six-digit code again.',primary:['Try again','otp'],secondary:['Change mobile number','mobile'],back:'otp'};
+map.controls['otp-invalid']=[
+  {id:'agri-otp-invalid-back',label:'Action / Back',aim:'otp',option:'',language:''},
+  {id:'agri-otp-invalid-retry',label:'Try again',aim:'otp',option:'',language:''},
+  {id:'agri-otp-invalid-change',label:'Change mobile number',aim:'mobile',option:'',language:''}
+];
+map.controls['otp-invalid'][1].aim='@retryOtp';
+map.controls['otp-invalid'][2].aim='@changeMobile';
+map.steps['mobile-unavailable']={title:'We can’t verify this number right now',phase:2,copy:'We couldn’t send a verification code. Check your connection and try again, or update the mobile number.',primary:['Try again','mobile'],secondary:['Change mobile number','mobile'],back:'mobile'};
+map.controls['mobile-unavailable']=[
+  {id:'agri-mobile-unavailable-back',label:'Action / Back',aim:'mobile',option:'',language:''},
+  {id:'agri-mobile-unavailable-retry',label:'Try again',aim:'mobile',option:'',language:''},
+  {id:'agri-mobile-unavailable-change',label:'Change mobile number',aim:'mobile',option:'',language:''}
+];
+map.controls['mobile-unavailable'][1].aim='@retryMobile';
+map.controls['mobile-unavailable'][2].aim='@changeMobile';
+map.steps['verification-rejected']={title:'We couldn’t verify your details',phase:4,copy:'Some information needs another look. Review your details or contact support for help.',primary:['Contact support','@support'],secondary:['Review details','review'],back:'pending'};
+map.controls['verification-rejected']=[
+  {id:'agri-verification-rejected-back',label:'Action / Back',aim:'pending',option:'',language:''},
+  {id:'agri-verification-rejected-support',label:'Contact support',aim:'@support',option:'',language:''},
+  {id:'agri-verification-rejected-review',label:'Review details',aim:'review',option:'',language:''}
+];
+map.screens['otp-invalid']={routeId:'onboarding.otp-invalid',slug:'05a-code-not-accepted'};
+map.screens['mobile-unavailable']={routeId:'onboarding.mobile-unavailable',slug:'04a-mobile-unavailable'};
+map.screens['verification-rejected']={routeId:'onboarding.verification-rejected',slug:'12a-verification-rejected'};
+map.serviceRoutes.rejected='verification-rejected';
 for(const key of ['location','pan','aadhaar']){delete map.steps[key];delete map.controls[key];delete map.screens[key];}
 for(const key of ['preference-1','preference-2']){delete map.controls[key];delete map.screens[key];}
 map.steps['location-settings']??={title:'Trading area',phase:1,copy:'Set an optional area to help find nearby produce and trading partners.',fields:[['location','Trading area','', 'text',60,true]],primary:['Continue','@done'],back:'trading-preferences',slots:{location:'agri-settings-location'}};
@@ -49,7 +77,7 @@ map.app.mascotAssets=[...new Set([...(map.app.mascotAssets??[]),'tavi-buyer.webp
 delete map.sourceOnboarding;
 const base=read('Prototype.html');
 const fragments=Object.fromEntries([...base.matchAll(/<section class="screen" data-view="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)].map(m=>[m[1],m[2]]));
-delete fragments.location;delete fragments.pan;delete fragments.aadhaar;delete fragments['preference-1'];delete fragments['preference-2'];fragments.identity='';fragments['location-settings']='';
+delete fragments.location;delete fragments.pan;delete fragments.aadhaar;delete fragments['preference-1'];delete fragments['preference-2'];fragments.identity='';fragments['location-settings']='';fragments['otp-invalid']='';fragments['mobile-unavailable']='';fragments['verification-rejected']='';
 const mascotFiles={
   'tavi-buyer.webp':'assets/mascot/tavi/tavi-buyer.webp',
   'tavi-grower.webp':'assets/mascot/tavi/tavi-grower.webp',
