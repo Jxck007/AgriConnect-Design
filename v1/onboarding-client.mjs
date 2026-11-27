@@ -1,19 +1,15 @@
 export function onboardingClient(map, show, current, preferences) {
   map.controls.language.find(c=>c.label==='Continue').aim='preference';
   map.steps.mobile.primary[1]='otp';
-  map.controls.mobile.find(c=>c.label==='Action / Back').aim='location';
+  map.controls.mobile.find(c=>c.label==='Action / Back').aim='preference';
   map.steps.otp.primary[1]='business';
   map.controls.otp.find(c=>c.label==='Verify code').aim='business';
-  for(const key of ['preference','preference-1','preference-2']){
-    const items=map.controls[key];if(!items)continue;
-    const next=items.find(c=>c.label==='Continue');if(next)next.aim='location';
-    const back=items.find(c=>c.label==='Action / Back');if(back)back.aim='language';
-  }
-  map.steps.location.primary[1]='mobile';
+  map.controls.preference.find(c=>c.label==='Continue').aim='mobile';
+  map.controls.preference.find(c=>c.label==='Action / Back').aim='language';
   map.controls.business.find(c=>c.label==='Action / Back').aim='otp';
-  map.steps.pan.primary[1]='aadhaar';
-  map.controls.pan.find(c=>c.label==='Continue').aim='aadhaar';
-  map.controls.bank.find(c=>c.label==='Action / Back').aim='aadhaar';
+  map.controls.identity.find(c=>c.label==='Action / Back').aim='business';
+  map.controls.identity.find(c=>c.label==='Continue').aim='bank';
+  map.controls.bank.find(c=>c.label==='Action / Back').aim='identity';
   const byId=id=>[...document.querySelectorAll('[data-open-pencil-node-id],[data-agri-control-id]')].find(node=>node.dataset.openPencilNodeId===id||node.dataset.agriControlId===id);
   const step=key=>map.steps[key];
   const slot=(key,name)=>byId(step(key)?.slots[name]);
@@ -21,7 +17,14 @@ export function onboardingClient(map, show, current, preferences) {
   const service=map.service;
   const draftStore='agriconnect-onboarding-demo';
   let saved={};try{saved=JSON.parse(localStorage.getItem(draftStore))??{};}catch{}
-  saved.values=saved.values??{};let signinMode=Boolean(saved.signinMode);
+  saved.values=saved.values??{};
+  saved.values.business=saved.values.business??{};saved.values.identity=saved.values.identity??{};
+  if(saved.location&&!saved.values.business.location)saved.values.business.location=saved.location;
+  if(saved.values.pan?.pan&&!saved.values.identity.pan)saved.values.identity.pan=saved.values.pan.pan;
+  if(['location'].includes(saved.resumeStep))saved.resumeStep='business';
+  if(['pan','aadhaar'].includes(saved.resumeStep))saved.resumeStep='identity';
+  delete saved.location;delete saved.values.pan;delete saved.values.aadhaar;
+  let signinMode=Boolean(saved.signinMode);
   const persist=()=>{try{saved.values=Object.fromEntries(Object.entries(fields).map(([key,items])=>[key,Object.fromEntries(Object.entries(items).map(([id,input])=>[id,input.value]))]));saved.documentFile=documentFile;saved.signinMode=signinMode;saved.preference=preferences().goal;saved.language=preferences().language;localStorage.setItem(draftStore,JSON.stringify(saved));}catch{}};
   const overlay=document.querySelector('#action-sheet');
   const notification=document.querySelector('#sms-notification');
@@ -126,16 +129,16 @@ export function onboardingClient(map, show, current, preferences) {
   const identityTools=element('div','','identity-tools');
   const identityStatus=element('p','No document attached');identityStatus.setAttribute('role','status');
   identityTools.append(identityStatus);
-  document.querySelector('[data-view="aadhaar"] [data-onboarding-slot="identity"]').append(identityTools);
+  document.querySelector('[data-view="identity"] [data-onboarding-slot="identity"]').append(identityTools);
   const documentTools=element('div','','document-tools');
   const meter=element('progress');meter.max=100;meter.setAttribute('aria-label','Upload progress');
   const docStatus=element('p');docStatus.setAttribute('role','status');
   const viewFile=action('View attachment',()=>viewDocument(documentFile),'text-button');
-  const cancelUpload=action('Cancel upload',()=>{clearInterval(uploadTimer);progress=0;documentFile=previousFile;previousFile=null;uploadCancelled=true;drawDocument();persist();const message=documentFile?'Upload cancelled. Your previous attachment is still selected.':'Upload cancelled. Choose a document to retry.';identityStatus.textContent=documentFile?`${documentFile.name} · ${message}`:message;note('aadhaar',message,'info');},'text-button');
+  const cancelUpload=action('Cancel upload',()=>{clearInterval(uploadTimer);progress=0;documentFile=previousFile;previousFile=null;uploadCancelled=true;drawDocument();persist();const message=documentFile?'Upload cancelled. Your previous attachment is still selected.':'Upload cancelled. Choose a document to retry.';identityStatus.textContent=documentFile?`${documentFile.name} · ${message}`:message;note('identity',message,'info');},'text-button');
   documentTools.append(meter,docStatus,viewFile,cancelUpload);
-  document.querySelector('[data-view="aadhaar"] [data-onboarding-slot="document"]').append(documentTools);
+  document.querySelector('[data-view="identity"] [data-onboarding-slot="document"]').append(documentTools);
   function drawDocument(){
-    slot('aadhaar','upload-status').textContent=documentFile?documentFile.name:progress?'Uploading document…':'No document attached';
+    slot('identity','upload-status').textContent=documentFile?documentFile.name:progress?'Uploading document…':'No document attached';
     meter.hidden=!(progress>0&&progress<100);
     meter.value=progress;
     viewFile.hidden=!documentFile;
@@ -143,11 +146,10 @@ export function onboardingClient(map, show, current, preferences) {
     documentTools.hidden=!(documentFile||uploading);
     cancelUpload.hidden=!uploading;
     identityStatus.textContent=documentFile?documentFile.name:uploading?'Uploading · '+progress+'%':'No document attached';
-    byId(map.controls.pan.find(c=>c.aim===step('pan').primary[1]).id).setAttribute('aria-disabled',String(uploading));
-    const next=byId(map.controls.aadhaar.find(c=>c.aim===step('aadhaar').primary[1]).id);
+    const next=byId(map.controls.identity.find(c=>c.label==='Continue').id);
     next.setAttribute('aria-disabled',String(uploading));
     docStatus.textContent=documentFile?documentFile.kind+' · '+documentFile.size:progress?'Uploading · '+progress+'%':'';
-    const pick=byId(map.controls.aadhaar.find(c=>c.aim==='@upload').id);
+    const pick=byId(map.controls.identity.find(c=>c.aim==='@upload').id);
     pick.querySelector('span').textContent=documentFile?'Replace document':uploadCancelled?'Retry upload':'Choose document';
     pick.setAttribute('aria-label',pick.querySelector('span').textContent);
   }
@@ -177,6 +179,13 @@ export function onboardingClient(map, show, current, preferences) {
     },'file-choice'));
     sheet('Choose a document',[element('p','Recent files'),...choices],[action('Cancel',()=>overlay.close(),'secondary')]);
   }
+  document.querySelectorAll('[data-use-location]').forEach(locationButton=>locationButton.addEventListener('click',()=>{
+    const settings=locationButton.closest('[data-view="location-settings"]');
+    const input=settings?fields['location-settings'].location:fields.business.location;
+    if(!navigator.geolocation){locationButton.querySelector('span').textContent='Enter your area above';return;}
+    locationButton.disabled=true;locationButton.querySelector('span').textContent='Finding your location…';
+    navigator.geolocation.getCurrentPosition(position=>{input.value=`${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)}`;input.dispatchEvent(new Event('input',{bubbles:true}));locationButton.querySelector('span').textContent='Location added';locationButton.disabled=false;},()=>{locationButton.querySelector('span').textContent='Could not access location · enter it above';locationButton.disabled=false;},{timeout:8000,maximumAge:300000});
+  }));
   function checkStatus(){
     if(reviewResult&&Date.now()>=reviewedAt){show(reviewResult);return;}
     const status=slot('pending','verification-status');
@@ -211,6 +220,7 @@ export function onboardingClient(map, show, current, preferences) {
       holder.replaceChildren(input);fields[key][id]=input;
     }
   }
+  if(fields['location-settings']?.location&&!fields['location-settings'].location.value)fields['location-settings'].location.value=saved.values.business.location??'';
   document.querySelector('#signin-back')?.addEventListener('click',()=>show('welcome'));
   document.querySelector('#signin-create')?.addEventListener('click',()=>{
     if(saved.resumeStep){show(saved.resumeStep);return;}
@@ -237,17 +247,18 @@ export function onboardingClient(map, show, current, preferences) {
       }
       return true;
     }
-    if(key==='aadhaar'&&!documentFile){
-      note(key,progress?'Wait for the upload to finish.':'Choose a document to continue.');return false;
-    }
-    for(const [id,label,value] of step(key)?.fields??[]){
+    for(const [id,label,value,mode,max,optional] of step(key)?.fields??[]){
       const input=fields[key][id];
       const entered=input.value.trim();
+      if(optional&&!entered)continue;
       const rules={mobile:v=>/^\d{10}$/.test(v.replace(/\s/g,'')),name:v=>v.length>=2,address:v=>v.length>=3,pin:v=>/^\d{6}$/.test(v),pan:v=>/^[A-Z]{5}\d{4}[A-Z]$/i.test(v),holder:v=>v.length>=2,account:v=>/^\d{9,18}$/.test(v),ifsc:v=>/^[A-Z]{4}0[A-Z0-9]{6}$/i.test(v)};
       if(!entered||!(rules[id]?.(entered)??true)){
         input.setAttribute('aria-invalid','true');input.focus();
         note(key,'Check your '+label.toLowerCase()+'.');return false;
       }
+    }
+    if(key==='identity'&&!documentFile){
+      note(key,progress?'Wait for the upload to finish.':'Choose a document to continue.');return false;
     }
     return true;
   }
@@ -259,16 +270,16 @@ export function onboardingClient(map, show, current, preferences) {
     else if(!(signinMode&&['mobile','otp'].includes(key))){saved.complete=false;saved.resumeStep=key==='otp'?'mobile':key;}
     if(key!=='otp')notification.hidden=true;
     if(key==='otp')otpTick();
-    if(key==='aadhaar'||key==='pan')drawDocument();
-    if(key==='pan'||key==='bank'){
-      const issue=window.agriVerificationIssues?.()[key];
+    if(key==='identity')drawDocument();
+    if(key==='identity'||key==='bank'){
+      const issues=window.agriVerificationIssues?.()??{};
+      const issue=issues[key]??(key==='identity'?issues.pan??issues.aadhaar:undefined);
       if(issue?.reason)note(key,issue.reason,'error');
     }
     if(key==='review'){
-      slot(key,'summary:aadhaar').textContent=documentFile?documentFile.name:'No document attached';
-      const business=slot(key,'summary:business');if(business)business.textContent=fields.business.name.value;
+      const identity=slot(key,'summary:identity');if(identity)identity.textContent=fields.identity.pan.value.slice(0,5)+'••••'+fields.identity.pan.value.slice(-1)+' · '+(documentFile?.name??'No Aadhaar attached');
+      const business=slot(key,'summary:business');if(business)business.textContent=[fields.business.name.value,fields.business.address.value,fields.business.location.value].filter(Boolean).join(' · ');
       const mobile=slot(key,'summary:mobile');if(mobile)mobile.textContent='+91 ••••• •'+fields.mobile.mobile.value.replace(/\D/g,'').slice(-4);
-      const pan=slot(key,'summary:pan');if(pan)pan.textContent=fields.pan.pan.value.slice(0,5)+'••••'+fields.pan.pan.value.slice(-1);
       const bank=slot(key,'summary:bank');if(bank)bank.textContent='Account ending •••• '+fields.bank.account.value.slice(-4);
     }
     if(key==='approved')slot(key,'preference-summary').textContent='Trading preference · '+['Buy produce','Sell produce','Buy and sell'][preferences().goal];
@@ -286,9 +297,9 @@ export function onboardingClient(map, show, current, preferences) {
     if(dest==='@upload'){chooseDocument();return true;}
     if(dest==='@status'){pending(node,'Checking status…',checkStatus);return true;}
     if(key==='review'&&control.label.startsWith('Edit ')){returnToReview=true;show(dest);return true;}
-    if(key==='correction'&&dest==='aadhaar'){replacing=true;show(dest);return true;}
+    if(key==='correction'&&dest==='identity'){replacing=true;show(dest);return true;}
     if(control.label==='Action / Back'){
-      if(replacing&&key==='aadhaar'){replacing=false;show('correction');return true;}
+      if(replacing&&key==='identity'){replacing=false;show('correction');return true;}
       if(returnToReview){returnToReview=false;show('review');}
       else show(dest);
       return true;
@@ -296,12 +307,13 @@ export function onboardingClient(map, show, current, preferences) {
     if(dest!==step(key).primary[1])return false;
     if(!validate(key))return true;
     note(key,'');
-    if(key==='pan'||key==='bank')window.agriResolveVerificationIssue?.(key);
+    if(key==='identity'){window.agriResolveVerificationIssue?.('pan');window.agriResolveVerificationIssue?.('aadhaar');}
+    if(key==='bank')window.agriResolveVerificationIssue?.(key);
     if(key==='mobile'){
       pending(node,'Sending code…',()=>{show('otp');issueCode();});return true;
     }
     if(key==='review'){
-      if(!documentFile){show('aadhaar');return true;}
+      if(!documentFile){show('identity');return true;}
       sheet('Submit for verification?',[element('p','We’ll review your account details and uploaded document.')],
         [action('Submit',()=>{overlay.close();pending(node,'Submitting…',submit);}),action('Keep editing',()=>overlay.close(),'secondary')]);
       return true;

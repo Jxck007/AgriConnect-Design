@@ -16,6 +16,9 @@ export function assemblePrototype(views, controls, fragments, map=null) {
   for(const [key,file] of Object.entries({'payment-processing':'tavi-payment-processing.png','payment-pending':'tavi-payment-pending.png','payment-failure':'tavi-payment-failure.png','payment-success':'tavi-payment-success.png'})){
     if(map?.app?.mascots?.[file])runtimeTaviArt[key]=map.app.mascots[file];
   }
+  if(map?.app?.mascots?.['tavi-onboarding-guide.webp'])runtimeTaviArt['onboarding-guide']=map.app.mascots['tavi-onboarding-guide.webp'];
+  if(map?.app?.mascots?.['tavi-buyer.webp'])runtimeTaviArt.buyer=map.app.mascots['tavi-buyer.webp'];
+  if(map?.app?.mascots?.['tavi-grower.webp'])runtimeTaviArt.grower=map.app.mascots['tavi-grower.webp'];
   const labels = {
     welcome:'Welcome', language:'Language selection', preference:'Trading preference',
     'preference-1':'Trading preference', 'preference-2':'Trading preference',
@@ -139,8 +142,8 @@ main{width:100%;max-width:390px;min-height:100svh;margin-inline:auto;padding-bot
 .choice-card[aria-checked=true],.role-card[aria-checked=true]{border-color:var(--color-primary);background:var(--color-selected);box-shadow:inset 0 0 0 1px var(--color-primary)}
 .choice-card[aria-checked=true] i,.role-card[aria-checked=true] i{border-color:var(--color-primary);background:var(--color-primary);color:white}
 .role-card{min-height:86px}
-.screen[data-view^="preference"] .role-art{height:88px;min-height:88px}
-.screen[data-view^="preference"] .role-art img{max-width:128px}
+.role-card-image{width:60px;height:60px;flex:none;object-fit:contain;border-radius:12px;background:var(--color-selected)}
+.role-card .role-text{min-width:0}
 .role-icon,.feature-icon,.upload-icon{width:44px;height:44px;flex:none;border-radius:14px;background:var(--color-selected);color:var(--color-primary);display:grid;place-items:center}
 .role-icon svg,.feature-icon svg,.upload-icon svg,.location-device svg,.privacy-note svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .role-guidance{padding:11px 13px;border:1px solid var(--color-border);border-radius:12px;background:#f1f3e9;color:var(--color-secondary);font:400 14px/21px "Noto Sans",sans-serif}
@@ -247,6 +250,8 @@ ${iconSprite}
   window.addEventListener('popstate',event=>show(event.state?.view??'welcome',false,false));
 
   function show(next,focusOption,record=true) {
+    const canonical={location:window.agriSettingsLocationReturn?'location-settings':'business',pan:'identity',aadhaar:'identity','preference-1':'preference','preference-2':'preference'};
+    next=canonical[next]??next;
     const view = next === 'preference' ? activePreference() : next;
     const section = screens.find(node => node.dataset.view === view);
     if (window.agriOpen?.(next,active,{goal,language})) return;
@@ -279,8 +284,8 @@ ${iconSprite}
   }
 
   const preferenceCopy={0:'Find fresh lots, compare offers and connect with growers.',1:'List your harvest, respond to offers and connect with buyers.',2:'Buy and sell from one account. Switch roles whenever you need.'};
-  const progressStage={preference:1,'preference-1':1,'preference-2':1,location:2,mobile:3,otp:4,business:5,pan:6,aadhaar:7,bank:8,review:9,pending:10,correction:7};
-  const progressName={1:'Trading preference',2:'Your trading area',3:'Mobile verification',4:'Verify your mobile',5:'Business details',6:'PAN verification',7:'Aadhaar verification',8:'Bank details',9:'Review and submit',10:'Verification status'};
+  const progressStage={preference:1,mobile:2,otp:3,business:4,identity:5,bank:6,review:7,pending:8,correction:5};
+  const progressName={1:'Trading preference',2:'Mobile verification',3:'Verify your mobile',4:'Business and location',5:'Identity verification',6:'Bank details',7:'Review and submit',8:'Verification status'};
   function updateProgress(view){
     const stage=progressStage[view];if(!stage)return;
     const section=screens.find(item=>item.dataset.view===view);if(!section)return;
@@ -289,7 +294,7 @@ ${iconSprite}
       const value=(node.textContent??'').trim().replaceAll('  ',' ');
       const parts=value.replace('Step ','').split(' of ');
       if(parts.length!==2||!Number.isFinite(Number(parts[0]))||!Number.isFinite(Number(parts[1])))continue;
-      node.textContent=stage+' of 10';node.setAttribute('role','progressbar');node.setAttribute('aria-label','Onboarding progress');node.setAttribute('aria-valuemin','1');node.setAttribute('aria-valuemax','10');node.setAttribute('aria-valuenow',String(stage));node.setAttribute('aria-valuetext','Step '+stage+' of 10: '+progressName[stage]);
+      node.textContent=stage+' of 8';node.setAttribute('role','progressbar');node.setAttribute('aria-label','Onboarding progress');node.setAttribute('aria-valuemin','1');node.setAttribute('aria-valuemax','8');node.setAttribute('aria-valuenow',String(stage));node.setAttribute('aria-valuetext','Step '+stage+' of 8: '+progressName[stage]);
     }
   }
   function saveOnboardingPreference(){try{const draft=JSON.parse(localStorage.getItem('agriconnect-onboarding-demo'))??{};draft.preference=goal;draft.language=language;localStorage.setItem('agriconnect-onboarding-demo',JSON.stringify(draft));}catch{}}
@@ -303,19 +308,14 @@ ${iconSprite}
     if(!button){button=document.createElement('button');button.type='button';button.className='native-onboarding-back';button.setAttribute('aria-label','Back');button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow-left"/></svg>';button.addEventListener('click',()=>activate(control,button));frame.append(button);}
   }
   function updatePreferenceGuidance(view){
-    const copyNodes={'preference':'1675660942:293','preference-1':'1675660942:360','preference-2':'1675660942:426'};
     document.querySelectorAll('[data-view^="preference"]').forEach(section=>{
-      const copy=section.querySelector('[data-open-pencil-node-id="'+copyNodes[section.dataset.view]+'"]');
-      if(copy)copy.textContent=preferenceCopy[goal];
-      const image=section.querySelector('.tavi-preference');
-      if(image){image.src=taviArt[['buyer','grower','both'][goal]];image.alt='';image.classList.remove('tavi-role-update');void image.offsetWidth;image.classList.add('tavi-role-update');}
-      if(copy)copy.setAttribute('aria-label',preferenceCopy[goal]);
+      section.querySelectorAll('[data-role-art]').forEach(image=>{const role=image.dataset.roleArt;image.src=taviArt[role==='both'?'onboarding-guide':role]??'';});
       section.querySelectorAll('[role="radio"]').forEach(option=>option.setAttribute('aria-checked',String(Number(option.dataset.goal)===goal)));
     });
   }
 
   function activate(control,node) {
-    if(active==='location'&&window.agriSettingsLocationReturn&&(control.label==='Continue'||control.label==='Action / Back')){window.agriOpen?.(control.label==='Continue'?'account-location-done':'account-location-cancel',active);return;}
+    if(active==='location-settings'&&window.agriSettingsLocationReturn&&(control.label==='Continue'||control.label==='Action / Back')){window.agriOpen?.(control.label==='Continue'?'account-location-done':'account-location-cancel',active);return;}
     if(onboarding?.route(active,control,node))return;
     if (control.language) return chooseLanguage(control.language);
     if (control.option !== '') {
@@ -372,17 +372,19 @@ ${iconSprite}
   }
   const taviArt=${JSON.stringify(runtimeTaviArt)};
   window.agriTaviAssets=taviArt;
-  const illustrations={'1675660942:182':['welcome','tavi-welcome'],'1675660942:231':['language','tavi-language'],'1675660942:294':['buyer','tavi-preference'],'1675660942:361':['grower','tavi-preference'],'1675660942:427':['both','tavi-preference'],'989915087:388':['verification-pending','tavi-status'],'989915087:478':['verification-approved','tavi-status'],'989915087:433':['recovery','tavi-status']};
+  const illustrations={'1675660942:182':['welcome','tavi-welcome'],'1675660942:231':['language','tavi-language'],'989915087:388':['verification-pending','tavi-status'],'989915087:478':['verification-approved','tavi-status'],'989915087:433':['recovery','tavi-status']};
   for (const [id,[asset,kind]] of Object.entries(illustrations)) {
     const node=document.querySelector('[data-open-pencil-node-id="'+id+'"]');
     if(node&&taviArt[asset]){const img=document.createElement('img');img.className='tavi-illustration '+kind;img.alt='';img.setAttribute('aria-hidden','true');img.src=taviArt[asset];node.replaceChildren(img);node.classList.add('illustration-slot');}
   }
+  document.querySelectorAll('[data-role-art]').forEach(image=>{const role=image.dataset.roleArt;image.src=taviArt[role==='both'?'onboarding-guide':role]??'';});
   chooseLanguage(language);
   saveOnboardingPreference();
   const reviewScreen=new URLSearchParams(location.search).get('review');
-  const reviewScreens=['welcome','signin','language','preference','preference-1','preference-2','introduction','location','mobile','otp','business','pan','aadhaar','bank','review','pending','approved','correction'];
+  const reviewScreens=['welcome','signin','language','preference','preference-1','preference-2','introduction','location','mobile','otp','business','identity','pan','aadhaar','bank','review','pending','approved','correction'];
+  const canonicalScreen={location:'business',pan:'identity',aadhaar:'identity'};
   const resume=onboarding?.resume?.();
-  if(reviewScreens.includes(reviewScreen))show(reviewScreen,false,false);
+  if(reviewScreens.includes(reviewScreen))show(canonicalScreen[reviewScreen]??reviewScreen,false,false);
   else if(resume)show(resume,false,false);
 })();
 </script>
