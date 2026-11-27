@@ -3,8 +3,8 @@
 export function semanticRouteId(screen) {
   const key = String(screen);
   const safe = key.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const isOnboarding = ['welcome','signin','language','preference','introduction','location','mobile','otp',
-    'business','identity','pan','aadhaar','bank','review','pending','approved','correction'].includes(key);
+  const isOnboarding = ['welcome','signin','language','preference','introduction','location','mobile','mobile-unavailable','otp','otp-invalid',
+    'business','identity','pan','aadhaar','bank','review','pending','approved','correction','verification-rejected'].includes(key);
   return `${isOnboarding ? 'onboarding' : 'agri'}.${safe}`;
 }
 

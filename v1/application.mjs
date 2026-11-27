@@ -16,7 +16,7 @@ export function mountApplication(map, model, semanticRouteId) {
   const reviewKey=new URLSearchParams(location.search).get('review');
   let reviewGrowerEmpty=false;
   if(reviewKey){
-    const onboardingKeys=new Set(['welcome','signin','language','preference','introduction','mobile','otp','business','pan','aadhaar','bank','review','pending','approved','correction']);
+    const onboardingKeys=new Set(['welcome','signin','language','preference','introduction','mobile','mobile-unavailable','otp','otp-invalid','business','pan','aadhaar','bank','review','pending','approved','correction','verification-rejected']);
     if(onboardingKeys.has(reviewKey)){
       s=model.fresh();s.returning=reviewKey==='signin';s.route='buyer-home';
     }else{
@@ -580,6 +580,8 @@ export function mountApplication(map, model, semanticRouteId) {
     }catch(err){error(err.message);}
   }
   window.agriOpen=(target,from,preference)=>{
+    if(target==='contact-support'&&['otp-invalid','mobile-unavailable','verification-rejected','correction'].includes(from)){go('contact-support');return true;}
+    if(target==='help'&&['otp-invalid','mobile-unavailable','verification-rejected','correction'].includes(from)){go('help');return true;}
     if(target==='account-location-done'||target==='account-location-cancel'){window.agriSettingsLocationReturn=false;s.notice=target==='account-location-done'?'Trading location saved.':'Trading location unchanged.';save();go('trading-preferences');return true;}
     if(target==='account-mobile-cancel'){
       window.agriAccountMobileChange=null;s.profileSaving=false;s.notice='Mobile change cancelled. Your other edits remain saved as a draft.';save();go('profile');return true;
