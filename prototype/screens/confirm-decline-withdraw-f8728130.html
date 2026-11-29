@@ -72,7 +72,7 @@
 </li>
 <li class="flex items-start gap-space-xs text-primary font-medium">
 <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">account_balance_wallet</span>
-<span>Escrow commitment of <strong class="font-semibold text-on-surface">₹41,000</strong> unlocks instantly back to your trading wallet.</span>
+<span>Your bid will be withdrawn from this negotiation.</span>
 </li>
 </ul>
 </div>
@@ -123,7 +123,7 @@
       btnDecline.addEventListener('click', function() {
         this.disabled = true;
         this.classList.add('opacity-70');
-        showNotice('Counteroffer declined. ₹41,000 returned to escrow wallet.');
+        showNotice('Counteroffer declined.');
         setTimeout(() => {
           if (window.history.length > 1) {
             window.history.back();
@@ -134,7 +134,7 @@
 
     if (btnWithdraw) {
       btnWithdraw.addEventListener('click', function() {
-        showNotice('Entire bid retracted. Escrow allocation unlocked.');
+        showNotice('Bid withdrawn.');
         setTimeout(() => {
           if (window.history.length > 1) {
             window.history.back();
