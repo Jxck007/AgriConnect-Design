@@ -1,4 +1,4 @@
-import { cpSync, copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 
@@ -15,7 +15,16 @@ const output = join(root, 'dist');
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 cpSync(join(root, 'public'), output, { recursive: true });
-cpSync(join(root, 'prototype'), join(output, 'prototype'), { recursive: true });
 copyFileSync(join(root, 'public', 'index.html'), join(output, 'gallery.html'));
-copyFileSync(join(root, 'prototype', 'index.html'), join(output, 'index.html'));
+const manifest = JSON.parse(readFileSync(join(root, 'prototype', 'manifest.json'), 'utf8'));
+const screens = manifest.screens.map((screen) => ({
+  ...screen,
+  html: readFileSync(join(root, 'prototype', 'screens', screen.filename), 'utf8')
+}));
+const html = readFileSync(join(root, 'prototype', 'index.template.html'), 'utf8')
+  .replace('__CSS__', () => readFileSync(join(root, 'prototype', 'prototype.css'), 'utf8'))
+  .replace('__SCREENS__', () => JSON.stringify({ screens }).replaceAll('<', '\\u003c'))
+  .replace('__JS__', () => readFileSync(join(root, 'prototype', 'prototype.js'), 'utf8'));
+writeFileSync(join(root, 'prototype', 'index.html'), html);
+writeFileSync(join(output, 'index.html'), html);
 writeFileSync(join(output, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/images/*\n  Cache-Control: public, max-age=31536000, immutable\n`);

@@ -1,269 +1,89 @@
-const manifest = await fetch('./prototype/manifest.json').then((response) => {
-  if (!response.ok) throw new Error('Could not load Stitch screens.');
-  return response.json();
-});
-const screens = manifest.screens;
-const byId = new Map(screens.map((screen) => [screen.id, screen]));
-const byTitle = (pattern) => {
-  const found = screens.find((screen) => pattern.test(screen.title));
-  if (!found) throw new Error(`Missing Stitch screen for ${pattern}`);
-  return found.id;
-};
-const screen = {
-  welcome: byTitle(/^01 - Welcome/), signIn: byTitle(/^02 - Sign In/), language: byTitle(/^03 - Language/),
-  switchRole: byTitle(/^04 - Switch Role/), tradingPreference: byTitle(/^04 - Trading Preference/),
-  tradingIntro: byTitle(/^05 - Trading Introduction/), verifyMobile: byTitle(/^06 - Verify Mobile/),
-  verifyCode: byTitle(/^07 - Verify Code/), business: byTitle(/^10 - Business and Location/),
-  panAadhaar: byTitle(/^11 - PAN & Aadhaar/), bank: byTitle(/^12 - Bank Details/),
-  reviewSubmit: byTitle(/^13 - Review & Submit/), verificationPending: byTitle(/^14 - Verification Pending/),
-  accountReady: byTitle(/^15 - Account Ready/), buyerHome: byTitle(/^Buyer Home/),
-  growerHome: byTitle(/^Grower Home/), findProduce: byTitle(/^Find Produce/),
-  searchFilters: byTitle(/^Search, Filters/), listingDetail: byTitle(/^Listing Detail/),
-  lotDetails: byTitle(/^Lot Details/), placeBid: byTitle(/^Place Bid$/), bidReview: byTitle(/^Bid Review$/),
-  activeBids: byTitle(/^Active Bids$/), competingBids: byTitle(/^Competing Bids$/),
-  bidDetails: byTitle(/^Bid Details/), editBid: byTitle(/^Edit Bid$/),
-  inventory: byTitle(/^Inventory Management/), sellerInventory: byTitle(/^Seller Inventory/),
-  addProduce: byTitle(/^Add Produce/), listingMedia: byTitle(/^Listing Media/),
-  listingReview: byTitle(/^Listing Review/), updateListing: byTitle(/^Update Listing/),
-  incomingBids: byTitle(/^Incoming Bids/), reviewBid: byTitle(/^Review Bid/),
-  counter: byTitle(/^Send Counter Quote/), counterReview: byTitle(/^Counter Quote Review/),
-  offerAcceptance: byTitle(/^Offer Acceptance/), dealAccepted: byTitle(/^Deal Accepted -/),
-  dealAcceptedContacts: byTitle(/^Deal Accepted & Contacts/), dealConfirmed: byTitle(/^Deal Confirmed/),
-  unlockedContacts: byTitle(/^Unlocked Contacts/), activeDeals: byTitle(/^Active Deals/),
-  dealsHistory: byTitle(/^Deals & Trade History/), tradeHistory: byTitle(/^Trade History/),
-  dealHistoryDetail: byTitle(/^Deal History Detail/), confirmWithdraw: byTitle(/^Confirm Decline/),
-  dealCancelled: byTitle(/^Deal Cancelled/), membershipPlans: byTitle(/^01 - Membership Plans/),
-  confirmMembership: byTitle(/^02 - Confirm Membership/), paymentProcessing: byTitle(/^03 - Payment Processing/),
-  paymentFailed: byTitle(/^04 - Payment Failed/), paymentPending: byTitle(/^05 - Payment Pending/),
-  paymentSuccess: byTitle(/^06 - Payment Successful/), membershipManagement: byTitle(/^07 - Membership Management/),
-  membershipExpired: byTitle(/^08 - Membership Expired/), profile: byTitle(/^05 - Profile/),
-  sellerAccount: byTitle(/^Seller Account & Profile/), preferences: byTitle(/^02 - Preferences/),
-  appPreferences: byTitle(/^08 - App Preferences/), notifications: byTitle(/^Notifications$/),
-  notificationPreferences: byTitle(/^09 - Notification Preferences/), privacy: byTitle(/^11 - Privacy & Security/),
-  legal: byTitle(/^12 - Legal Information/), about: byTitle(/^14 - About/),
-  help: byTitle(/^15 - Help & Support/), contactSupport: byTitle(/^13 - Contact Support/),
-  signOut: byTitle(/^16 - Sign Out Confirmation/), verifyDetails: byTitle(/^06 - Verification Details/),
-  verifyUnavailable: byTitle(/^08 - Verification Unavailable/), verifyRejected: byTitle(/^17 - Verification Rejected/),
-  identityCorrection: byTitle(/^16 - Identity Correction/), invalidCode: byTitle(/^09 - Invalid Code Recovery/),
-  languageSettings: byTitle(/^10 - Language/), sellerDeals: byTitle(/^Seller Deals & Payments/),
-  sellerInformation: byTitle(/^Seller Information/), sellerNotifications: byTitle(/^Seller Notifications/),
-  notificationsOnboarding: byTitle(/^07 - Notifications/), withdrawBid: byTitle(/^Withdraw Bid/)
-};
-
-const flows = [
-  { id: 'onboarding', name: 'Onboarding', steps: [screen.welcome, screen.signIn, screen.language, screen.switchRole, screen.tradingPreference, screen.tradingIntro, screen.verifyMobile, screen.verifyCode, screen.business, screen.panAadhaar, screen.bank, screen.reviewSubmit, screen.verificationPending, screen.accountReady, screen.buyerHome] },
-  { id: 'buyer', name: 'Buyer · Find & bid', steps: [screen.buyerHome, screen.findProduce, screen.searchFilters, screen.listingDetail, screen.lotDetails, screen.placeBid, screen.bidReview, screen.activeBids, screen.competingBids, screen.bidDetails, screen.editBid, screen.confirmWithdraw, screen.activeDeals, screen.dealsHistory] },
-  { id: 'grower', name: 'Grower · List & respond', steps: [screen.growerHome, screen.inventory, screen.sellerInventory, screen.addProduce, screen.listingMedia, screen.listingReview, screen.updateListing, screen.incomingBids, screen.reviewBid, screen.counter, screen.counterReview, screen.offerAcceptance, screen.dealAccepted, screen.sellerDeals] },
-  { id: 'deal', name: 'Deal · Agree & connect', steps: [screen.reviewBid, screen.counter, screen.counterReview, screen.offerAcceptance, screen.dealAccepted, screen.dealAcceptedContacts, screen.unlockedContacts, screen.activeDeals, screen.tradeHistory, screen.dealHistoryDetail, screen.dealCancelled] },
-  { id: 'membership', name: 'Membership · Payment states', steps: [screen.membershipPlans, screen.confirmMembership, screen.paymentProcessing, screen.paymentSuccess, screen.membershipManagement, screen.paymentFailed, screen.paymentPending, screen.membershipExpired] },
-  { id: 'account', name: 'Account & settings', steps: [screen.sellerAccount, screen.profile, screen.preferences, screen.languageSettings, screen.appPreferences, screen.notificationPreferences, screen.privacy, screen.legal, screen.about, screen.help, screen.contactSupport, screen.signOut] },
-  { id: 'recovery', name: 'Verification & recovery', steps: [screen.verifyMobile, screen.verifyCode, screen.invalidCode, screen.verifyDetails, screen.verifyUnavailable, screen.verifyRejected, screen.identityCorrection, screen.reviewSubmit, screen.verificationPending] },
-  { id: 'notifications', name: 'Notifications', steps: [screen.notifications, screen.notificationsOnboarding, screen.sellerNotifications, screen.activeBids, screen.incomingBids, screen.activeDeals] }
-].map((flow) => ({ ...flow, steps: [...new Set(flow.steps)] }));
-const allScreensFlow = { id: 'all', name: 'All screens', steps: screens.map((item) => item.id) };
-const journeys = [...flows, allScreensFlow];
-
-const el = (id) => document.getElementById(id);
-const frame = el('app-screen');
-const state = { flowId: 'onboarding', index: 0, currentId: flows[0].steps[0], mode: 'buyer', freeUnlockUsed: false, paymentConfirmed: false };
-const getFlow = () => journeys.find((flow) => flow.id === state.flowId) || flows[0];
-const currentScreen = () => byId.get(state.currentId) || screens[0];
-
-function renderFlows() {
-  const root = el('flow-list');
-  root.replaceChildren();
-  for (const flow of flows) {
-    const details = document.createElement('details');
-    details.className = 'flow-group';
-    if (flow.id === state.flowId) details.open = true;
-    const summary = document.createElement('summary');
-    summary.textContent = flow.name;
-    const list = document.createElement('div');
-    list.className = 'flow-steps';
-    for (const id of flow.steps) {
-      const item = byId.get(id);
-      if (!item) continue;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'flow-step';
-      button.textContent = item.title.replace(/ - AgriConnect$/, '');
-      button.dataset.screen = id;
-      button.addEventListener('click', () => navigate(id, flow.id, true));
-      list.append(button);
-    }
-    details.append(summary, list);
-    root.append(details);
-  }
-  const allScreens = document.createElement('details');
-  allScreens.className = 'flow-group';
-  const allSummary = document.createElement('summary');
-  allSummary.textContent = 'Browse all Stitch screens';
-  const allList = document.createElement('div');
-  allList.className = 'flow-steps';
-  for (const item of screens) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'flow-step';
-    button.textContent = item.title.replace(/ - AgriConnect$/, '');
-    button.dataset.screen = item.id;
-    button.addEventListener('click', () => navigate(item.id, allScreensFlow.id, true));
-    allList.append(button);
-  }
-  allScreens.append(allSummary, allList);
-  root.append(allScreens);
-  const select = el('flow-select');
-  select.replaceChildren(...journeys.map((flow) => {
-    const option = document.createElement('option');
-    option.value = flow.id;
-    option.textContent = flow.name;
-    option.selected = flow.id === state.flowId;
-    return option;
-  }));
+const screens=JSON.parse(document.getElementById('screen-data').textContent).screens;
+const byId=new Map(screens.map(function(x){return[x.id,x]}));
+const pick=function(re){const x=screens.find(function(s){return re.test(s.title)});if(!x)throw Error('Missing screen '+re);return x.id};
+const s={welcome:pick(/^01 - Welcome/),signin:pick(/^02 - Sign In/),language:pick(/^03 - Language/),role:pick(/^04 - Switch Role/),pref:pick(/^04 - Trading Preference/),intro:pick(/^05 - Trading Introduction/),mobile:pick(/^06 - Verify Mobile/),otp:pick(/^07 - Verify Code/),business:pick(/^10 - Business and Location/),pan:pick(/^11 - PAN & Aadhaar/),bank:pick(/^12 - Bank Details/),review:pick(/^13 - Review & Submit/),pending:pick(/^14 - Verification Pending/),ready:pick(/^15 - Account Ready/),buyer:pick(/^Buyer Home/),grower:pick(/^Grower Home/),market:pick(/^Find Produce/),filter:pick(/^Search, Filters/),listing:pick(/^Listing Detail/),lot:pick(/^Lot Details/),placeBid:pick(/^Place Bid$/),bidReview:pick(/^Bid Review$/),activeBids:pick(/^Active Bids$/),competing:pick(/^Competing Bids$/),bidDetail:pick(/^Bid Details/),editBid:pick(/^Edit Bid$/),inventory:pick(/^Inventory Management/),sellerInventory:pick(/^Seller Inventory/),add:pick(/^Add Produce/),media:pick(/^Listing Media/),publish:pick(/^Listing Review/),update:pick(/^Update Listing/),incoming:pick(/^Incoming Bids/),reviewBid:pick(/^Review Bid/),counter:pick(/^Send Counter Quote/),counterReview:pick(/^Counter Quote Review/),offer:pick(/^Offer Acceptance/),deal:pick(/^Deal Accepted -/),dealContacts:pick(/^Deal Accepted & Contacts/),unlocked:pick(/^Unlocked Contacts/),activeDeals:pick(/^Active Deals/),history:pick(/^Deals & Trade History/),tradeHistory:pick(/^Trade History/),historyDetail:pick(/^Deal History Detail/),confirm:pick(/^Confirm Decline/),cancelled:pick(/^Deal Cancelled/),plans:pick(/^01 - Membership Plans/),confirmPlan:pick(/^02 - Confirm Membership/),processing:pick(/^03 - Payment Processing/),failed:pick(/^04 - Payment Failed/),payPending:pick(/^05 - Payment Pending/),success:pick(/^06 - Payment Successful/),manage:pick(/^07 - Membership Management/),expired:pick(/^08 - Membership Expired/),account:pick(/^Seller Account & Profile/),profile:pick(/^05 - Profile/),prefs:pick(/^02 - Preferences/),appPrefs:pick(/^08 - App Preferences/),notifications:pick(/^Notifications$/),noticePrefs:pick(/^09 - Notification Preferences/),privacy:pick(/^11 - Privacy & Security/),legal:pick(/^12 - Legal Information/),about:pick(/^14 - About/),help:pick(/^15 - Help & Support/),support:pick(/^13 - Contact Support/),signout:pick(/^16 - Sign Out Confirmation/),verifyDetails:pick(/^06 - Verification Details/),unavailable:pick(/^08 - Verification Unavailable/),rejected:pick(/^17 - Verification Rejected/),correction:pick(/^16 - Identity Correction/),invalid:pick(/^09 - Invalid Code Recovery/),languagePrefs:pick(/^10 - Language/),sellerDeals:pick(/^Seller Deals & Payments/),sellerNotices:pick(/^Seller Notifications/),onboardNotices:pick(/^07 - Notifications/)};
+const flows=[
+{id:'onboarding',name:'Onboarding',steps:[s.welcome,s.signin,s.language,s.role,s.pref,s.intro,s.mobile,s.otp,s.business,s.pan,s.bank,s.review,s.pending,s.ready,s.buyer]},
+{id:'buyer',name:'Buyer · Find & bid',steps:[s.buyer,s.market,s.filter,s.listing,s.lot,s.placeBid,s.bidReview,s.activeBids,s.competing,s.bidDetail,s.editBid,s.confirm,s.activeDeals,s.history]},
+{id:'grower',name:'Grower · List & respond',steps:[s.grower,s.inventory,s.sellerInventory,s.add,s.media,s.publish,s.update,s.incoming,s.reviewBid,s.counter,s.counterReview,s.offer,s.deal,s.sellerDeals]},
+{id:'deal',name:'Deal · Agree & connect',steps:[s.reviewBid,s.counter,s.counterReview,s.offer,s.deal,s.dealContacts,s.unlocked,s.activeDeals,s.tradeHistory,s.historyDetail,s.cancelled]},
+{id:'membership',name:'Membership · Payment states',steps:[s.plans,s.confirmPlan,s.processing,s.success,s.manage,s.failed,s.payPending,s.expired]},
+{id:'account',name:'Account & settings',steps:[s.account,s.profile,s.prefs,s.languagePrefs,s.appPrefs,s.noticePrefs,s.privacy,s.legal,s.about,s.help,s.support,s.signout]},
+{id:'recovery',name:'Verification & recovery',steps:[s.mobile,s.otp,s.invalid,s.verifyDetails,s.unavailable,s.rejected,s.correction,s.review,s.pending]},
+{id:'notifications',name:'Notifications',steps:[s.notifications,s.onboardNotices,s.sellerNotices,s.activeBids,s.incoming,s.activeDeals]}
+].map(function(f){return Object.assign({},f,{steps:Array.from(new Set(f.steps))})});
+const all={id:'all',name:'All screens',steps:screens.map(function(x){return x.id})},journeys=flows.concat(all),$=function(id){return document.getElementById(id)},frame=$('screen');
+const st={flow:'onboarding',id:flows[0].steps[0],mode:'buyer',free:false,paid:false};
+function flow(){return journeys.find(function(x){return x.id===st.flow})||flows[0]}
+function screen(){return byId.get(st.id)||screens[0]}
+function makePicker(){
+ const root=$('lists');
+ journeys.forEach(function(f){
+  const d=document.createElement('details');d.className='group';d.dataset.flow=f.id;
+  const summary=document.createElement('summary');summary.textContent=f.name;
+  const items=document.createElement('div');items.className='items';
+  f.steps.forEach(function(id){const x=byId.get(id);if(!x)return;const b=document.createElement('button');b.type='button';b.className='item';b.textContent=x.title.replace(/ - AgriConnect$/,'');b.dataset.screen=id;b.dataset.flow=f.id;b.addEventListener('click',function(){go(id,f.id);$('picker').close()});items.append(b)});
+  d.append(summary,items);root.append(d)
+ })
 }
-
-function render() {
-  const flow = getFlow();
-  const index = Math.max(0, flow.steps.indexOf(state.currentId));
-  state.index = index;
-  const item = currentScreen();
-  el('journey-label').textContent = flow.name;
-  el('screen-title').textContent = item.title.replace(/ - AgriConnect$/, '');
-  el('step-count').textContent = `Step ${index + 1} of ${flow.steps.length}`;
-  el('progress-bar').style.width = `${((index + 1) / flow.steps.length) * 100}%`;
-  el('previous').disabled = index === 0;
-  el('continue').textContent = index === flow.steps.length - 1 ? 'Restart journey ↻' : 'Continue →';
-  el('control-hint').textContent = flow.id === 'onboarding'
-    ? 'Use fictional details only. This prototype does not submit personal information.'
-    : 'Demo interactions are local. No trade or payment is sent.';
-  for (const button of document.querySelectorAll('.flow-step')) {
-    if (button.dataset.screen === state.currentId) button.setAttribute('aria-current', 'step');
-    else button.removeAttribute('aria-current');
-  }
-  if (frame.dataset.id !== item.id) {
-    frame.dataset.id = item.id;
-    frame.title = item.title;
-    frame.src = `./prototype/screens/${item.filename}`;
-  }
-  renderFlows();
+function draw(){
+ const f=flow(),x=screen();let i=f.steps.indexOf(st.id);if(i<0)i=0;
+ $('journey').textContent=f.name;$('title').textContent=x.title.replace(/ - AgriConnect$/,'');
+ $('count').textContent=(i+1)+' / '+f.steps.length;$('bar').style.width=((i+1)/f.steps.length*100)+'%';
+ $('back').disabled=i===0;$('next').textContent=i===f.steps.length-1?'Restart ↻':'Continue →';
+ if(frame.dataset.id!==x.id){frame.dataset.id=x.id;frame.title=x.title;frame.srcdoc=x.html}
+ document.querySelectorAll('.item').forEach(function(b){if(b.dataset.screen===st.id)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ document.querySelectorAll('.group').forEach(function(d){d.open=d.dataset.flow===st.flow})
 }
-
-function navigate(id, flowId = state.flowId, push = true) {
-  if (!byId.has(id)) return;
-  state.flowId = journeys.some((flow) => flow.id === flowId) ? flowId : state.flowId;
-  state.currentId = id;
-  if (state.flowId === 'grower') state.mode = 'grower';
-  if (state.flowId === 'buyer') state.mode = 'buyer';
-  if (id === screen.paymentSuccess) state.paymentConfirmed = true;
-  const flow = getFlow();
-  if (!flow.steps.includes(id)) {
-    state.flowId = id === screen.buyerHome ? 'buyer' : id === screen.growerHome ? 'grower' : 'all';
-  }
-  if (push) history.pushState({ id: state.currentId, flowId: state.flowId }, '', `#${state.currentId}`);
-  render();
+function go(id,flowId,push){
+ if(!byId.has(id))return;
+ st.flow=journeys.some(function(f){return f.id===flowId})?flowId:st.flow;st.id=id;
+ if(st.flow==='grower')st.mode='grower';if(st.flow==='buyer')st.mode='buyer';if(id===s.success)st.paid=true;
+ if(!flow().steps.includes(id))st.flow=id===s.buyer?'buyer':id===s.grower?'grower':'all';
+ if(push!==false){try{history.pushState({id:st.id,flow:st.flow},'','#'+st.id)}catch(e){}}
+ draw()
 }
-
-function continueFlow() {
-  const flow = getFlow();
-  const index = flow.steps.indexOf(state.currentId);
-  if (index < 0 || index >= flow.steps.length - 1) {
-    navigate(flow.steps[0], flow.id);
-    return;
-  }
-  const next = flow.steps[index + 1];
-  if (state.currentId === screen.accountReady) {
-    state.mode = 'buyer';
-  }
-  navigate(next, flow.id);
+function next(){const f=flow(),i=f.steps.indexOf(st.id);if(i<0||i>=f.steps.length-1){go(f.steps[0],f.id);return}go(f.steps[i+1],f.id)}
+function action(label,path){
+ const t=(path+' '+label).toLowerCase().replace(/\s+/g,' ').trim(),id=st.id,roleChoice=id===s.role||id===s.ready;
+ if(/get started|sign in|log in|create account/.test(t))return s.signin;
+ if(/choose language|select language/.test(t))return s.language;
+ if(id===s.plans&&/choose|select|monthly|annual|continue/.test(t))return s.confirmPlan;
+ if(id===s.confirmPlan&&/confirm|continue|pay/.test(t))return s.processing;
+ if(id===s.failed&&/retry|try again/.test(t))return s.processing;
+ if(/grower|seller/.test(t)&&roleChoice){st.mode='grower';return s.grower}
+ if(/buyer/.test(t)&&roleChoice){st.mode='buyer';return s.buyer}
+ if(/\bhome\b/.test(t))return st.mode==='grower'?s.grower:s.buyer;
+ if(/inventory|stock/.test(t))return s.inventory;
+ if(/market|find produce|browse lots|search/.test(t))return s.market;
+ if(/account|profile/.test(t))return s.account;
+ if(/notification/.test(t))return s.notifications;
+ if(/active deals|\bdeals\b/.test(t))return s.activeDeals;
+ if(/membership|subscribe|unlock.*contact/.test(t)){if(/unlock.*contact/.test(t)&&!st.free){st.free=true;return s.unlocked}return s.plans}
+ if(/place bid|bid now|make.*bid/.test(t))return s.placeBid;
+ if(/counter/.test(t))return s.counter;
+ if(/accept/.test(t))return id===s.counterReview?s.offer:s.deal;
+ if(/withdraw|decline|cancel/.test(t))return s.confirm;
+ if(/unlock|contact/.test(t))return st.paid?s.unlocked:s.dealContacts;
+ if(/payment|pay now/.test(t))return s.processing;
+ return null
 }
-
-function routeFromScreenAction(label, path = '') {
-  const text = `${path} ${label}`.toLowerCase().replace(/\s+/g, ' ').trim();
-  const current = state.currentId;
-  const isOnboarding = current === screen.switchRole || current === screen.accountReady;
-  if (/get started|sign in|log in|create account/.test(text)) return screen.signIn;
-  if (/choose language|select language/.test(text)) return screen.language;
-  if (current === screen.membershipPlans && /choose|select|monthly|annual|continue/.test(text)) return screen.confirmMembership;
-  if (current === screen.confirmMembership && /confirm|continue|pay/.test(text)) return screen.paymentProcessing;
-  if (current === screen.paymentFailed && /retry|try again/.test(text)) return screen.paymentProcessing;
-  if (/grower|seller/.test(text) && isOnboarding) { state.mode = 'grower'; return screen.growerHome; }
-  if (/buyer/.test(text) && isOnboarding) { state.mode = 'buyer'; return screen.buyerHome; }
-  if (/^home$|\bhome\b/.test(text)) return state.mode === 'grower' ? screen.growerHome : screen.buyerHome;
-  if (/inventory|stock/.test(text)) return screen.inventory;
-  if (/market|find produce|browse lots|search/.test(text)) return screen.findProduce;
-  if (/account|profile/.test(text)) return screen.sellerAccount;
-  if (/notification/.test(text)) return screen.notifications;
-  if (/active deals|\bdeals\b/.test(text)) return screen.activeDeals;
-  if (/membership|subscribe|unlock.*contact/.test(text)) {
-    if (/unlock.*contact/.test(text) && !state.freeUnlockUsed) { state.freeUnlockUsed = true; return screen.unlockedContacts; }
-    return screen.membershipPlans;
-  }
-  if (/place bid|bid now|make.*bid/.test(text)) return screen.placeBid;
-  if (/counter/.test(text)) return screen.counter;
-  if (/accept/.test(text)) return current === screen.counterReview ? screen.offerAcceptance : screen.dealAccepted;
-  if (/withdraw|decline|cancel/.test(text)) return screen.confirmWithdraw;
-  if (/unlock|contact/.test(text)) return state.paymentConfirmed ? screen.unlockedContacts : screen.dealAcceptedContacts;
-  if (/payment|pay now/.test(text)) return screen.paymentProcessing;
-  if (/continue|next|submit|verify|save|review/.test(text)) return null;
-  return null;
+function attach(){
+ try{const doc=frame.contentDocument;if(!doc||doc.documentElement.dataset.wired)return;doc.documentElement.dataset.wired='1';
+  doc.addEventListener('click',function(e){const c=e.target.closest('button,a,[role="button"],input[type="submit"]');if(!c)return;const label=c.getAttribute('aria-label')||c.title||c.innerText||c.value||'',path=c.closest('[data-path]')?.getAttribute('data-path')||'',target=action(label,path);
+   if(target){e.preventDefault();go(target,st.id===s.role?(st.mode==='grower'?'grower':'buyer'):st.flow)}
+   else if(/continue|next|submit|verify|save|review/i.test(label)){e.preventDefault();next()}
+  },true);
+  doc.addEventListener('submit',function(e){e.preventDefault();next()},true)
+ }catch(e){}
 }
-
-function attachFrameInteractions() {
-  try {
-    const doc = frame.contentDocument;
-    if (!doc || doc.documentElement.dataset.prototypeReady) return;
-    doc.documentElement.dataset.prototypeReady = 'true';
-    doc.addEventListener('click', (event) => {
-      const control = event.target.closest('button,a,[role="button"],input[type="submit"]');
-      if (!control) return;
-      const rawText = control.getAttribute('aria-label') || control.title || control.innerText || control.value || '';
-      const path = control.closest('[data-path]')?.getAttribute('data-path') || '';
-      const target = routeFromScreenAction(rawText, path);
-      if (target) {
-        event.preventDefault();
-        const roleJourney = state.currentId === screen.switchRole ? (state.mode === 'grower' ? 'grower' : 'buyer') : state.flowId;
-        navigate(target, roleJourney);
-      } else if (/continue|next|submit|verify|save|review/i.test(rawText)) {
-        event.preventDefault();
-        continueFlow();
-      }
-    }, true);
-    doc.addEventListener('submit', (event) => {
-      event.preventDefault();
-      continueFlow();
-    }, true);
-  } catch {
-    el('control-hint').textContent = 'Use the prototype navigation below the screen to continue this step.';
-  }
-}
-
-frame.addEventListener('load', attachFrameInteractions);
-el('previous').addEventListener('click', () => {
-  const flow = getFlow();
-  const index = flow.steps.indexOf(state.currentId);
-  if (index > 0) navigate(flow.steps[index - 1], flow.id);
-});
-el('continue').addEventListener('click', continueFlow);
-el('restart').addEventListener('click', () => navigate(getFlow().steps[0], getFlow().id));
-el('flow-select').addEventListener('change', (event) => {
-  const flow = flows.find((item) => item.id === event.target.value);
-  if (flow) navigate(flow.steps[0], flow.id);
-});
-el('screen-search').addEventListener('input', (event) => {
-  const query = event.target.value.trim().toLocaleLowerCase();
-  for (const button of document.querySelectorAll('.flow-step')) {
-    button.hidden = !button.textContent.toLocaleLowerCase().includes(query);
-  }
-  for (const group of document.querySelectorAll('.flow-group')) {
-    if (query && [...group.querySelectorAll('.flow-step')].some((button) => !button.hidden)) group.open = true;
-  }
-});
-addEventListener('popstate', (event) => {
-  const id = event.state?.id || location.hash.slice(1) || flows[0].steps[0];
-  navigate(byId.has(id) ? id : flows[0].steps[0], event.state?.flowId || state.flowId, false);
-});
-
-const initial = byId.has(location.hash.slice(1)) ? location.hash.slice(1) : flows[0].steps[0];
-const initialFlow = journeys.find((flow) => flow.steps.includes(initial))?.id || flows[0].id;
-state.currentId = initial;
-state.flowId = initialFlow;
-render();
+frame.addEventListener('load',attach);
+ $('open').addEventListener('click',function(){$('picker').showModal()});$('done').addEventListener('click',function(){$('picker').close()});
+ $('back').addEventListener('click',function(){const f=flow(),i=f.steps.indexOf(st.id);if(i>0)go(f.steps[i-1],f.id)});
+ $('next').addEventListener('click',next);
+ $('search').addEventListener('input',function(e){const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.item').forEach(function(b){b.hidden=!b.textContent.toLowerCase().includes(q)});document.querySelectorAll('.group').forEach(function(d){if(q&&d.querySelector('.item:not([hidden])'))d.open=true})});
+ $('fullscreen').addEventListener('click',function(){if(document.fullscreenElement)document.exitFullscreen();else $('app').requestFullscreen()});
+document.addEventListener('fullscreenchange',function(){$('fullscreen').textContent=document.fullscreenElement?'⛶ Exit full screen':'⛶ Full screen'});
+addEventListener('popstate',function(e){const id=e.state?.id||location.hash.slice(1)||flows[0].steps[0];go(byId.has(id)?id:flows[0].steps[0],e.state?.flow||st.flow,false)});
+makePicker();const start=byId.has(location.hash.slice(1))?location.hash.slice(1):flows[0].steps[0];st.id=start;st.flow=journeys.find(function(f){return f.steps.includes(start)})?.id||flows[0].id;
+if(location.protocol==='file:')$('gallery').href='../public/index.html';else $('gallery').href='./gallery.html';draw();
