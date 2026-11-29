@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=390, height=844, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AgriConnect - Business and location</title>
+<!-- Tailwind CSS CDN with forms plugin -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'agri-bg': '#f8faf6',
+            'agri-green': '#195c3e',
+            'agri-green-dark': '#134730',
+            'agri-gray-border': '#d1d8d0',
+            'agri-gray-track': '#e3e8e2',
+            'agri-text-main': '#19211c',
+            'agri-text-muted': '#58635c',
+            'agri-card': '#ffffff'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="base-layout">
+    body {
+      background-color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mobile-container {
+      width: 390px;
+      height: 844px;
+      background-color: #f8faf6;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e1e7df;
+    }
+    /* Hide scrollbars */
+    .mobile-container::-webkit-scrollbar {
+      display: none;
+    }
+    .mobile-container {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+<!-- BEGIN: MobileContainer -->
+<main class="mobile-container flex flex-col justify-between" data-purpose="screen-content">
+<!-- Top Section: Header & Step Progress -->
+<div>
+<!-- BEGIN: TopNavigation -->
+<header class="pt-6 px-5 pb-3 flex items-center justify-between relative" data-purpose="top-header">
+<!-- Back Navigation Button -->
+<button aria-label="Go back" class="w-12 h-12 rounded-full border border-gray-200 bg-white flex items-center justify-center text-agri-green shadow-xs active:bg-gray-50 transition-colors" data-purpose="back-button" type="button">
+<svg class="w-5 h-5 text-[#1b4332]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Centered Brand Logo / Name -->
+<div class="absolute inset-x-0 flex justify-center pointer-events-none" data-purpose="app-branding">
+<span class="text-[1.35rem] font-bold tracking-tight text-agri-green">Agri<span class="text-[#1f5c3f]">Connect</span></span>
+</div>
+<!-- Spacer for alignment -->
+<div aria-hidden="true" class="w-12 h-12 invisible"></div>
+</header>
+<!-- END: TopNavigation -->
+<!-- BEGIN: ProgressBar -->
+<div class="px-6 pt-2 pb-3" data-purpose="step-progress-indicator">
+<!-- Progress Track (Step 4 of 8 = 50%) -->
+<div class="w-full bg-agri-gray-track h-[4px] rounded-full overflow-hidden flex">
+<div class="bg-agri-green h-full w-1/2 rounded-full"></div>
+</div>
+<!-- Step Indicators Metadata -->
+<div class="flex items-center justify-between mt-3 text-xs tracking-wider">
+<span class="font-bold text-agri-green tracking-wide">STEP 4 OF 8</span>
+<span class="text-agri-text-muted font-medium">Business and location</span>
+</div>
+</div>
+<!-- END: ProgressBar -->
+<!-- BEGIN: HeadlineSection -->
+<section class="px-6 pt-2 pb-3" data-purpose="title-section">
+<h1 class="text-[1.85rem] font-bold text-agri-text-main leading-tight mb-2 tracking-tight">Business and location</h1>
+<p class="text-[0.98rem] text-agri-text-muted leading-relaxed">
+          Add your business address and, if useful, the area where you trade.
+        </p>
+</section>
+<!-- END: HeadlineSection -->
+<!-- BEGIN: FormFields -->
+<form class="px-6 space-y-4 pt-1" data-purpose="location-details-form" onsubmit="event.preventDefault();">
+<!-- Field 1: Trading name -->
+<div class="space-y-1.5" data-purpose="form-group-trading-name">
+<label class="block text-[0.94rem] font-bold text-agri-text-main" for="trading-name">
+            Trading name
+          </label>
+<input class="w-full rounded-2xl border-gray-400 bg-white px-4 py-3.5 text-base text-agri-text-main font-normal focus:border-agri-green focus:ring-1 focus:ring-agri-green shadow-xs" id="trading-name" name="tradingName" type="text" value="Konkan Orchard Trading"/>
+</div>
+<!-- Field 2: Business address -->
+<div class="space-y-1.5" data-purpose="form-group-address">
+<label class="block text-[0.94rem] font-bold text-agri-text-main" for="business-address">
+            Business address
+          </label>
+<input class="w-full rounded-2xl border-gray-400 bg-white px-4 py-3.5 text-base text-agri-text-main font-normal focus:border-agri-green focus:ring-1 focus:ring-agri-green shadow-xs" id="business-address" name="businessAddress" type="text" value="12 Market Lane, Ratnagiri"/>
+</div>
+<!-- Field 3: PIN code -->
+<div class="space-y-1.5" data-purpose="form-group-pincode">
+<label class="block text-[0.94rem] font-bold text-agri-text-main" for="pin-code">
+            PIN code
+          </label>
+<input class="w-full rounded-2xl border-gray-400 bg-white px-4 py-3.5 text-base text-agri-text-main font-normal focus:border-agri-green focus:ring-1 focus:ring-agri-green shadow-xs" id="pin-code" name="pinCode" type="text" value="415612"/>
+</div>
+<!-- Field 4: Trading area (with Optional label) -->
+<div class="space-y-1.5" data-purpose="form-group-trading-area">
+<div class="flex items-center justify-between">
+<label class="block text-[0.94rem] font-bold text-agri-text-main" for="trading-area">
+              Trading area
+            </label>
+<span class="text-sm font-normal text-agri-text-muted">Optional</span>
+</div>
+<input class="w-full rounded-2xl border-gray-400 bg-white px-4 py-3.5 text-base text-agri-text-main font-normal focus:border-agri-green focus:ring-1 focus:ring-agri-green shadow-xs" id="trading-area" name="tradingArea" type="text" value="Ratnagiri, Maharashtra"/>
+</div>
+<!-- Trading Area Description Note -->
+<p class="text-[0.88rem] text-agri-text-muted leading-snug pt-1" data-purpose="field-hint">
+          Trading area helps us show nearby produce and buyers. You can leave it blank.
+        </p>
+<!-- Current Location Button -->
+<div class="pt-1 pb-4" data-purpose="action-current-location">
+<button class="w-full py-3.5 px-4 rounded-2xl border border-gray-300 bg-transparent flex items-center justify-center gap-2.5 text-agri-green font-semibold text-[0.98rem] hover:bg-gray-50 active:bg-gray-100 transition-colors" type="button">
+<!-- Location Pin / Target Icon -->
+<svg class="w-5 h-5 text-agri-green stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="7"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+<span>Use my current location</span>
+</button>
+</div>
+</form>
+<!-- END: FormFields -->
+</div>
+</main>
+<!-- END: MobileContainer -->
+</body></html>

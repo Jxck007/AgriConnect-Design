@@ -1,0 +1,304 @@
+<!DOCTYPE html><html class="h-full" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<meta content="mobile_stack" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+      }
+      body {
+        overscroll-behavior-y: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#005b3f",
+            "primary-container": "#087653",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#9dface",
+            "secondary": "#1f6a50",
+            "secondary-container": "#a8f2d1",
+            "on-secondary-container": "#277156",
+            "tertiary": "#42534c",
+            "surface": "#edfdf3",
+            "surface-bright": "#edfdf3",
+            "surface-dim": "#ceded4",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#e7f7ed",
+            "surface-container": "#e2f2e8",
+            "surface-container-high": "#dcece2",
+            "surface-container-highest": "#d6e6dd",
+            "on-surface": "#111e18",
+            "on-surface-variant": "#3e4943",
+            "outline": "#6e7a72",
+            "outline-variant": "#bec9c1",
+            "inverse-surface": "#26332d",
+            "error": "#ba1a1a"
+          },
+          fontFamily: {
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "headline-lg-mobile": ["Manrope"],
+            "metric-num": ["Manrope"],
+            "body-lg": ["Noto Sans"],
+            "body-md": ["Noto Sans"],
+            "body-sm": ["Noto Sans"],
+            "label-lg": ["Noto Sans"],
+            "label-md": ["Noto Sans"],
+            "label-sm": ["Noto Sans"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col antialiased selection:bg-secondary-container">
+<!-- 1. Top Bar -->
+<header class="fixed top-0 inset-x-0 z-40 bg-surface-container-lowest/90 backdrop-blur-md border-b border-surface-container-high pt-safe shadow-sm">
+<div class="h-14 px-4 flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<button aria-label="Go back" class="w-10 h-10 -ml-1.5 flex items-center justify-center rounded-full text-on-surface active:bg-surface-container transition-colors" onclick="history.back()" type="button" fdprocessedid="g83s4p">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-[18px] font-bold text-on-surface tracking-tight">Lot Details</h1>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Share lot" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface active:bg-surface-container transition-colors" type="button" fdprocessedid="vattsn">
+<span class="material-symbols-outlined text-[22px]">share</span>
+</button>
+<button aria-label="Bookmark lot" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface active:bg-surface-container transition-colors" type="button" fdprocessedid="uxceib">
+<span class="material-symbols-outlined text-[22px]">favorite_border</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<main class="flex-1 w-full pt-[calc(3.5rem+env(safe-area-inset-top,0px))] pb-28 px-4 flex flex-col gap-4">
+<!-- 2. Produce Hero Media -->
+<div class="relative w-full rounded-2xl overflow-hidden bg-surface-container-highest shadow-sm aspect-[16/10] mt-3"><img alt="Fresh Nashik Tomatoes" class="w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida/ALJJyrD3yQHkiAOt0RQQ-ndwIT6CvwEDVAR84qyiR5fRb4Zs7sfyPTu-V7EGXqtbKL9hinhAR7VYkNr7CDuWwEzA7MT0rvuY2yiloIci1fX1sUMrYaK6uPtfYBrUleT3JSWSyfRo9zWaOuYxqDoztuDhTB65RsBrVEcfBqZvmPSEQ6YhIJ6HWeXmvHOayDNtYt0nCgbmltC96qAASt-BK_-XWBTCl65yRyM0DC5QWimK560_DA"><div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div><div class="absolute bottom-3 left-3 right-3 flex items-center justify-between"><div class="flex items-center gap-2"><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container-lowest/95 backdrop-blur-md text-primary font-label-md text-[12px] font-bold shadow-sm"><span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">eco</span> Harvested Today</span><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white font-label-md text-[12px]"><span class="material-symbols-outlined text-[14px]">location_on</span> Nashik, MH</span></div></div></div>
+<!-- 3. Title & Key Metadata -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-surface-container-high/60">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h2 class="font-headline-lg-mobile text-[22px] leading-tight font-extrabold text-on-surface">Fresh Nashik Tomatoes</h2>
+<div class="flex items-center gap-2 mt-1.5 flex-wrap">
+<span class="font-mono text-[13px] font-semibold text-primary bg-surface-container-low px-2 py-0.5 rounded">#NSK-8492</span>
+<span class="text-outline text-[12px]">•</span>
+<span class="inline-flex items-center gap-1 text-[13px] font-medium text-secondary">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+              APMC Verified
+            </span>
+</div>
+</div>
+</div>
+<!-- Pricing & Quantity Highlight -->
+<div class="mt-4 pt-3 border-t border-surface-container-high grid grid-cols-2 gap-3">
+<div class="bg-surface-container-low/60 rounded-xl p-3">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-outline font-semibold block">Asking Rate</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-headline-lg text-[24px] font-extrabold text-primary">₹28.00</span>
+<span class="text-[13px] text-on-surface-variant font-medium">/ kg</span>
+</div>
+</div>
+<div class="bg-surface-container-low/60 rounded-xl p-3"><span class="font-label-sm text-[11px] uppercase tracking-wider text-outline font-semibold block">Available Quantity</span><div class="flex items-baseline gap-1 mt-0.5"><span class="font-headline-lg text-[24px] font-extrabold text-on-surface">2,400</span><span class="text-[13px] text-on-surface-variant font-medium">kg</span></div></div>
+</div>
+</div>
+<!-- 6. Bidding Activity Banner -->
+
+<!-- 4. Key Lot Specs Grid -->
+
+<!-- 5. Seller Summary Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-surface-container-high/60"><div class="flex items-center justify-between mb-3">
+  <h3 class="font-headline-sm text-[15px] font-bold text-on-surface flex items-center gap-1.5">
+    <span class="material-symbols-outlined text-[18px] text-primary">verified_user</span>
+    Seller Information
+  </h3>
+  <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-secondary bg-surface-container-low px-2 py-0.5 rounded-full">
+    <span class="material-symbols-outlined text-[13px]">lock</span>
+    Anonymous Deal
+  </span>
+</div>
+<div class="flex items-center gap-3">
+  <div class="w-12 h-12 rounded-full bg-secondary-container text-primary font-headline-sm flex items-center justify-center flex-shrink-0 border border-secondary/20">
+    <span class="material-symbols-outlined text-[24px]">shield_person</span>
+  </div>
+  <div class="min-w-0 flex-1">
+    <div class="flex items-center gap-1">
+      <h4 class="font-headline-sm text-[15px] font-bold text-on-surface truncate">Verified Grower #RP-492</h4>
+      <span class="material-symbols-outlined text-primary text-[17px] flex-shrink-0" style="font-variation-settings: 'FILL' 1;">verified</span>
+    </div>
+    <p class="text-[12px] text-on-surface-variant font-medium">FPO Member · Nashik District</p>
+    <div class="flex items-center gap-3 mt-1 text-[12px]">
+      <span class="inline-flex items-center gap-0.5 font-bold text-on-surface">
+        <span class="material-symbols-outlined text-amber-500 text-[15px]" style="font-variation-settings: 'FILL' 1;">star</span>
+        4.8 <span class="text-outline font-normal">(142 deals)</span>
+      </span>
+      <span class="text-outline">•</span>
+      <span class="text-primary font-semibold">98% Fulfillment</span>
+    </div>
+  </div>
+</div>
+<div class="mt-3 pt-2.5 border-t border-surface-container-high/60 flex items-center gap-1.5 text-on-surface-variant font-body-sm text-[11px]">
+  <span class="material-symbols-outlined text-[15px] text-outline flex-shrink-0">info</span>
+  <span>Full identity &amp; contact details unlock after deal is accepted</span>
+</div></div><div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-surface-container-high/60 flex flex-col gap-3"><div class="flex items-center justify-between"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-[20px]">gavel</span><h3 class="font-headline-sm text-[16px] font-bold text-on-surface">Make Your Offer</h3></div><span class="text-[11px] font-semibold text-secondary bg-surface-container-low px-2 py-0.5 rounded-full flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">verified</span>Escrow Secured</span></div><p class="text-[12px] text-on-surface-variant">Submit a competitive price per kg for the full 2,400 kg lot.</p><div class="bg-surface-container-low/60 rounded-xl p-3 border border-surface-container-high/60 flex flex-col gap-2.5"><div><div class="flex items-center justify-between mb-1.5"><label class="font-label-sm text-[11px] uppercase tracking-wider text-outline font-semibold">Your Offer Rate</label><span class="text-[12px] text-primary font-medium font-mono">Asking: ₹28.00/kg</span></div><div class="flex items-center gap-2"><div class="relative flex-1 flex items-center"><span class="absolute left-3 font-bold text-outline text-[16px]">₹</span><input id="inlineOfferInput" class="w-full h-11 pl-8 pr-12 rounded-xl bg-surface-container-lowest font-headline-sm text-[17px] font-bold text-on-surface border border-surface-container-high focus:outline-none focus:border-primary" type="number" step="0.10" value="28.00"><span class="absolute right-3 text-[12px] font-semibold text-outline">/ kg</span></div></div></div><div class="flex items-center gap-1.5"><span class="text-[11px] text-outline font-medium mr-1">Quick fill:</span><button type="button" onclick="document.getElementById('inlineOfferInput').value='27.00'; document.getElementById('inlineOfferTotal').textContent='₹64,800.00';" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors">₹27.00</button><button type="button" onclick="document.getElementById('inlineOfferInput').value='28.00'; document.getElementById('inlineOfferTotal').textContent='₹67,200.00';" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-secondary-container text-on-secondary-container transition-colors">₹28.00 (Asking)</button><button type="button" onclick="document.getElementById('inlineOfferInput').value='29.00'; document.getElementById('inlineOfferTotal').textContent='₹69,600.00';" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors">₹29.00</button></div></div><div class="p-3 rounded-xl bg-surface-container flex items-center justify-between"><div class="flex flex-col"><span class="text-[12px] text-on-surface-variant font-medium">Total Offer Value</span><span class="text-[11px] text-outline">Full lot 2,400 kg · Escrow secured</span></div><span id="inlineOfferTotal" class="font-headline-sm text-[18px] text-primary font-extrabold">₹67,200.00</span></div></div>
+<!-- 7. Logistics & Payment Guarantees -->
+
+</main>
+<!-- 8. Sticky Bottom Bar -->
+<div class="fixed bottom-0 inset-x-0 z-40 bg-surface-container-lowest border-t border-surface-container-high px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+<div class="max-w-md mx-auto flex items-center gap-4">
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-[11px] text-outline uppercase font-semibold tracking-wider">Asking Rate</span>
+<div class="flex items-baseline gap-0.5">
+<span class="font-headline-lg text-[22px] font-extrabold text-on-surface">₹28.00</span>
+<span class="text-[12px] text-outline font-semibold">/kg</span>
+</div>
+</div>
+<button class="flex-1 h-12 bg-primary hover:bg-primary-container active:bg-secondary text-white rounded-xl font-headline-sm text-[15px] font-bold flex items-center justify-center gap-2 shadow-sm transition-transform active:scale-[0.98]" id="placeBidBtn" type="button" fdprocessedid="re6i"><span>Submit Offer</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+</div>
+</div>
+<!-- Quick Bid Modal Drawer -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none flex flex-col justify-end" id="bidDrawer">
+<div class="w-full bg-surface-container-lowest rounded-t-3xl p-5 shadow-2xl transform translate-y-full transition-transform duration-300 max-w-md mx-auto pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]" id="drawerContent">
+<div class="w-12 h-1 bg-surface-container-highest rounded-full mx-auto mb-4"></div>
+<div class="flex items-center justify-between mb-3">
+<div>
+<h3 class="font-headline-sm text-[18px] font-bold text-on-surface">Place Purchase Bid</h3>
+<p class="font-body-sm text-[12px] text-outline">Lot #NSK-8492 · 2,400 kg total available</p>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container" id="closeDrawerBtn" type="button" fdprocessedid="7ytlee">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-3 my-2">
+<div>
+<label class="text-[12px] font-bold text-on-surface block mb-1">Your Offer Price (₹/kg)</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 font-bold text-outline text-[16px]">₹</span>
+<input class="w-full h-12 pl-8 pr-12 rounded-xl bg-surface-container-low font-headline-sm text-[17px] font-bold text-on-surface border border-surface-container-high focus:outline-none focus:border-primary" id="bidAmount" min="25.00" step="0.10" type="number" value="27.80" fdprocessedid="3yjnpl">
+<span class="absolute right-3 text-[12px] font-semibold text-outline">/ kg</span>
+</div>
+<span class="text-[11px] font-semibold text-primary mt-1 block">Higher than current top bid by ₹0.30/kg</span>
+</div>
+<div>
+<label class="text-[12px] font-bold text-on-surface block mb-1">Quantity Required</label>
+<div class="relative flex items-center">
+<input class="w-full h-12 px-3 rounded-xl bg-surface-container-low font-headline-sm text-[17px] font-bold text-on-surface border border-surface-container-high focus:outline-none focus:border-primary" id="bidQty" max="2400" min="500" step="100" type="number" value="1200" fdprocessedid="tlgxr5">
+<span class="absolute right-3 text-[12px] font-semibold text-outline">kg</span>
+</div>
+<span class="text-[11px] text-outline mt-1 block">Max. 2,400 kg</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container flex items-center justify-between mt-1">
+<span class="text-[13px] text-on-surface-variant font-medium">Estimated Order Value</span>
+<span class="font-headline-sm text-[18px] text-primary font-extrabold" id="totalValue">₹33,360</span>
+</div>
+</div>
+<button class="w-full mt-4 h-12 bg-primary active:bg-secondary text-white rounded-xl font-headline-sm text-[15px] font-bold flex items-center justify-center gap-2 shadow-md transition-all" id="confirmBidBtn" type="button" fdprocessedid="h7r51d">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Authorize &amp; Submit Bid</span>
+</button>
+</div>
+</div>
+<script>
+    (() => {
+      const placeBidBtn = document.getElementById('placeBidBtn');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const bidDrawer = document.getElementById('bidDrawer');
+      const drawerContent = document.getElementById('drawerContent');
+      const bidAmount = document.getElementById('bidAmount');
+      const bidQty = document.getElementById('bidQty');
+      const totalValue = document.getElementById('totalValue');
+      const confirmBidBtn = document.getElementById('confirmBidBtn');
+
+      function openModal() {
+        bidDrawer.classList.remove('opacity-0', 'pointer-events-none');
+        bidDrawer.classList.add('opacity-100');
+        drawerContent.classList.remove('translate-y-full');
+        drawerContent.classList.add('translate-y-0');
+      }
+
+      function closeModal() {
+        drawerContent.classList.remove('translate-y-0');
+        drawerContent.classList.add('translate-y-full');
+        bidDrawer.classList.remove('opacity-100');
+        bidDrawer.classList.add('opacity-0', 'pointer-events-none');
+      }
+
+      function updateTotal() {
+        const price = parseFloat(bidAmount.value) || 0;
+        const qty = parseFloat(bidQty.value) || 0;
+        const total = price * qty;
+        totalValue.textContent = '₹' + Math.round(total).toLocaleString('en-IN');
+      }
+
+      if (placeBidBtn) placeBidBtn.addEventListener('click', openModal);
+      if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeModal);
+      if (bidDrawer) {
+        bidDrawer.addEventListener('click', (e) => {
+          if (e.target === bidDrawer) closeModal();
+        });
+      }
+
+      if (bidAmount) bidAmount.addEventListener('input', updateTotal);
+      if (bidQty) bidQty.addEventListener('input', updateTotal);
+
+      if (confirmBidBtn) {
+        confirmBidBtn.addEventListener('click', () => {
+          confirmBidBtn.disabled = true;
+          confirmBidBtn.innerHTML = `
+            <span class="material-symbols-outlined text-[20px] animate-spin">refresh</span>
+            <span>Transmitting Bid...</span>
+          `;
+          setTimeout(() => {
+            confirmBidBtn.innerHTML = `
+              <span class="material-symbols-outlined text-[20px]">done_all</span>
+              <span>Bid Dispatched to Mandi!</span>
+            `;
+            setTimeout(() => {
+              closeModal();
+              confirmBidBtn.disabled = false;
+              confirmBidBtn.innerHTML = `
+                <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                <span>Authorize & Submit Bid</span>
+              `;
+            }, 1200);
+          }, 900);
+        });
+      }
+    })();
+  </script>
+
+
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span>
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span>
+
+</body></html>

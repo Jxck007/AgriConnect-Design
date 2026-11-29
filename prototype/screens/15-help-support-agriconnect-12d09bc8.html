@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Help &amp; Support - AgriConnect</title>
+<!-- Tailwind CSS v3 with forms and container-queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#f7f9f6',
+              primary: '#164834',
+              heading: '#1a1f1d',
+              border: '#e2e8e3'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-layout">
+    body {
+      background-color: #f7f9f6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    /* Hide summary disclosure triangle */
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details summary {
+      list-style: none;
+    }
+  </style>
+</head>
+<body class="bg-brand-bg text-brand-heading min-h-screen flex justify-center">
+<!-- Mobile screen container mimicking 390x844 viewport -->
+<div class="w-full max-w-[390px] min-h-[844px] flex flex-col px-6 pt-3 pb-8 select-none" data-purpose="mobile-viewport">
+<!-- BEGIN: iOSStatusBar -->
+<header class="flex justify-between items-center text-sm font-semibold tracking-tight text-neutral-900 pt-1 pb-4" data-purpose="status-bar">
+<!-- iOS Clock / Left status -->
+<span>9:41</span>
+<!-- App Brand header indicator -->
+<span class="font-bold tracking-tight text-neutral-900">AgriConnect</span>
+</header>
+<!-- END: iOSStatusBar -->
+<!-- BEGIN: NavigationBar -->
+<nav class="flex items-center space-x-3 mt-1 mb-8" data-purpose="navigation-bar">
+<!-- Back button link -->
+<button class="text-brand-primary font-bold text-base hover:opacity-80 transition-opacity flex items-center" type="button">
+        Back
+      </button>
+<!-- Sub-navigation title -->
+<span class="text-brand-primary font-bold text-base">
+        Help &amp; support
+      </span>
+</nav>
+<!-- END: NavigationBar -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 flex flex-col" data-purpose="main-content">
+<!-- Main Page Title -->
+<h1 class="text-3xl font-extrabold text-neutral-900 tracking-tight mb-6" data-purpose="page-title">
+        Help &amp; support
+      </h1>
+<!-- BEGIN: AccordionList -->
+<section aria-label="Support topics" class="flex flex-col" data-purpose="help-topics-accordion">
+<!-- Accordion Item: Buying -->
+<details class="group border-b border-brand-border py-4 transition-colors" data-purpose="accordion-item">
+<summary class="flex items-center justify-between cursor-pointer focus:outline-none">
+<span class="text-lg font-bold text-neutral-900">Buying</span>
+<span class="text-xl font-normal text-neutral-700 leading-none group-open:rotate-45 transition-transform duration-200">
+              +
+            </span>
+</summary>
+<div class="mt-3 text-sm text-neutral-600 leading-relaxed pr-4">
+            Learn about discovering fresh agricultural products, placing direct purchase orders, delivery terms, and payment safeguards.
+          </div>
+</details>
+<!-- Accordion Item: Selling -->
+<details class="group border-b border-brand-border py-4 transition-colors" data-purpose="accordion-item">
+<summary class="flex items-center justify-between cursor-pointer focus:outline-none">
+<span class="text-lg font-bold text-neutral-900">Selling</span>
+<span class="text-xl font-normal text-neutral-700 leading-none group-open:rotate-45 transition-transform duration-200">
+              +
+            </span>
+</summary>
+<div class="mt-3 text-sm text-neutral-600 leading-relaxed pr-4">
+            Guidance for farmers and producers on cataloging crops, setting prices, logistics support, and receiving payouts.
+          </div>
+</details>
+<!-- Accordion Item: Bidding -->
+<details class="group border-b border-brand-border py-4 transition-colors" data-purpose="accordion-item">
+<summary class="flex items-center justify-between cursor-pointer focus:outline-none">
+<span class="text-lg font-bold text-neutral-900">Bidding</span>
+<span class="text-xl font-normal text-neutral-700 leading-none group-open:rotate-45 transition-transform duration-200">
+              +
+            </span>
+</summary>
+<div class="mt-3 text-sm text-neutral-600 leading-relaxed pr-4">
+            Participate in bulk crop auctions, monitor real-time bids, and understand reserve price settlements.
+          </div>
+</details>
+<!-- Accordion Item: Verification -->
+<details class="group border-b border-brand-border py-4 transition-colors" data-purpose="accordion-item">
+<summary class="flex items-center justify-between cursor-pointer focus:outline-none">
+<span class="text-lg font-bold text-neutral-900">Verification</span>
+<span class="text-xl font-normal text-neutral-700 leading-none group-open:rotate-45 transition-transform duration-200">
+              +
+            </span>
+</summary>
+<div class="mt-3 text-sm text-neutral-600 leading-relaxed pr-4">
+            Step-by-step KYC process for agricultural merchants, farm validation badges, and regulatory quality certifications.
+          </div>
+</details>
+<!-- Accordion Item: Subscription -->
+<details class="group border-b border-brand-border py-4 transition-colors" data-purpose="accordion-item">
+<summary class="flex items-center justify-between cursor-pointer focus:outline-none">
+<span class="text-lg font-bold text-neutral-900">Subscription</span>
+<span class="text-xl font-normal text-neutral-700 leading-none group-open:rotate-45 transition-transform duration-200">
+              +
+            </span>
+</summary>
+<div class="mt-3 text-sm text-neutral-600 leading-relaxed pr-4">
+            Details on AgriConnect premium tiers, wholesale market price insights, invoicing, and auto-renewal options.
+          </div>
+</details>
+<!-- Accordion Item: Account management -->
+<details class="group border-b border-brand-border py-4 transition-colors" data-purpose="accordion-item">
+<summary class="flex items-center justify-between cursor-pointer focus:outline-none">
+<span class="text-lg font-bold text-neutral-900">Account management</span>
+<span class="text-xl font-normal text-neutral-700 leading-none group-open:rotate-45 transition-transform duration-200">
+              +
+            </span>
+</summary>
+<div class="mt-3 text-sm text-neutral-600 leading-relaxed pr-4">
+            Update contact info, manage two-factor authentication, modify notification preferences, or request data deletion.
+          </div>
+</details>
+</section>
+<!-- END: AccordionList -->
+</main>
+<!-- END: MainContent -->
+</div>
+</body></html>

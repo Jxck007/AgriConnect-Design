@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Account Ready - AgriConnect</title>
+<!-- Tailwind CSS v3 CDN with forms and container-queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#185339',
+              light: '#e5f0ea',
+              dark: '#123e2b',
+              charcoal: '#171d1a'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="base-styling">
+    body {
+      background-color: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="p-0 sm:p-4">
+<!-- BEGIN: MobileContainer -->
+<!-- Target device dimensions: 390px x 844px -->
+<main class="w-[390px] h-[844px] bg-[#fbfbf9] flex flex-col justify-between px-6 pt-6 pb-8 shadow-2xl relative rounded-[32px] overflow-hidden border border-[#eaeaea]">
+<div>
+<!-- BEGIN: NavigationHeader -->
+<header class="flex items-center justify-between relative h-12 w-full mb-4">
+<!-- Back Button -->
+<button aria-label="Go back" class="w-12 h-12 bg-white rounded-full flex items-center justify-center border border-gray-200/80 shadow-sm active:scale-95 transition-transform" type="button">
+<svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Brand Title -->
+<div class="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2">
+<span class="text-xl font-semibold text-[#185339] tracking-tight">AgriConnect</span>
+</div>
+<!-- Spacer for balanced header alignment -->
+<div class="w-12 h-12"></div>
+</header>
+<!-- END: NavigationHeader -->
+<!-- BEGIN: HeroIllustration -->
+<section class="flex justify-center items-center mt-2 mb-6" data-purpose="mascot-illustration">
+<!-- Exact asset or fallback character vector representation -->
+<div class="w-48 h-40 flex items-center justify-center relative">
+<img alt="AgriConnect Mascot Verified" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9PfS2S8ecuwwB-u7A7paxHnRP36ZqK2kKlIox4EqikBS9mo-ckfR2M7gkZhYUbqZtR1R0Yi8Z9KfIJEEcpCjnTjFR5woY5InK_NnEfvoSlEA70JGcNLh3QQBIk5bcHLedQhXXOkibBvgzz0YbYjriv1XwGkP2NZ_PdO9jg4A0M6MFflrgLMkLkN-0DE3LZp5HNIhCWLN-DvUOPMJk9B6Iq-5bz8jJbRf1ayYFWaTTp98ZjJNEmukFEg"/>
+<!-- Fallback SVG in case image fails to load in preview environment -->
+<svg class="hidden w-44 h-36" fill="none" viewbox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+<!-- Leaf Sprout on Head -->
+<path d="M78 28C68 12 52 14 52 14C52 14 50 30 68 38C76 41 78 36 78 28Z" fill="#5b9343" stroke="#254316" stroke-linecap="round" stroke-width="2"></path>
+<path d="M84 26C95 10 110 12 110 12C110 12 112 28 94 36C86 40 84 34 84 26Z" fill="#6ba850" stroke="#254316" stroke-linecap="round" stroke-width="2"></path>
+<!-- Mascot Body -->
+<path d="M80 34C54 34 46 64 46 88C46 110 60 124 80 124C100 124 114 110 114 88C114 64 106 34 80 34Z" fill="#f6c278" stroke="#332410" stroke-width="2"></path>
+<!-- Cute Face -->
+<ellipse cx="68" cy="80" fill="#1b1814" rx="3.5" ry="5.5"></ellipse>
+<ellipse cx="92" cy="80" fill="#1b1814" rx="3.5" ry="5.5"></ellipse>
+<path d="M72 95C76 102 84 102 88 95" fill="#c64747" stroke="#332410" stroke-linecap="round" stroke-width="2"></path>
+<!-- Pointing Hand Left -->
+<path d="M46 92L32 98C30 99 28 98 29 95L38 88" fill="#e5b26b" stroke="#332410" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Right Hand Holding Badge -->
+<rect fill="#75c043" height="40" rx="8" stroke="#2a4e17" stroke-width="2.5" width="34" x="110" y="54"></rect>
+<!-- Inner Badge Checkmark Screen -->
+<rect fill="#ffffff" height="32" rx="5" width="26" x="114" y="58"></rect>
+<!-- Shield shape checkmark -->
+<path d="M127 63L135 66V75C135 80 127 85 127 85C127 85 119 80 119 75V66L127 63Z" fill="#38a169"></path>
+<path d="M123 74L126 77L132 71" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<!-- Sparkles/Rays -->
+<path d="M127 46V50M115 48L118 51M139 48L136 51" stroke="#eab308" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+</div>
+</section>
+<!-- END: HeroIllustration -->
+<!-- BEGIN: HeadlineAndDescription -->
+<section class="text-left" data-purpose="text-content">
+<!-- Main Title -->
+<h1 class="text-[32px] leading-tight font-extrabold text-[#111827] tracking-tight mb-3">
+          You’re ready to trade
+        </h1>
+<!-- Description Subtext -->
+<p class="text-[17px] leading-relaxed text-[#4b5563] font-normal mb-6 pr-2">
+          Your account has been verified. Start exploring produce and trading opportunities.
+        </p>
+</section>
+<!-- END: HeadlineAndDescription -->
+<!-- BEGIN: PreferencePill -->
+<section data-purpose="preference-card">
+<!-- Info Pill Container -->
+<div class="bg-[#e4efe7] rounded-xl px-4 py-3.5 flex items-center">
+<p class="text-[15px] font-semibold text-[#185339]">
+            Trading preference · Buy produce
+          </p>
+</div>
+</section>
+<!-- END: PreferencePill -->
+</div>
+<!-- BEGIN: BottomAction -->
+<footer data-purpose="bottom-navigation">
+<button class="w-full bg-[#185339] hover:bg-[#123e2b] active:scale-[0.99] text-white font-semibold text-lg py-4 px-6 rounded-2xl transition duration-150 ease-in-out shadow-sm flex items-center justify-center cursor-pointer" type="button">
+        Open marketplace
+      </button>
+</footer>
+<!-- END: BottomAction -->
+</main>
+<!-- END: MobileContainer -->
+</body></html>

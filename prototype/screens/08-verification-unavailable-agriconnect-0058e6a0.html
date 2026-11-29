@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=390, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AgriConnect - Mobile Verification Unavailable</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'agri-green': '#185339',
+            'agri-green-dark': '#13422e',
+            'agri-bg': '#fbfbf7',
+            'agri-cream-badge': '#fef1d6',
+            'agri-gold': '#b98c3e',
+            'agri-text-dark': '#1a221f',
+            'agri-text-muted': '#586761',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Precise Layout and Elements -->
+<style data-purpose="custom-layout">
+    body {
+      background-color: #f2f4f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Screen frame matching exact 390x844 dimensions */
+    .mobile-screen-container {
+      width: 390px;
+      height: 844px;
+      position: relative;
+      background-color: #fbfbf7;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+<!-- BEGIN: MobileDeviceContainer -->
+<main class="mobile-screen-container" data-purpose="verification-unavailable-screen">
+<!-- Top Padding / Safe Area -->
+<div class="h-6 w-full flex-shrink-0"></div>
+<!-- BEGIN: TopNavigation -->
+<header class="relative px-6 py-2 flex items-center justify-between flex-shrink-0" data-purpose="navigation-header">
+<!-- Back Arrow Button -->
+<button aria-label="Go back" class="w-12 h-12 rounded-full border border-gray-200 bg-white flex items-center justify-center text-gray-700 shadow-sm active:scale-95 transition-transform" data-purpose="back-button" type="button">
+<svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- AgriConnect Logo/Title -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<h1 class="text-[21px] font-bold tracking-tight text-agri-green flex items-center" data-purpose="app-branding">
+          AgriConnect
+        </h1>
+</div>
+<!-- Spacer for flex alignment -->
+<div aria-hidden="true" class="w-12 h-12 pointer-events-none"></div>
+</header>
+<!-- END: TopNavigation -->
+<!-- BEGIN: ProgressAndStepIndicator -->
+<section class="px-6 pt-5 pb-3 flex-shrink-0" data-purpose="progress-tracker">
+<!-- Progress Bar Track (Step 2 of 8 = 25%) -->
+<div class="w-full bg-[#e3e7e4] h-[5px] rounded-full overflow-hidden" data-purpose="progress-bar-container">
+<div class="bg-agri-green h-full w-1/4 rounded-full" data-purpose="progress-bar-fill"></div>
+</div>
+<!-- Step Counter and Current Activity -->
+<div class="flex justify-between items-center mt-3 text-[12px] font-semibold tracking-wide text-agri-green" data-purpose="step-labels">
+<span class="tracking-wider uppercase">STEP 2 OF 8</span>
+<span class="text-[#51655b] font-medium text-[13px]">Mobile verification</span>
+</div>
+</section>
+<!-- END: ProgressAndStepIndicator -->
+<!-- Scrollable / Flexible Content Area -->
+<div class="px-6 flex-1 flex flex-col justify-between overflow-y-auto">
+<!-- BEGIN: IllustrationAndHeadlines -->
+<div class="pt-2 flex flex-col items-start" data-purpose="main-feedback-content">
+<!-- Visual Icon Graphic -->
+<div class="w-full flex justify-center py-2" data-purpose="status-illustration">
+<div class="w-36 h-36 rounded-[34px] bg-[#feeed1] flex items-center justify-center relative shadow-sm">
+<!-- Concentric decorative circles -->
+<div class="w-28 h-28 rounded-full border border-[#e8cda1] absolute"></div>
+<div class="w-24 h-24 rounded-full border border-[#dfc294] absolute"></div>
+<!-- Graphic Element: Phone with arrows and plus -->
+<div class="relative flex items-center justify-center z-10 text-[#a0742f]">
+<!-- Left Chevron bracket -->
+<svg class="w-3.5 h-6 mr-1.5 stroke-current" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 10 18">
+<path d="M8 1L2 9L8 17"></path>
+</svg>
+<!-- Line-art Mobile Device -->
+<div class="w-5 h-11 border-2 border-[#a0742f] rounded-[6px] relative flex flex-col items-center justify-between py-1 bg-transparent">
+<!-- Top speaker line -->
+<div class="w-2 h-[1.5px] bg-[#a0742f] rounded-full"></div>
+<!-- Plus icon center -->
+<div class="text-[#a0742f] flex items-center justify-center leading-none text-xs font-bold font-sans">
+                  +
+                </div>
+<!-- Bottom home button line -->
+<div class="w-2 h-[1.5px] bg-[#a0742f] rounded-full"></div>
+</div>
+<!-- Right Chevron bracket -->
+<svg class="w-3.5 h-6 ml-1.5 stroke-current" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 10 18">
+<path d="M2 1L8 9L2 17"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Center Badge Label -->
+<div class="w-full flex justify-center mt-3 mb-2" data-purpose="section-subtitle">
+<span class="text-[14px] font-semibold text-[#485952]">
+            Mobile verification
+          </span>
+</div>
+<!-- Headline Message -->
+<h2 class="text-[31px] leading-[1.18] font-bold text-[#1b2320] tracking-tight mt-1 mb-3.5 text-left" data-purpose="primary-heading">
+          We can’t verify this number right now
+        </h2>
+<!-- Description Paragraph -->
+<p class="text-[15.5px] leading-[1.45] text-[#55655f] font-normal mb-5 text-left" data-purpose="supporting-message">
+          We couldn’t send a verification code. Check your connection and try again, or update your mobile number.
+        </p>
+<!-- BEGIN: NextStepCard -->
+<section class="w-full bg-white border border-[#e1e6e2] rounded-2xl p-4 shadow-sm" data-purpose="next-step-card">
+<h3 class="text-[15.5px] font-bold text-[#1a221f] mb-1">
+            Next step
+          </h3>
+<p class="text-[14px] text-[#63726c] leading-snug">
+            Your details are saved on this device.
+          </p>
+</section>
+<!-- END: NextStepCard -->
+</div>
+<!-- END: IllustrationAndHeadlines -->
+<!-- BEGIN: ActionButtonsGroup -->
+<footer class="w-full pt-4 pb-8 space-y-3 flex-shrink-0" data-purpose="bottom-actions">
+<!-- Primary Action Button -->
+<button class="w-full bg-agri-green hover:bg-agri-green-dark active:scale-[0.99] transition-all text-white text-[16px] font-bold h-[54px] rounded-xl flex items-center justify-center shadow-sm" data-purpose="try-again-button" type="button">
+          Try again
+        </button>
+<!-- Secondary Action Button -->
+<button class="w-full bg-white hover:bg-gray-50 active:scale-[0.99] transition-all border border-[#d2dbd5] text-agri-green text-[16px] font-bold h-[54px] rounded-xl flex items-center justify-center shadow-sm" data-purpose="change-number-button" type="button">
+          Change mobile number
+        </button>
+</footer>
+<!-- END: ActionButtonsGroup -->
+</div>
+</main>
+<!-- END: MobileDeviceContainer -->
+</body></html>

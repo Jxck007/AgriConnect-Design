@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Interactive AgriConnect app prototype built from Stitch screens.">
+  <title>AgriConnect · Interactive prototype</title>
+  <link rel="stylesheet" href="./prototype/prototype.css">
+  <script type="module" src="./prototype/prototype.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="AgriConnect prototype home"><span class="brand-mark" aria-hidden="true">A</span><span>AgriConnect</span></a>
+    <span class="demo-tag">Interactive prototype · Fictional demo data</span>
+    <a class="gallery-link" href="./gallery.html">Screen gallery</a>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar" aria-label="Prototype navigation">
+      <div class="sidebar-intro"><p class="eyebrow">APP PREVIEW</p><h1>Explore the full flow</h1><p>Move through onboarding, switch roles, place bids, negotiate, and follow a deal to contact unlock.</p></div>
+      <label class="search-label" for="screen-search">Find a screen</label>
+      <input id="screen-search" type="search" placeholder="Search all 79 screens" autocomplete="off">
+      <div id="flow-list" class="flow-list"></div>
+      <p class="sidebar-note">Buttons and navigation are simulated locally. No account, payment, SMS, or marketplace data is sent.</p>
+    </aside>
+    <section class="preview-column" aria-label="App screen preview">
+      <div class="flow-toolbar">
+        <label for="flow-select">Journey</label>
+        <select id="flow-select" aria-label="Choose a prototype journey"></select>
+        <button id="restart" class="quiet-button" type="button">Restart</button>
+      </div>
+      <div class="screen-meta"><div><p class="eyebrow" id="journey-label"></p><h2 id="screen-title">Loading prototype…</h2></div><p id="step-count" class="step-count"></p></div>
+      <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+      <div class="device-stage"><iframe id="app-screen" title="AgriConnect app screen" allow="clipboard-read; clipboard-write"></iframe></div>
+      <div class="prototype-controls">
+        <button id="previous" class="secondary-button" type="button">← Previous</button>
+        <p id="control-hint">Use the screen controls or continue the guided journey.</p>
+        <button id="continue" class="primary-button" type="button">Continue →</button>
+      </div>
+      <p class="mobile-note">Demo only. Changes stay in this browser session; there is no backend.</p>
+    </section>
+  </main>
+</body>
+</html>

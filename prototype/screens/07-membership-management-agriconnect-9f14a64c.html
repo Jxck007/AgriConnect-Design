@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AgriConnect - Membership Active</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Custom Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+          },
+          colors: {
+            'app-bg': '#f9faf6',
+            'app-forest': '#174f38',
+            'app-forest-hover': '#113c2b',
+            'app-text-main': '#1b2220',
+            'app-text-muted': '#58625e',
+            'app-text-subtle': '#636c67',
+          }
+        }
+      }
+    };
+  </script>
+<!-- Base Document Styles -->
+<style data-purpose="base-styles">
+    body {
+      background-color: #f0f2ee;
+      margin: 0;
+      padding: 0;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<!-- Mobile iOS Frame Container (390px x 844px) -->
+<main class="w-[390px] h-[844px] bg-[#f9faf6] flex flex-col justify-between px-6 pt-12 pb-8 relative overflow-hidden select-none shadow-2xl">
+<!-- BEGIN: TopNavigationAndContent -->
+<div class="flex flex-col w-full" data-purpose="top-content-wrapper">
+<!-- BEGIN: NavigationBar -->
+<nav class="pt-2 pb-6" data-purpose="screen-navigation">
+<button aria-label="Go back" class="text-[#1e4839] hover:opacity-75 transition-opacity p-1 -ml-1 inline-flex items-center justify-center cursor-pointer" type="button">
+<!-- Back Chevron Icon -->
+<svg class="w-4 h-4 stroke-[2.25]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
+<polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+</button>
+</nav>
+<!-- END: NavigationBar -->
+<!-- BEGIN: HeaderSection -->
+<header class="mt-2 mb-8" data-purpose="page-header">
+<h1 class="text-[27px] font-bold text-[#1b2220] tracking-tight leading-tight">
+          Membership active
+        </h1>
+<p class="text-[14.5px] font-medium text-[#5c6861] mt-2.5 leading-relaxed">
+          Your membership is shared across Buyer and Grower.
+        </p>
+</header>
+<!-- END: HeaderSection -->
+<!-- BEGIN: MembershipInfoCard -->
+<section data-purpose="membership-summary-card">
+<div class="bg-white rounded-[18px] p-5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] border border-neutral-100/80">
+<h2 class="text-[17px] font-semibold text-[#1c2420] tracking-tight">
+            Current membership
+          </h2>
+<p class="text-[13.5px] font-medium text-[#5e6b64] mt-1.5 leading-normal">
+            Your plan, renewal date and payment activity appear here.
+          </p>
+</div>
+</section>
+<!-- END: MembershipInfoCard -->
+</div>
+<!-- END: TopNavigationAndContent -->
+<!-- BEGIN: FooterActionSection -->
+<footer class="w-full flex flex-col" data-purpose="bottom-actions">
+<!-- Account renewal information line -->
+<p class="text-[13px] font-medium text-[#55625c] mb-6">
+        Next renewal date · shown from your account
+      </p>
+<!-- Primary Action Button -->
+<button class="w-full bg-[#1b4d3a] hover:bg-[#153f2f] active:scale-[0.99] text-white text-[15px] font-medium py-3.5 px-4 rounded-xl shadow-sm text-left pl-5 transition-all cursor-pointer" data-purpose="view-activity-button" type="button">
+        View membership activity
+      </button>
+</footer>
+<!-- END: FooterActionSection -->
+</main>
+</body></html>

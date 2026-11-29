@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriConnect - Membership Plans</title>
+<!-- Tailwind CSS v3 CDN with forms and container queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary: '#184d3b',
+              accent: '#1e5d48',
+              surface: '#fbfbf8',
+              banner: '#e5eee7',
+              subtle: '#626d67',
+              border: '#e4e8e5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="base-layout">
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f5f1;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+<style data-purpose="illustrations">
+    /* Subtle bounce animation for the sprout mascot */
+    @keyframes subtle-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .mascot-float {
+      animation: subtle-float 3.5s ease-in-out infinite;
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="flex items-center justify-center min-h-screen p-0 sm:p-4">
+<!-- BEGIN: MobileDeviceContainer -->
+<!-- Constrained precisely to 390x844 dimensions matching iOS viewport specifications -->
+<div class="relative w-[390px] h-[844px] bg-[#fbfcf8] flex flex-col justify-between overflow-hidden shadow-2xl sm:rounded-[44px] border border-gray-100">
+<!-- Top Content Area -->
+<div class="px-6 pt-12 flex-1 flex flex-col overflow-y-auto no-scrollbar">
+<!-- BEGIN: NavigationHeader -->
+<nav class="mb-8" data-purpose="screen-navigation">
+<button aria-label="Go back" class="p-1 -ml-1 text-[#1c4d3b] hover:opacity-75 transition-opacity" type="button">
+<!-- Back arrow chevron -->
+<svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15.75 19.5L8.25 12l7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</nav>
+<!-- END: NavigationHeader -->
+<!-- BEGIN: TitleSection -->
+<section class="mb-7" data-purpose="heading-section">
+<h1 class="text-[28px] font-bold text-gray-900 tracking-tight leading-tight mb-2">Membership</h1>
+<p class="text-[15px] font-normal leading-relaxed text-[#5f6c65]">
+          Choose a membership for your Buyer and Grower account.
+        </p>
+</section>
+<!-- END: TitleSection -->
+<!-- BEGIN: MembershipPlansSelection -->
+<div class="flex flex-col gap-3" data-purpose="plan-selection-group">
+<!-- Option 1: Monthly Membership (Selected state) -->
+<article aria-pressed="true" class="relative bg-white border-2 border-[#184d3b] rounded-2xl p-[18px] flex items-center justify-between cursor-pointer transition-all shadow-sm" data-purpose="plan-card-monthly" role="button" tabindex="0">
+<div>
+<h2 class="text-[16px] font-bold text-gray-900 leading-snug mb-0.5">Monthly membership</h2>
+<p class="text-[14px] text-[#6b7770]">Price to be confirmed</p>
+</div>
+<!-- Chevron Indicator -->
+<div class="text-[#3b4b43] pl-2">
+<svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8.25 4.5l7.5 7.5-7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</article>
+<!-- Option 2: Annual Membership -->
+<article aria-pressed="false" class="relative bg-white border border-[#e4e8e5] rounded-2xl p-[18px] flex items-center justify-between cursor-pointer hover:border-gray-300 transition-all" data-purpose="plan-card-annual" role="button" tabindex="0">
+<div>
+<h2 class="text-[16px] font-bold text-gray-900 leading-snug mb-0.5">Annual membership</h2>
+<p class="text-[14px] text-[#6b7770]">Price to be confirmed</p>
+</div>
+<!-- Chevron Indicator -->
+<div class="text-[#3b4b43] pl-2">
+<svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8.25 4.5l7.5 7.5-7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</article>
+<!-- Option 3: Shared Membership -->
+<article class="relative bg-white border border-[#e4e8e5] rounded-2xl p-[18px] transition-all" data-purpose="plan-card-shared">
+<h2 class="text-[16px] font-bold text-gray-900 leading-snug mb-1">Shared membership</h2>
+<p class="text-[13.5px] leading-[1.35] text-[#6b7770]">
+            One free contact is included. Additional unlocks use this membership across Buyer and Grower.
+          </p>
+</article>
+</div>
+<!-- END: MembershipPlansSelection -->
+<!-- Microcopy Note -->
+<div class="mt-3.5 mb-3 px-0.5" data-purpose="simulation-disclaimer">
+<p class="text-[13px] text-[#55635c] leading-normal font-medium">
+          Payment is simulated · no amount is charged.
+        </p>
+</div>
+<!-- BEGIN: MascotIllustrationSection -->
+<section class="w-full h-36 bg-[#e5ece5] rounded-2xl flex items-center justify-center overflow-hidden mb-5" data-purpose="mascot-display-banner">
+<!-- Scalable SVG Illustration of Sprout Mascot holding VIP Membership card -->
+<div class="mascot-float relative w-28 h-28 flex items-center justify-center">
+<svg class="w-full h-full drop-shadow-sm" fill="none" viewbox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+<!-- Leaf Headpiece -->
+<path d="M60 30 C56 16 38 12 36 26 C34 38 52 40 60 40 Z" fill="#447d3d" stroke="#1f4420" stroke-width="2"></path>
+<path d="M60 30 C64 12 84 12 84 26 C84 38 68 40 60 40 Z" fill="#528e46" stroke="#1f4420" stroke-width="2"></path>
+<path d="M52 24 C46 22 42 25 42 27" stroke="#8ec878" stroke-linecap="round" stroke-width="1.5"></path>
+<path d="M66 22 C72 20 78 24 76 28" stroke="#8ec878" stroke-linecap="round" stroke-width="1.5"></path>
+<!-- Body / Seedling -->
+<ellipse cx="60" cy="58" fill="#f4b568" rx="22" ry="25" stroke="#362208" stroke-width="2.5"></ellipse>
+<!-- Face blush -->
+<circle cx="46" cy="58" fill="#e99564" opacity="0.6" r="3.5"></circle>
+<circle cx="74" cy="58" fill="#e99564" opacity="0.6" r="3.5"></circle>
+<!-- Eyes -->
+<ellipse cx="49" cy="52" fill="#1b1c1d" rx="2.5" ry="3.5"></ellipse>
+<circle cx="48" cy="50.5" fill="#ffffff" r="1"></circle>
+<ellipse cx="71" cy="52" fill="#1b1c1d" rx="2.5" ry="3.5"></ellipse>
+<circle cx="70" cy="50.5" fill="#ffffff" r="1"></circle>
+<!-- Smile -->
+<path d="M56 60 Q60 65 64 60" fill="none" stroke="#251608" stroke-linecap="round" stroke-width="2"></path>
+<!-- Cape / Scarf -->
+<path d="M42 63 C40 68 33 76 34 82 C37 80 43 72 45 68 Z" fill="#1e4e3a" stroke="#0e2a1e" stroke-width="1.5"></path>
+<path d="M44 65 Q60 74 76 65 Q60 70 44 65 Z" fill="#2d6a50" stroke="#0e2a1e" stroke-width="1.5"></path>
+<!-- Left Hand/Arm -->
+<path d="M40 66 C35 69 34 76 40 78 C44 76 43 71 42 67" fill="#f4b568" stroke="#362208" stroke-linejoin="round" stroke-width="2"></path>
+<!-- Right Arm extended holding card -->
+<path d="M76 66 C82 68 86 64 88 62" fill="none" stroke="#362208" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="89" cy="62" fill="#f4b568" r="3" stroke="#362208" stroke-width="1.5"></circle>
+<!-- Gold VIP Membership Card held in hand -->
+<g transform="translate(80, 48) rotate(4)">
+<rect fill="#d4a342" height="15" rx="2.5" stroke="#201804" stroke-width="1.5" width="22" x="0" y="0"></rect>
+<rect fill="#e6b74e" height="11" rx="1.5" width="18" x="2" y="2"></rect>
+<!-- Crown symbol on card -->
+<path d="M7 10 L8.5 7 L11 8.5 L13.5 7 L15 10 Z" fill="#264e3b" stroke="#132e22" stroke-width="0.8"></path>
+<!-- Sparkles around card -->
+<path d="M-1 -2 L0 0 L-1 2 L-2 0 Z" fill="#f7d468"></path>
+<path d="M22 -1 L23 1 L22 3 L21 1 Z" fill="#f7d468"></path>
+</g>
+<!-- Legs & Boots -->
+<path d="M51 81 L50 88" stroke="#362208" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M69 81 L70 88" stroke="#362208" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Boots -->
+<path d="M43 89 C45 86 52 86 54 88 C55 91 50 93 44 93 C42 93 41 91 43 89 Z" fill="#254a3c" stroke="#12241d" stroke-width="1.5"></path>
+<path d="M77 89 C75 86 68 86 66 88 C65 91 70 93 76 93 C78 93 79 91 77 89 Z" fill="#254a3c" stroke="#12241d" stroke-width="1.5"></path>
+</svg>
+</div>
+</section>
+<!-- END: MascotIllustrationSection -->
+</div>
+<!-- BEGIN: BottomCTA -->
+<footer class="px-6 pb-9 pt-2" data-purpose="screen-footer-actions">
+<button class="w-full bg-[#184d3b] hover:bg-[#123e2f] active:scale-[0.99] text-white font-semibold text-[16px] py-[15px] px-6 rounded-2xl shadow-sm text-center transition-all duration-150 flex items-center justify-center" data-purpose="submit-review-btn" type="button">
+        Review membership
+      </button>
+</footer>
+<!-- END: BottomCTA -->
+</div>
+<!-- END: MobileDeviceContainer -->
+<!-- BEGIN: InteractiveScripts -->
+<script data-purpose="card-selection-interaction">
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = [
+        document.querySelector('[data-purpose="plan-card-monthly"]'),
+        document.querySelector('[data-purpose="plan-card-annual"]'),
+        document.querySelector('[data-purpose="plan-card-shared"]')
+      ].filter(Boolean);
+
+      cards.forEach(card => {
+        card.addEventListener('click', () => {
+          // Reset styling on all cards
+          cards.forEach(c => {
+            c.classList.remove('border-2', 'border-[#184d3b]', 'shadow-sm');
+            c.classList.add('border', 'border-[#e4e8e5]');
+            c.setAttribute('aria-pressed', 'false');
+          });
+
+          // Apply selected styling to chosen card
+          card.classList.remove('border', 'border-[#e4e8e5]');
+          card.classList.add('border-2', 'border-[#184d3b]', 'shadow-sm');
+          card.setAttribute('aria-pressed', 'true');
+        });
+      });
+    });
+  </script>
+<!-- END: InteractiveScripts -->
+</body></html>

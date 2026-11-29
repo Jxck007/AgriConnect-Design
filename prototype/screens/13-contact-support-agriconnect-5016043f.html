@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriConnect - Contact Support</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'agri-bg': '#f6f7f2',
+            'agri-green': '#1b4d3e',
+            'agri-text': '#171a1c',
+            'agri-muted': '#5c6460'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles -->
+<style data-purpose="custom-layout">
+    body {
+      background-color: #f6f7f2;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-0 sm:p-4 bg-stone-100">
+<!-- BEGIN: MobileDeviceContainer -->
+<!-- 390x844 iPhone Frame container matching reference image dimensions -->
+<div class="w-full max-w-[390px] min-h-[844px] h-[844px] bg-[#f6f7f2] flex flex-col justify-between shadow-2xl relative overflow-hidden select-none">
+<!-- BEGIN: TopContainer -->
+<div class="w-full flex flex-col">
+<!-- BEGIN: StatusBar -->
+<div class="w-full px-6 pt-3.5 pb-2 flex justify-between items-center text-sm font-semibold text-agri-text" data-purpose="status-bar">
+<span>9:41</span>
+<span class="tracking-tight text-agri-text font-bold">AgriConnect</span>
+</div>
+<!-- END: StatusBar -->
+<!-- BEGIN: NavigationBar -->
+<nav class="w-full px-6 pt-3 pb-6 flex items-center gap-3 text-agri-green" data-purpose="navigation-bar">
+<button class="font-semibold text-[17px] hover:opacity-80 transition-opacity focus:outline-none" type="button">
+          Back
+        </button>
+<span class="font-bold text-[17px] tracking-tight">Contact support</span>
+</nav>
+<!-- END: NavigationBar -->
+<!-- BEGIN: MainContent -->
+<main class="w-full px-6 pt-4 flex flex-col" data-purpose="support-notice-content">
+<!-- Main Title Header -->
+<h1 class="text-[32px] leading-tight font-extrabold text-agri-text tracking-tight mb-3">
+          Contact support
+        </h1>
+<!-- Subtitle Notice -->
+<p class="text-[17px] leading-relaxed text-[#5c6460] font-normal mb-6">
+          Contact support is not configured in this prototype.
+        </p>
+<!-- Action Button -->
+<button class="w-full py-3.5 px-4 border border-[#526a5e] rounded-xl text-center font-bold text-[16px] text-agri-green bg-transparent hover:bg-black/5 active:bg-black/10 transition-colors focus:outline-none" data-purpose="open-help-support-action" id="open-help-support-btn" type="button">
+          Open Help &amp; support
+        </button>
+</main>
+<!-- END: MainContent -->
+</div>
+<!-- END: TopContainer -->
+<!-- BEGIN: BottomSafeAreaSpacer -->
+<div aria-hidden="true" class="w-full pb-8"></div>
+<!-- END: BottomSafeAreaSpacer -->
+</div>
+<!-- END: MobileDeviceContainer -->
+</body></html>

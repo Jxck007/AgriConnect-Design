@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payment Didn't Complete - AgriConnect</title>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="typography">
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+<style data-purpose="custom-layout">
+    /* Device frame preview settings */
+    .mobile-frame {
+      width: 390px;
+      height: 844px;
+      position: relative;
+    }
+  </style>
+</head>
+<body class="bg-neutral-800 flex items-center justify-center min-h-screen p-0 m-0 select-none">
+<!-- BEGIN: MobileDeviceContainer -->
+<div class="mobile-frame bg-[#afb8b1] overflow-hidden flex flex-col justify-between shadow-2xl relative">
+<!-- BEGIN: DimmedBackgroundPage -->
+<!-- Content underneath the overlay modal -->
+<div class="w-full px-6 pt-10 flex flex-col" data-purpose="background-screen">
+<!-- Back Button -->
+<div class="w-12 h-12 rounded-2xl bg-[#98a49c] flex items-center justify-center mb-8 cursor-pointer" data-purpose="back-navigation">
+<svg class="w-4 h-4 text-[#1a2e22]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+</div>
+<!-- Header Titles -->
+<h1 class="text-[25px] font-bold text-[#1f2d26] tracking-tight mb-3">
+        Payment not completed
+      </h1>
+<p class="text-[14.5px] font-medium text-[#414d45] leading-relaxed max-w-[320px]">
+        Your membership has not changed. You can try again.
+      </p>
+<!-- Background Card Hint -->
+<div class="mt-12 w-full h-44 rounded-2xl bg-[#9ca89f] flex items-start justify-center pt-8">
+<svg class="w-12 h-12 text-[#35523a]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"></path>
+</svg>
+</div>
+</div>
+<!-- END: DimmedBackgroundPage -->
+<!-- BEGIN: BottomSheetModal -->
+<section aria-labelledby="modal-title" aria-modal="true" class="absolute bottom-0 inset-x-0 w-full bg-white rounded-t-[36px] px-6 pt-3 pb-8 shadow-[0_-10px_35px_rgba(0,0,0,0.18)] flex flex-col items-center" data-purpose="error-bottom-sheet" role="dialog">
+<!-- Drag Handle Indicator -->
+<div aria-hidden="true" class="w-14 h-1.5 bg-[#dbe2dc] rounded-full mb-7"></div>
+<!-- Circular Alert Badge -->
+<div class="w-[68px] h-[68px] rounded-full bg-[#fde8e8] flex items-center justify-center mb-5" data-purpose="alert-icon">
+<span class="text-[#e02424] text-2xl font-black leading-none select-none">!</span>
+</div>
+<!-- Modal Main Title -->
+<h2 class="text-[22px] font-bold text-[#111827] tracking-tight mb-2 text-center" id="modal-title">
+        Payment didn’t complete
+      </h2>
+<!-- Informative Subtitle -->
+<p class="text-[14px] text-[#4b5563] text-center font-normal leading-snug px-6 mb-7">
+        No membership was started. Choose another method or try again.
+      </p>
+<!-- Warning Callout Box -->
+<div class="w-full bg-[#fde8e8] rounded-2xl p-4 mb-9" data-purpose="status-banner">
+<p class="text-[14px] font-semibold text-[#111827] leading-tight">
+          Your pending contact unlock is saved.
+        </p>
+</div>
+<!-- Secondary Link Action -->
+<button class="text-[15px] font-bold text-[#1b4332] text-center mb-5 hover:opacity-80 transition-opacity bg-transparent border-0 cursor-pointer p-1" data-purpose="secondary-action-button" type="button">
+        Return to membership
+      </button>
+<!-- Primary Action Button -->
+<button class="w-full py-4 bg-[#1b4d3e] hover:bg-[#163e32] active:scale-[0.99] transition-all text-white text-[15.5px] font-bold rounded-2xl text-center shadow-sm cursor-pointer" data-purpose="primary-action-button" type="button">
+        Try another method
+      </button>
+</section>
+<!-- END: BottomSheetModal -->
+</div>
+<!-- END: MobileDeviceContainer -->
+</body></html>

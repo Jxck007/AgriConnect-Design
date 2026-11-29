@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Legal Information - AgriConnect</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Custom Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              background: '#F7F8F4',
+              green: '#114D3A',
+              title: '#16231C',
+              body: '#4E5A52'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="base-layout">
+    body {
+      background-color: #E5E7EB;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    
+    /* Device frame container for 390x844 iOS viewport matching reference */
+    .mobile-frame {
+      width: 100%;
+      max-width: 390px;
+      min-height: 844px;
+      background-color: #F7F8F4;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #E2E8F0;
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body>
+<!-- Screen Container -->
+<div class="mobile-frame" data-purpose="app-container">
+<!-- BEGIN: StatusBar -->
+<header class="w-full pt-3 px-5 flex justify-between items-center text-[13px] font-semibold text-gray-900 select-none" data-purpose="ios-status-bar">
+<!-- Time indicator -->
+<span class="tracking-tight">9:41</span>
+<!-- Right app brand indicator -->
+<span class="font-bold tracking-tight text-brand-title">AgriConnect</span>
+</header>
+<!-- END: StatusBar -->
+<!-- BEGIN: NavigationBar -->
+<nav class="w-full px-5 pt-4 pb-2 flex items-center space-x-4 select-none" data-purpose="sub-navigation">
+<!-- Back button -->
+<button class="text-brand-green font-semibold text-[15px] hover:opacity-80 transition-opacity" type="button">
+        Back
+      </button>
+<!-- Navigation title -->
+<span class="text-brand-green font-bold text-[15px]">
+        Legal information
+      </span>
+</nav>
+<!-- END: NavigationBar -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 px-5 pt-7" data-purpose="legal-content-section">
+<!-- Primary Page Heading -->
+<h1 class="text-brand-title text-[28px] leading-[34px] font-bold tracking-tight mb-4">
+        Legal information
+      </h1>
+<!-- Legal Disclaimer Text -->
+<p class="text-brand-body text-[16px] leading-[25px] font-normal tracking-normal max-w-[340px]">
+        Approved privacy policy and terms content has not been provided. This prototype does not make additional privacy or legal promises.
+      </p>
+</main>
+<!-- END: MainContent -->
+</div>
+</body></html>

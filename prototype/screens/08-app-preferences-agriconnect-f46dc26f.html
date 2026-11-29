@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>App Preferences - AgriConnect</title>
+<!-- Tailwind CSS CDN with forms and container queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#f8faf6',
+              primary: '#134e3f',
+              accent: '#195e4d',
+              muted: '#63736d',
+              dark: '#1c2421',
+              border: '#e4eae4',
+              switch: '#215c46'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+<style data-purpose="typography">
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+<style data-purpose="components">
+    /* Custom toggle switch style matching iOS / AgriConnect spec */
+    .ios-toggle input:checked + .slider {
+      background-color: #215c46;
+    }
+    .ios-toggle input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+    .slider {
+      transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .slider:before {
+      transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="bg-[#f8faf6] text-brand-dark min-h-screen flex justify-center">
+<!-- Mobile screen container (390px iPhone reference) -->
+<div class="w-full max-w-[390px] min-h-[844px] flex flex-col bg-[#f8faf6] px-5 pb-8 select-none">
+<!-- BEGIN: TopBar -->
+<header class="pt-3 pb-2 flex items-center justify-between text-xs font-semibold" data-purpose="top-navigation">
+<!-- Time display -->
+<span class="text-brand-dark tracking-tight font-medium text-[13px] pl-0.5">9:41</span>
+<!-- Brand Name -->
+<span class="text-brand-dark font-bold text-[13px] pr-0.5 tracking-tight">AgriConnect</span>
+</header>
+<!-- Sub-navigation row -->
+<nav class="flex items-center gap-2 pt-3 pb-5" data-purpose="sub-nav">
+<button class="text-brand-primary font-semibold text-[15px] hover:opacity-80 transition-opacity" type="button">
+        Back
+      </button>
+<span class="text-brand-primary font-bold text-[15px] ml-1">
+        Preferences
+      </span>
+</nav>
+<!-- END: TopBar -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 flex flex-col space-y-6">
+<!-- Page Title -->
+<h1 class="text-[31px] font-bold tracking-tight text-brand-dark mt-1 mb-2">
+        Preferences
+      </h1>
+<!-- BEGIN: TradingSection -->
+<section class="space-y-4" data-purpose="trading-settings">
+<!-- Section Header -->
+<h2 class="text-[15px] font-bold text-[#5c6e67]">Trading</h2>
+<!-- Current Role Row -->
+<div class="flex items-center justify-between pt-0.5">
+<span class="text-[17px] font-bold text-brand-dark">Current role</span>
+<span class="text-[17px] font-bold text-[#1a5b46]">Buyer</span>
+</div>
+<!-- Switch Trading Mode Button -->
+<div class="pt-1">
+<button class="w-full py-2.5 px-4 rounded-xl border border-[#7f998f] text-[#134e3f] font-bold text-[15px] hover:bg-emerald-50/50 active:bg-emerald-100/40 transition-colors" type="button">
+            Switch trading mode
+          </button>
+</div>
+<!-- Produce Preferences Row -->
+<div class="pt-1">
+<a class="flex items-center justify-between group py-1" href="#">
+<div class="flex flex-col">
+<span class="text-[16px] font-bold text-brand-dark">Produce preferences</span>
+<span class="text-[14px] text-brand-muted mt-0.5">Choose produce</span>
+</div>
+<div class="text-[#134e3f] group-hover:translate-x-0.5 transition-transform">
+<!-- Right Arrow Icon -->
+<svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</a>
+<hr class="border-[#e2e8e3] mt-3"/>
+</div>
+<!-- Trading Location Row -->
+<div>
+<a class="flex items-center justify-between group py-1" href="#">
+<div class="flex flex-col">
+<span class="text-[16px] font-bold text-brand-dark">Trading location</span>
+<span class="text-[14px] text-brand-muted mt-0.5">Ratnagiri, Maharashtra</span>
+</div>
+<div class="text-[#134e3f] group-hover:translate-x-0.5 transition-transform">
+<!-- Right Arrow Icon -->
+<svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</a>
+<hr class="border-[#e2e8e3] mt-3"/>
+</div>
+</section>
+<!-- END: TradingSection -->
+<!-- BEGIN: AppSection -->
+<section class="pt-2" data-purpose="app-settings">
+<!-- Section Header -->
+<h2 class="text-[15px] font-bold text-[#5c6e67] mb-3">App</h2>
+<!-- Language Row -->
+<a class="flex items-center justify-between group py-1" href="#">
+<div class="flex flex-col">
+<span class="text-[16px] font-bold text-brand-dark">Language</span>
+<span class="text-[14px] text-brand-muted mt-0.5">English</span>
+</div>
+<div class="text-[#134e3f] group-hover:translate-x-0.5 transition-transform">
+<!-- Right Arrow Icon -->
+<svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</a>
+<hr class="border-[#e2e8e3] mt-3"/>
+</section>
+<!-- END: AppSection -->
+<!-- BEGIN: NotificationsSection -->
+<section class="pt-2 space-y-4" data-purpose="notifications-settings">
+<!-- Section Header -->
+<h2 class="text-[15px] font-bold text-[#5c6e67]">Notifications</h2>
+<!-- Disclaimer Note -->
+<p class="text-[14px] leading-[1.38] text-brand-muted font-normal">
+          Preferences are saved on this device. Essential security and verification messages may still be sent when needed.
+        </p>
+<!-- Notification List -->
+<div class="space-y-3 pt-1">
+<!-- Bid Updates Toggle -->
+<div class="flex items-center justify-between py-1">
+<div class="flex flex-col pr-4">
+<span class="text-[16px] font-bold text-brand-dark">Bid updates</span>
+<span class="text-[14px] text-brand-muted mt-0.5">New bids and counter quotes</span>
+</div>
+<label class="ios-toggle relative inline-block w-[46px] h-[26px] flex-shrink-0 cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<span class="slider absolute inset-0 bg-[#215c46] rounded-full before:content-[''] before:absolute before:h-[20px] before:w-[20px] before:left-[3px] before:bottom-[3px] before:bg-white before:rounded-full shadow-inner"></span>
+</label>
+</div>
+<hr class="border-[#e2e8e3]"/>
+<!-- Trade Updates Toggle -->
+<div class="flex items-center justify-between py-1">
+<div class="flex flex-col pr-4">
+<span class="text-[16px] font-bold text-brand-dark">Trade updates</span>
+<span class="text-[14px] text-brand-muted mt-0.5">Accepted deals and contact status</span>
+</div>
+<label class="ios-toggle relative inline-block w-[46px] h-[26px] flex-shrink-0 cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<span class="slider absolute inset-0 bg-[#215c46] rounded-full before:content-[''] before:absolute before:h-[20px] before:w-[20px] before:left-[3px] before:bottom-[3px] before:bg-white before:rounded-full shadow-inner"></span>
+</label>
+</div>
+<hr class="border-[#e2e8e3]"/>
+<!-- Verification Updates Toggle -->
+<div class="flex items-center justify-between py-1">
+<div class="flex flex-col pr-4">
+<span class="text-[16px] font-bold text-brand-dark">Verification updates</span>
+</div>
+<label class="ios-toggle relative inline-block w-[46px] h-[26px] flex-shrink-0 cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<span class="slider absolute inset-0 bg-[#215c46] rounded-full before:content-[''] before:absolute before:h-[20px] before:w-[20px] before:left-[3px] before:bottom-[3px] before:bg-white before:rounded-full shadow-inner"></span>
+</label>
+</div>
+</div>
+</section>
+<!-- END: NotificationsSection -->
+</main>
+<!-- END: MainContent -->
+</div>
+</body></html>

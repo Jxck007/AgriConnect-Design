@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About - AgriConnect</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Custom configuration for theme colors matching reference -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#f8f9f5',
+              dark: '#14251b',
+              accent: '#194b33',
+              muted: '#4a594e',
+              border: '#e3e8e2'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="base-layout">
+    body {
+      background-color: #f8f9f5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+</head>
+<body class="bg-brand-bg text-brand-dark min-h-screen flex justify-center">
+<!-- Mobile screen container (390px iPhone form-factor) -->
+<div class="w-full max-w-[390px] min-h-screen bg-brand-bg flex flex-col px-5 pt-3 pb-8 select-none" data-purpose="screen-wrapper">
+<!-- BEGIN: StatusBar -->
+<header class="flex justify-between items-center text-sm font-semibold tracking-tight pt-1 pb-3" data-purpose="status-bar">
+<!-- iOS time indicator -->
+<span>9:41</span>
+<!-- App title brand mark -->
+<span class="text-xs font-bold tracking-tight">AgriConnect</span>
+</header>
+<!-- END: StatusBar -->
+<!-- BEGIN: NavigationBar -->
+<nav class="flex items-center gap-3 pt-2 pb-6" data-purpose="top-navigation">
+<button aria-label="Go Back" class="text-[#194b33] font-semibold text-base hover:opacity-80 transition-opacity flex items-center" type="button">
+        Back
+      </button>
+<span class="text-[#194b33] font-bold text-base">About</span>
+</nav>
+<!-- END: NavigationBar -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 flex flex-col">
+<!-- Title section -->
+<section class="mt-2 mb-3" data-purpose="section-header">
+<h1 class="text-3xl font-extrabold tracking-tight text-[#16271c]">About</h1>
+</section>
+<!-- Subtitle description -->
+<section class="mb-7" data-purpose="section-description">
+<p class="text-base text-[#4d5c52] leading-relaxed">
+          AgriConnect helps Buyers and Growers discover produce and manage trade conversations.
+        </p>
+</section>
+<!-- Navigation List Items -->
+<section class="flex flex-col" data-purpose="legal-links-list">
+<!-- Terms and conditions row -->
+<a class="flex items-center justify-between py-4 border-b border-[#e5ebe4] group hover:bg-[#00000005] transition-colors" data-purpose="menu-item-terms" href="#terms">
+<div class="flex items-center gap-3.5">
+<!-- Document Icon -->
+<svg aria-hidden="true" class="w-5 h-5 text-[#3e4f44]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+<line x1="16" x2="8" y1="13" y2="13"></line>
+<line x1="16" x2="8" y1="17" y2="17"></line>
+<line x1="10" x2="8" y1="9" y2="9"></line>
+</svg>
+<span class="text-base font-semibold text-[#1e2d24]">Terms and conditions</span>
+</div>
+<!-- Chevron Arrow -->
+<svg aria-hidden="true" class="w-4 h-4 text-[#5c6e62] group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+</a>
+<!-- Privacy policy row -->
+<a class="flex items-center justify-between py-4 border-b border-[#e5ebe4] group hover:bg-[#00000005] transition-colors" data-purpose="menu-item-privacy" href="#privacy">
+<div class="flex items-center gap-3.5">
+<!-- Lock Icon -->
+<svg aria-hidden="true" class="w-5 h-5 text-[#3e4f44]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
+<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+</svg>
+<span class="text-base font-semibold text-[#1e2d24]">Privacy policy</span>
+</div>
+<!-- Chevron Arrow -->
+<svg aria-hidden="true" class="w-4 h-4 text-[#5c6e62] group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+</a>
+</section>
+</main>
+<!-- END: MainContent -->
+</div>
+</body></html>

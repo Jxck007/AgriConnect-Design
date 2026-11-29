@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriConnect - Identity Verification</title>
+<!-- Tailwind CSS v3 with forms and container-queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'agri-green': '#18533a',
+            'agri-dark': '#111827',
+            'agri-bg': '#fbfaf5',
+            'agri-mint': '#e6f0eb',
+            'agri-border': '#d1d5db',
+            'agri-gray': '#6b7280',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="base-layout">
+    body {
+      background-color: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Mobile frame container for 390x844 presentation */
+    .mobile-screen {
+      width: 390px;
+      height: 844px;
+      position: relative;
+      overflow-y: auto;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+<!-- BEGIN: MobileDeviceContainer -->
+<main class="mobile-screen bg-[#fbfaf5] border border-gray-200 rounded-[28px] flex flex-col justify-between p-6 antialiased" data-purpose="mobile-viewport">
+<!-- Top Content Area -->
+<div class="w-full flex flex-col">
+<!-- BEGIN: NavigationBar -->
+<nav aria-label="Top navigation" class="relative flex items-center justify-center pt-2 pb-5" data-purpose="top-navigation">
+<!-- Circular back button -->
+<button aria-label="Go back" class="absolute left-0 w-11 h-11 bg-white border border-gray-200 rounded-full flex items-center justify-center text-gray-700 shadow-sm hover:bg-gray-50 active:scale-95 transition-transform" type="button">
+<svg aria-hidden="true" class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Centered Brand Title -->
+<span class="text-xl font-bold tracking-tight text-[#18533a]">
+          Agri<span class="font-semibold">Connect</span>
+</span>
+</nav>
+<!-- END: NavigationBar -->
+<!-- BEGIN: ProgressAndStep -->
+<div class="mt-2" data-purpose="progress-tracker">
+<!-- Progress bar track (Step 5 of 8 filled) -->
+<div class="w-full h-1 bg-[#e5e9e2] rounded-full overflow-hidden flex">
+<div aria-valuemax="8" aria-valuemin="1" aria-valuenow="5" class="h-full bg-[#18533a] rounded-full" role="progressbar" style="width: 62.5%;"></div>
+</div>
+<!-- Step indicators -->
+<div class="flex justify-between items-center mt-3 text-xs tracking-wider">
+<span class="font-bold uppercase tracking-wider text-[#18533a]">Step 5 of 8</span>
+<span class="font-medium text-gray-600">Identity verification</span>
+</div>
+</div>
+<!-- END: ProgressAndStep -->
+<!-- BEGIN: HeaderText -->
+<section class="mt-6" data-purpose="page-title-section">
+<h1 class="text-[28px] leading-tight font-extrabold text-[#111827] tracking-tight">
+          Identity verification
+        </h1>
+<p class="mt-2 text-[15px] leading-relaxed text-gray-600 font-normal">
+          Enter your PAN and attach a clear Aadhaar image or PDF.
+        </p>
+</section>
+<!-- END: HeaderText -->
+<!-- BEGIN: FormFields -->
+<form class="mt-7 flex flex-col gap-6" data-purpose="verification-form" onsubmit="event.preventDefault();">
+<!-- PAN Input Group -->
+<div class="flex flex-col">
+<label class="text-xs font-extrabold uppercase tracking-wider text-[#111827] mb-2" for="pan-input">
+            PAN
+          </label>
+<input aria-label="PAN Number" class="w-full h-13 px-4 py-3 bg-white border border-gray-300 rounded-xl text-base text-gray-900 font-medium focus:ring-2 focus:ring-[#18533a] focus:border-[#18533a] outline-none" id="pan-input" name="pan" placeholder="ABCDE0000A" type="text" value="ABCDE0000A"/>
+</div>
+<!-- BEGIN: AadhaarUploadBox -->
+<div class="w-full border border-dashed border-gray-400 rounded-2xl py-7 px-5 flex flex-col items-center justify-center bg-transparent text-center" data-purpose="document-upload-container">
+<!-- Document Icon Container -->
+<div class="w-12 h-12 rounded-xl bg-[#e6f0eb] flex items-center justify-center text-[#18533a] mb-3">
+<svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M9 13.5h6m-6 3h4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<!-- Document Box Title -->
+<h2 class="text-base font-bold text-gray-900 leading-snug">
+            Aadhaar document
+          </h2>
+<!-- File Constraints -->
+<p class="text-xs text-gray-600 mt-1 mb-4 font-normal">
+            PDF or image · up to 10 MB
+          </p>
+<!-- Hidden File Input for Interactivity -->
+<input accept=".pdf,image/*" class="hidden" id="aadhaar-upload" type="file"/>
+<!-- Choose Document Button -->
+<label class="cursor-pointer inline-flex items-center justify-center px-6 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-[#18533a] shadow-sm hover:bg-gray-50 active:scale-95 transition-transform" for="aadhaar-upload">
+            Choose document
+          </label>
+<!-- Document Attached Status -->
+<span class="text-xs text-gray-500 mt-3 font-normal">
+            No document attached
+          </span>
+</div>
+<!-- END: AadhaarUploadBox -->
+</form>
+<!-- END: FormFields -->
+</div>
+<!-- BEGIN: BottomCTA -->
+<div class="w-full pt-4 pb-2" data-purpose="action-container">
+<button class="w-full h-13 py-3.5 bg-[#18533a] text-white font-bold rounded-xl text-base shadow-sm hover:bg-[#13422e] active:scale-[0.99] transition" type="button">
+        Continue
+      </button>
+</div>
+<!-- END: BottomCTA -->
+</main>
+<!-- END: MobileDeviceContainer -->
+</body></html>

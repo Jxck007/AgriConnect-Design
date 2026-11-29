@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AgriConnect - Trading Preference</title>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#16573c',
+              dark: '#124530',
+              mint: '#e8f3ec',
+              borderSelected: '#16573c',
+              bgLight: '#f9faf7',
+              grayTrack: '#e5e7eb',
+              textPrimary: '#1a1f1d',
+              textSecondary: '#5a6560'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="custom-scroll-and-layout">
+    body {
+      background-color: #f2f4f1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    /* Fixed mobile frame container to match 390x844 dimensions */
+    .mobile-frame {
+      width: 100%;
+      max-width: 390px;
+      min-height: 844px;
+      margin: 0 auto;
+      background-color: #f9faf7;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.06);
+      position: relative;
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="flex items-center justify-center min-h-screen text-slate-800 font-sans">
+<!-- BEGIN: Main Mobile Container -->
+<main class="mobile-frame flex flex-col justify-between p-6 rounded-[28px] border border-stone-200" data-purpose="onboarding-step-container">
+<!-- Top Content Wrapper -->
+<div class="w-full flex flex-col">
+<!-- BEGIN: Navigation Header -->
+<header class="relative flex items-center justify-center w-full pt-1 pb-4" data-purpose="top-navigation">
+<!-- Back Navigation Button -->
+<button aria-label="Go back" class="absolute left-0 w-11 h-11 flex items-center justify-center bg-white rounded-full border border-stone-200/80 shadow-sm active:scale-95 transition-transform" type="button">
+<svg class="w-4 h-4 text-emerald-950" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Centered Logo/Brand -->
+<div class="flex items-center space-x-0.5">
+<span class="text-[19px] font-bold tracking-tight text-[#16573c]">Agri<span class="font-semibold text-[#16573c]">Connect</span></span>
+</div>
+</header>
+<!-- END: Navigation Header -->
+<!-- BEGIN: Progress Indicator -->
+<section aria-label="Step progress" class="mt-2 mb-6" data-purpose="progress-section">
+<!-- Progress Bar (Step 1 of 8 = 12.5%) -->
+<div class="w-full bg-[#e3e6e2] h-[3.5px] rounded-full overflow-hidden">
+<div class="bg-[#16573c] h-full w-[12.5%] rounded-full"></div>
+</div>
+<!-- Step Meta Details -->
+<div class="flex justify-between items-center mt-3 text-[11px] font-bold tracking-wider uppercase">
+<span class="text-[#16573c] tracking-widest">STEP 1 OF 8</span>
+<span class="text-stone-500 font-medium normal-case tracking-normal text-[13px]">Trading preference</span>
+</div>
+</section>
+<!-- END: Progress Indicator -->
+<!-- BEGIN: Heading & Subtitle -->
+<section class="mb-6" data-purpose="header-titles">
+<h1 class="text-[28px] leading-[34px] font-bold text-stone-900 tracking-tight mb-2.5">
+          How will you<br/>use AgriConnect?
+        </h1>
+<p class="text-[14.5px] leading-snug text-stone-600">
+          Choose a starting role. You can switch whenever you need.
+        </p>
+</section>
+<!-- END: Heading & Subtitle -->
+<!-- BEGIN: Role Selection List -->
+<fieldset class="space-y-3.5" data-purpose="role-selection-options">
+<legend class="sr-only">Choose your account role</legend>
+<!-- Option 1: Buyer (Selected State) -->
+<label class="relative flex items-center p-3.5 bg-[#e7f2eb] rounded-2xl border-2 border-[#16573c] cursor-pointer transition-all shadow-sm">
+<input checked="" class="sr-only" name="trade_role" type="radio" value="buyer"/>
+<!-- Avatar/Illustration Container -->
+<div class="w-14 h-14 rounded-xl bg-emerald-50 flex items-center justify-center flex-shrink-0 overflow-hidden mr-3.5">
+<!-- Custom Leaf Mascot Holding Produce -->
+<svg class="w-12 h-12" fill="none" viewbox="0 0 64 64">
+<!-- Seed Head Mascot -->
+<path d="M32 14C23 14 18 24 20 37C22 47 30 51 32 51C34 51 42 47 44 37C46 24 41 14 32 14Z" fill="#F8B146"></path>
+<!-- Green Cap Leaves -->
+<path d="M32 14C32 14 30 6 24 5C24 10 27 13 32 14Z" fill="#4B8838"></path>
+<path d="M32 14C32 14 34 6 40 5C40 10 37 13 32 14Z" fill="#3D732D"></path>
+<!-- Cheerful Face -->
+<ellipse cx="27" cy="30" fill="#1C1C1C" rx="2" ry="2.5"></ellipse>
+<ellipse cx="37" cy="30" fill="#1C1C1C" rx="2" ry="2.5"></ellipse>
+<circle cx="28" cy="29" fill="#FFFFFF" r="0.75"></circle>
+<circle cx="38" cy="29" fill="#FFFFFF" r="0.75"></circle>
+<path d="M29 36C30.5 38 33.5 38 35 36" stroke="#1C1C1C" stroke-linecap="round" stroke-width="1.6"></path>
+<ellipse cx="24" cy="34" fill="#F47F6A" opacity="0.6" rx="2" ry="1.2"></ellipse>
+<ellipse cx="40" cy="34" fill="#F47F6A" opacity="0.6" rx="2" ry="1.2"></ellipse>
+<!-- Green Bandana/Collar -->
+<path d="M24 44L32 48L40 44L36 50L32 49L28 50L24 44Z" fill="#16573C"></path>
+<!-- Legs & Boots -->
+<path d="M26 51V57H22C21 57 21 60 25 60H28V51H26Z" fill="#16573C"></path>
+<path d="M38 51V57H42C43 57 43 60 39 60H36V51H38Z" fill="#16573C"></path>
+<!-- Crate with Fresh Vegetables -->
+<rect fill="#C98A4B" height="11" rx="1.5" stroke="#9E6229" stroke-width="1" width="16" x="36" y="34"></rect>
+<line stroke="#9E6229" stroke-width="0.8" x1="36" x2="52" y1="39.5" y2="39.5"></line>
+<!-- Carrots / Greens sticking out -->
+<circle cx="40" cy="32" fill="#E65100" r="3"></circle>
+<circle cx="45" cy="31" fill="#43A047" r="3.2"></circle>
+<circle cx="49" cy="33" fill="#E53935" r="2.8"></circle>
+<path d="M40 29L39 27M45 28L45 26M49 30L51 28" stroke="#2E7D32" stroke-linecap="round" stroke-width="1.2"></path>
+</svg>
+</div>
+<!-- Role Details -->
+<div class="flex-1 pr-2">
+<h2 class="text-[16px] font-bold text-stone-900 leading-tight">Buyer</h2>
+<p class="text-[13px] text-stone-600 mt-0.5 leading-snug">Browse fresh lots and connect with growers.</p>
+</div>
+<!-- Radio Selected State (Green circle with checkmark) -->
+<div class="w-6 h-6 rounded-full bg-[#16573c] flex items-center justify-center flex-shrink-0">
+<svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2.8" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</label>
+<!-- Option 2: Grower -->
+<label class="relative flex items-center p-3.5 bg-white rounded-2xl border border-stone-200 cursor-pointer transition-all hover:border-stone-300">
+<input class="sr-only" name="trade_role" type="radio" value="grower"/>
+<!-- Avatar/Illustration Container -->
+<div class="w-14 h-14 rounded-xl bg-[#edf5ed] flex items-center justify-center flex-shrink-0 overflow-hidden mr-3.5">
+<!-- Custom Leaf Mascot Holding Trowel & Basket -->
+<svg class="w-12 h-12" fill="none" viewbox="0 0 64 64">
+<!-- Seed Head Mascot -->
+<path d="M32 14C23 14 18 24 20 37C22 47 30 51 32 51C34 51 42 47 44 37C46 24 41 14 32 14Z" fill="#F8B146"></path>
+<!-- Green Sprout Top -->
+<path d="M32 14C32 14 28 5 21 6C22 11 26 13 32 14Z" fill="#4B8838"></path>
+<path d="M32 14C32 14 34 5 42 6C41 11 37 13 32 14Z" fill="#3D732D"></path>
+<!-- Cheerful Face -->
+<ellipse cx="27" cy="30" fill="#1C1C1C" rx="2" ry="2.5"></ellipse>
+<ellipse cx="37" cy="30" fill="#1C1C1C" rx="2" ry="2.5"></ellipse>
+<circle cx="28" cy="29" fill="#FFFFFF" r="0.75"></circle>
+<circle cx="38" cy="29" fill="#FFFFFF" r="0.75"></circle>
+<path d="M29 36C30.5 38 33.5 38 35 36" stroke="#1C1C1C" stroke-linecap="round" stroke-width="1.6"></path>
+<ellipse cx="24" cy="34" fill="#F47F6A" opacity="0.6" rx="2" ry="1.2"></ellipse>
+<ellipse cx="40" cy="34" fill="#F47F6A" opacity="0.6" rx="2" ry="1.2"></ellipse>
+<!-- Green Apron/Collar -->
+<path d="M24 43L32 46L40 43L38 51H26L24 43Z" fill="#16573C"></path>
+<!-- Legs & Boots -->
+<path d="M26 51V57H22C21 57 21 60 25 60H28V51H26Z" fill="#16573C"></path>
+<path d="M38 51V57H42C43 57 43 60 39 60H36V51H38Z" fill="#16573C"></path>
+<!-- Hand with Garden Trowel -->
+<path d="M43 36L48 31" stroke="#9E6229" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M47 32L53 28C53.5 30 52 32.5 50 34L47 32Z" fill="#90A4AE"></path>
+<!-- Harvest Basket on other hand -->
+<path d="M16 41C16 38 18 36 21 36H23C26 36 28 38 28 41V44H16V41Z" fill="#B08354"></path>
+<path d="M19 36V33C19 31.5 25 31.5 25 33V36" fill="none" stroke="#8D6236" stroke-width="1.2"></path>
+<circle cx="20" cy="35" fill="#E53935" r="2"></circle>
+<circle cx="24" cy="35" fill="#7CB342" r="2"></circle>
+</svg>
+</div>
+<!-- Role Details -->
+<div class="flex-1 pr-2">
+<h2 class="text-[16px] font-bold text-stone-900 leading-tight">Grower</h2>
+<p class="text-[13px] text-stone-600 mt-0.5 leading-snug">List your harvest and hear from buyers.</p>
+</div>
+<!-- Empty Radio Circle -->
+<div class="w-6 h-6 rounded-full border border-stone-300 bg-white flex-shrink-0"></div>
+</label>
+<!-- Option 3: Both -->
+<label class="relative flex items-center p-3.5 bg-white rounded-2xl border border-stone-200 cursor-pointer transition-all hover:border-stone-300">
+<input class="sr-only" name="trade_role" type="radio" value="both"/>
+<!-- Avatar/Illustration Container -->
+<div class="w-14 h-14 rounded-xl bg-[#edf5ed] flex items-center justify-center flex-shrink-0 overflow-hidden mr-3.5">
+<!-- Custom Leaf Mascot Holding Digital Card / Exchange Note -->
+<svg class="w-12 h-12" fill="none" viewbox="0 0 64 64">
+<!-- Seed Head Mascot -->
+<path d="M32 14C23 14 18 24 20 37C22 47 30 51 32 51C34 51 42 47 44 37C46 24 41 14 32 14Z" fill="#F8B146"></path>
+<!-- Green Sprout -->
+<path d="M32 14C32 14 29 5 22 6C23 11 27 13 32 14Z" fill="#4B8838"></path>
+<path d="M32 14C32 14 35 5 42 6C41 11 37 13 32 14Z" fill="#3D732D"></path>
+<!-- Cheerful Face -->
+<ellipse cx="27" cy="30" fill="#1C1C1C" rx="2" ry="2.5"></ellipse>
+<ellipse cx="37" cy="30" fill="#1C1C1C" rx="2" ry="2.5"></ellipse>
+<circle cx="28" cy="29" fill="#FFFFFF" r="0.75"></circle>
+<circle cx="38" cy="29" fill="#FFFFFF" r="0.75"></circle>
+<path d="M29 36C30.5 38 33.5 38 35 36" stroke="#1C1C1C" stroke-linecap="round" stroke-width="1.6"></path>
+<ellipse cx="24" cy="34" fill="#F47F6A" opacity="0.6" rx="2" ry="1.2"></ellipse>
+<ellipse cx="40" cy="34" fill="#F47F6A" opacity="0.6" rx="2" ry="1.2"></ellipse>
+<!-- Bandana -->
+<path d="M24 43L32 46L40 43L36 50L32 49L28 50L24 43Z" fill="#16573C"></path>
+<!-- Legs & Boots -->
+<path d="M26 51V57H22C21 57 21 60 25 60H28V51H26Z" fill="#16573C"></path>
+<path d="M38 51V57H42C43 57 43 60 39 60H36V51H38Z" fill="#16573C"></path>
+<!-- Digital Trade Token Card -->
+<rect fill="#C8E6C9" height="12" rx="2.5" stroke="#388E3C" stroke-width="1.2" width="18" x="36" y="27"></rect>
+<circle cx="45" cy="33" r="2.5" stroke="#2E7D32" stroke-width="1"></circle>
+<line stroke="#2E7D32" stroke-width="1" x1="39" x2="42.5" y1="33" y2="33"></line>
+<line stroke="#2E7D32" stroke-width="1" x1="47.5" x2="51" y1="33" y2="33"></line>
+</svg>
+</div>
+<!-- Role Details -->
+<div class="flex-1 pr-2">
+<h2 class="text-[16px] font-bold text-stone-900 leading-tight">Both</h2>
+<p class="text-[13px] text-stone-600 mt-0.5 leading-snug">Use one account for both sides of the market.</p>
+</div>
+<!-- Empty Radio Circle -->
+<div class="w-6 h-6 rounded-full border border-stone-300 bg-white flex-shrink-0"></div>
+</label>
+</fieldset>
+<!-- END: Role Selection List -->
+</div>
+<!-- BEGIN: Bottom Action Button -->
+<footer class="w-full pt-6 pb-2" data-purpose="bottom-cta">
+<button class="w-full py-4 bg-[#16573c] hover:bg-[#124530] active:scale-[0.99] text-white font-semibold text-[16px] rounded-xl shadow-sm tracking-wide transition-all text-center focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#16573c]" type="button">
+        Continue
+      </button>
+</footer>
+<!-- END: Bottom Action Button -->
+</main>
+<!-- END: Main Mobile Container -->
+</body></html>
