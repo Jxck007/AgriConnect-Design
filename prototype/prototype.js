@@ -31,7 +31,7 @@ if(ungrouped.length)flows.push({id:'screen-variants',name:'16 · Remaining Stitc
 const allOrder=[],seen=new Set();
 flows.forEach(function(f){f.steps.forEach(function(id){if(!seen.has(id)){seen.add(id);allOrder.push(id)}})});
 screens.forEach(function(x){if(!seen.has(x.id)){seen.add(x.id);allOrder.push(x.id)}});
-const all={id:'all',name:'All 79 screens · ordered by journey',steps:allOrder},journeys=flows.concat(all),$=function(id){return document.getElementById(id)},frame=$('screen');
+const all={id:'all',name:'All '+screens.length+' screens · ordered by journey',steps:allOrder},journeys=flows.concat(all),$=function(id){return document.getElementById(id)},frame=$('screen');
 const st={flow:'onboarding',id:flows[0].steps[0],mode:'buyer',free:false,paid:false};
 function flow(){return journeys.find(function(x){return x.id===st.flow})||flows[0]}
 function screen(){return byId.get(st.id)||screens[0]}
