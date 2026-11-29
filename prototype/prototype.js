@@ -1,18 +1,37 @@
 const screens=JSON.parse(document.getElementById('screen-data').textContent).screens;
 const byId=new Map(screens.map(function(x){return[x.id,x]}));
 const pick=function(re){const x=screens.find(function(s){return re.test(s.title)});if(!x)throw Error('Missing screen '+re);return x.id};
-const s={welcome:pick(/^01 - Welcome/),signin:pick(/^02 - Sign In/),language:pick(/^03 - Language/),role:pick(/^04 - Switch Role/),pref:pick(/^04 - Trading Preference/),intro:pick(/^05 - Trading Introduction/),mobile:pick(/^06 - Verify Mobile/),otp:pick(/^07 - Verify Code/),business:pick(/^10 - Business and Location/),pan:pick(/^11 - PAN & Aadhaar/),bank:pick(/^12 - Bank Details/),review:pick(/^13 - Review & Submit/),pending:pick(/^14 - Verification Pending/),ready:pick(/^15 - Account Ready/),buyer:pick(/^Buyer Home/),grower:pick(/^Grower Home/),market:pick(/^Find Produce/),filter:pick(/^Search, Filters/),listing:pick(/^Listing Detail/),lot:pick(/^Lot Details/),placeBid:pick(/^Place Bid$/),bidReview:pick(/^Bid Review$/),activeBids:pick(/^Active Bids$/),competing:pick(/^Competing Bids$/),bidDetail:pick(/^Bid Details/),editBid:pick(/^Edit Bid$/),inventory:pick(/^Inventory Management/),sellerInventory:pick(/^Seller Inventory/),add:pick(/^Add Produce/),media:pick(/^Listing Media/),publish:pick(/^Listing Review/),update:pick(/^Update Listing/),incoming:pick(/^Incoming Bids/),reviewBid:pick(/^Review Bid/),counter:pick(/^Send Counter Quote/),counterReview:pick(/^Counter Quote Review/),offer:pick(/^Offer Acceptance/),deal:pick(/^Deal Accepted -/),dealContacts:pick(/^Deal Accepted & Contacts/),unlocked:pick(/^Unlocked Contacts/),activeDeals:pick(/^Active Deals/),history:pick(/^Deals & Trade History/),tradeHistory:pick(/^Trade History/),historyDetail:pick(/^Deal History Detail/),confirm:pick(/^Confirm Decline/),cancelled:pick(/^Deal Cancelled/),plans:pick(/^01 - Membership Plans/),confirmPlan:pick(/^02 - Confirm Membership/),processing:pick(/^03 - Payment Processing/),failed:pick(/^04 - Payment Failed/),payPending:pick(/^05 - Payment Pending/),success:pick(/^06 - Payment Successful/),manage:pick(/^07 - Membership Management/),expired:pick(/^08 - Membership Expired/),account:pick(/^Seller Account & Profile/),profile:pick(/^05 - Profile/),prefs:pick(/^02 - Preferences/),appPrefs:pick(/^08 - App Preferences/),notifications:pick(/^Notifications$/),noticePrefs:pick(/^09 - Notification Preferences/),privacy:pick(/^11 - Privacy & Security/),legal:pick(/^12 - Legal Information/),about:pick(/^14 - About/),help:pick(/^15 - Help & Support/),support:pick(/^13 - Contact Support/),signout:pick(/^16 - Sign Out Confirmation/),verifyDetails:pick(/^06 - Verification Details/),unavailable:pick(/^08 - Verification Unavailable/),rejected:pick(/^17 - Verification Rejected/),correction:pick(/^16 - Identity Correction/),invalid:pick(/^09 - Invalid Code Recovery/),languagePrefs:pick(/^10 - Language/),sellerDeals:pick(/^Seller Deals & Payments/),sellerNotices:pick(/^Seller Notifications/),onboardNotices:pick(/^07 - Notifications/)};
+const s={welcome:pick(/^01 - Welcome/),signin:pick(/^02 - Sign In/),language:pick(/^03 - Language/),role:pick(/^04 - Switch Role/),pref:pick(/^04 - Trading Preference/),intro:pick(/^05 - Trading Introduction/),mobile:pick(/^06 - Verify Mobile/),otp:pick(/^07 - Verify Code/),business:pick(/^10 - Business and Location/),pan:pick(/^11 - PAN & Aadhaar/),bank:pick(/^12 - Bank Details/),review:pick(/^13 - Review & Submit/),pending:pick(/^14 - Verification Pending/),ready:pick(/^15 - Account Ready/),buyer:pick(/^Buyer Home/),grower:pick(/^Grower Home/),market:pick(/^Find Produce/),marketOverview:pick(/^Agri-Market B2B/),filter:pick(/^Search, Filters/),listing:pick(/^Listing Detail/),lot:pick(/^Lot Details/),sellerInfo:pick(/^Seller Information/),placeBid:pick(/^Place Bid$/),bidReview:pick(/^Bid Review$/),activeBids:pick(/^Active Bids$/),competing:pick(/^Competing Bids$/),bidDetail:pick(/^Bid Details/),editBid:pick(/^Edit Bid$/),withdraw:pick(/^Withdraw Bid$/),inventory:pick(/^Inventory Management/),sellerInventory:pick(/^Seller Inventory/),add:pick(/^Add Produce/),media:pick(/^Listing Media/),publish:pick(/^Listing Review/),update:pick(/^Update Listing/),incoming:pick(/^Incoming Bids/),reviewBid:pick(/^Review Bid/),counter:pick(/^Send Counter Quote/),counterReview:pick(/^Counter Quote Review/),offer:pick(/^Offer Acceptance/),deal:pick(/^Deal Accepted -/),dealContacts:pick(/^Deal Accepted & Contacts/),sellerContact:pick(/^Deal Confirmed & Buyer Contact/),unlocked:pick(/^Unlocked Contacts/),activeDeals:pick(/^Active Deals/),history:pick(/^Deals & Trade History/),tradeHistory:pick(/^Trade History/),historyDetail:pick(/^Deal History Detail/),confirm:pick(/^Confirm Decline/),cancelled:pick(/^Deal Cancelled/),plans:pick(/^01 - Membership Plans/),confirmPlan:pick(/^02 - Confirm Membership/),processing:pick(/^03 - Payment Processing/),failed:pick(/^04 - Payment Failed/),payPending:pick(/^05 - Payment Pending/),success:pick(/^06 - Payment Successful/),manage:pick(/^07 - Membership Management/),expired:pick(/^08 - Membership Expired/),account:pick(/^Seller Account & Profile/),profile:pick(/^05 - Profile/),prefs:pick(/^02 - Preferences/),appPrefs:pick(/^08 - App Preferences/),notifications:pick(/^Notifications$/),noticePrefs:pick(/^09 - Notification Preferences/),privacy:pick(/^11 - Privacy & Security/),legal:pick(/^12 - Legal Information/),about:pick(/^14 - About/),help:pick(/^15 - Help & Support/),support:pick(/^13 - Contact Support/),signout:pick(/^16 - Sign Out Confirmation/),verifyDetails:pick(/^06 - Verification Details/),unavailable:pick(/^08 - Verification Unavailable/),rejected:pick(/^17 - Verification Rejected/),correction:pick(/^16 - Identity Correction/),invalid:pick(/^09 - Invalid Code Recovery/),languagePrefs:pick(/^10 - Language/),sellerDeals:pick(/^Seller Deals & Payments/),sellerNotices:pick(/^Seller Notifications/),onboardNotices:pick(/^07 - Notifications/)};
 const flows=[
-{id:'onboarding',name:'Onboarding',steps:[s.welcome,s.signin,s.language,s.role,s.pref,s.intro,s.mobile,s.otp,s.business,s.pan,s.bank,s.review,s.pending,s.ready,s.buyer]},
-{id:'buyer',name:'Buyer · Find & bid',steps:[s.buyer,s.market,s.filter,s.listing,s.lot,s.placeBid,s.bidReview,s.activeBids,s.competing,s.bidDetail,s.editBid,s.confirm,s.activeDeals,s.history]},
-{id:'grower',name:'Grower · List & respond',steps:[s.grower,s.inventory,s.sellerInventory,s.add,s.media,s.publish,s.update,s.incoming,s.reviewBid,s.counter,s.counterReview,s.offer,s.deal,s.sellerDeals]},
-{id:'deal',name:'Deal · Agree & connect',steps:[s.reviewBid,s.counter,s.counterReview,s.offer,s.deal,s.dealContacts,s.unlocked,s.activeDeals,s.tradeHistory,s.historyDetail,s.cancelled]},
-{id:'membership',name:'Membership · Payment states',steps:[s.plans,s.confirmPlan,s.processing,s.success,s.manage,s.failed,s.payPending,s.expired]},
-{id:'account',name:'Account & settings',steps:[s.account,s.profile,s.prefs,s.languagePrefs,s.appPrefs,s.noticePrefs,s.privacy,s.legal,s.about,s.help,s.support,s.signout]},
-{id:'recovery',name:'Verification & recovery',steps:[s.mobile,s.otp,s.invalid,s.verifyDetails,s.unavailable,s.rejected,s.correction,s.review,s.pending]},
-{id:'notifications',name:'Notifications',steps:[s.notifications,s.onboardNotices,s.sellerNotices,s.activeBids,s.incoming,s.activeDeals]}
+ {id:'onboarding',name:'01 · New account onboarding',steps:[s.welcome,s.language,s.pref,s.intro,s.mobile,s.otp,s.business,s.pan,s.bank,s.review,s.pending,s.ready]},
+ {id:'returning',name:'02 · Returning user sign-in',steps:[s.signin,s.mobile,s.otp,s.ready,s.role]},
+ {id:'auth-invalid',name:'03 · Sign-in: incorrect code recovery',steps:[s.invalid,s.otp,s.ready]},
+ {id:'auth-unavailable',name:'04 · Sign-in: code delivery recovery',steps:[s.unavailable,s.mobile,s.otp,s.ready]},
+ {id:'buyer',name:'05 · Buyer: discover and bid',steps:[s.buyer,s.market,s.filter,s.lot,s.placeBid,s.bidReview,s.activeBids,s.competing,s.bidDetail]},
+ {id:'buyer-edits',name:'06 · Buyer: edit or withdraw a bid',steps:[s.activeBids,s.bidDetail,s.editBid,s.withdraw,s.confirm]},
+ {id:'grower-list',name:'07 · Grower: create and manage a lot',steps:[s.grower,s.inventory,s.add,s.media,s.publish,s.sellerInventory,s.listing,s.update]},
+ {id:'grower-accept',name:'08 · Grower: accept an incoming bid',steps:[s.grower,s.incoming,s.reviewBid,s.offer,s.deal,s.sellerContact]},
+ {id:'counter',name:'09 · Counter quote: send and respond',steps:[s.grower,s.incoming,s.reviewBid,s.counter,s.counterReview,s.bidDetail,s.offer,s.deal,s.dealContacts,s.unlocked]},
+ {id:'buyer-connect',name:'10 · Buyer: accept and connect',steps:[s.notifications,s.bidDetail,s.offer,s.deal,s.dealContacts,s.unlocked,s.activeDeals]},
+ {id:'history',name:'11 · Deals, contacts, and history',steps:[s.activeDeals,s.deal,s.dealContacts,s.sellerDeals,s.history,s.tradeHistory,s.historyDetail,s.cancelled,s.unlocked]},
+ {id:'membership',name:'12 · Membership: purchase success',steps:[s.plans,s.confirmPlan,s.processing,s.success,s.unlocked]},
+ {id:'payment-pending',name:'13 · Membership: pending payment',steps:[s.processing,s.payPending,s.success,s.unlocked]},
+ {id:'payment-failure',name:'14 · Membership: failed payment retry',steps:[s.failed,s.plans,s.confirmPlan,s.processing]},
+ {id:'membership-management',name:'15 · Membership: manage or renew',steps:[s.manage,s.expired,s.plans]},
+ {id:'account',name:'16 · Account and settings',steps:[s.account,s.profile,s.verifyDetails,s.prefs,s.noticePrefs,s.privacy,s.legal,s.about,s.help,s.support,s.signout]},
+ {id:'preference-variants',name:'17 · Preferences and language screen variants',steps:[s.prefs,s.appPrefs,s.languagePrefs]},
+ {id:'verification',name:'18 · Verification correction and resubmission',steps:[s.pending,s.verifyDetails,s.rejected,s.correction,s.pan,s.review,s.pending,s.ready]},
+ {id:'notifications',name:'19 · Notifications by role',steps:[s.notifications,s.onboardNotices,s.sellerNotices,s.activeBids,s.incoming,s.activeDeals]},
+ {id:'seller-profile',name:'20 · Lot and seller details',steps:[s.lot,s.sellerInfo]},
+ {id:'reference',name:'21 · Stitch market reference screen',steps:[s.marketOverview]}
 ].map(function(f){return Object.assign({},f,{steps:Array.from(new Set(f.steps))})});
-const all={id:'all',name:'All screens',steps:screens.map(function(x){return x.id})},journeys=flows.concat(all),$=function(id){return document.getElementById(id)},frame=$('screen');
+const used=new Set(flows.flatMap(function(f){return f.steps}));
+const ungrouped=screens.filter(function(x){return !used.has(x.id)});
+if(ungrouped.length)flows.push({id:'screen-variants',name:'16 · Remaining Stitch screens and variants',steps:ungrouped.map(function(x){return x.id})});
+const allOrder=[],seen=new Set();
+flows.forEach(function(f){f.steps.forEach(function(id){if(!seen.has(id)){seen.add(id);allOrder.push(id)}})});
+screens.forEach(function(x){if(!seen.has(x.id)){seen.add(x.id);allOrder.push(x.id)}});
+const all={id:'all',name:'All 79 screens · ordered by journey',steps:allOrder},journeys=flows.concat(all),$=function(id){return document.getElementById(id)},frame=$('screen');
 const st={flow:'onboarding',id:flows[0].steps[0],mode:'buyer',free:false,paid:false};
 function flow(){return journeys.find(function(x){return x.id===st.flow})||flows[0]}
 function screen(){return byId.get(st.id)||screens[0]}
@@ -37,40 +56,151 @@ function draw(){
 }
 function go(id,flowId,push){
  if(!byId.has(id))return;
+ const previousMode=st.mode;
  st.flow=journeys.some(function(f){return f.id===flowId})?flowId:st.flow;st.id=id;
- if(st.flow==='grower')st.mode='grower';if(st.flow==='buyer')st.mode='buyer';if(id===s.success)st.paid=true;
- if(!flow().steps.includes(id))st.flow=id===s.buyer?'buyer':id===s.grower?'grower':'all';
+ if(['grower-list','grower-accept'].includes(st.flow))st.mode='grower';
+ if(['buyer','buyer-edits','buyer-connect'].includes(st.flow))st.mode='buyer';
+ if(st.flow==='counter'&&id===s.bidDetail)st.mode='buyer';
+ if(id===s.success)st.paid=true;
+ if(!flow().steps.includes(id)){
+  const candidates=flows.filter(function(f){return f.steps.includes(id)});
+  const preferred=previousMode==='buyer'?['buyer-connect','counter','buyer','history']:['grower-accept','counter','grower-list','history'];
+  st.flow=candidates.find(function(f){return preferred.includes(f.id)})?.id||candidates[0]?.id||'all';
+  if(['grower-list','grower-accept'].includes(st.flow))st.mode='grower';
+  if(['buyer','buyer-edits','buyer-connect'].includes(st.flow))st.mode='buyer';
+  if(st.flow==='counter'&&id===s.bidDetail)st.mode='buyer';
+ }
  if(push!==false){try{history.pushState({id:st.id,flow:st.flow},'','#'+st.id)}catch(e){}}
  draw()
 }
 function next(){const f=flow(),i=f.steps.indexOf(st.id);if(i<0||i>=f.steps.length-1){go(f.steps[0],f.id);return}go(f.steps[i+1],f.id)}
 function action(label,path){
- const t=(path+' '+label).toLowerCase().replace(/\s+/g,' ').trim(),id=st.id,roleChoice=id===s.role||id===s.ready;
- if(/get started|sign in|log in|create account/.test(t))return s.signin;
- if(/choose language|select language/.test(t))return s.language;
- if(id===s.plans&&/choose|select|monthly|annual|continue/.test(t))return s.confirmPlan;
- if(id===s.confirmPlan&&/confirm|continue|pay/.test(t))return s.processing;
- if(id===s.failed&&/retry|try again/.test(t))return s.processing;
- if(/grower|seller/.test(t)&&roleChoice){st.mode='grower';return s.grower}
- if(/buyer/.test(t)&&roleChoice){st.mode='buyer';return s.buyer}
- if(/\bhome\b/.test(t))return st.mode==='grower'?s.grower:s.buyer;
- if(/inventory|stock/.test(t))return s.inventory;
- if(/market|find produce|browse lots|search/.test(t))return s.market;
+ const t=(path+' '+label).toLowerCase().replace(/\s+/g,' ').trim(),id=st.id,has=function(re){return re.test(t)};
+ if(id===s.welcome){if(has(/get started|create account/))return s.language;if(has(/sign in|log in/))return s.signin}
+ if(id===s.signin){if(has(/continue with mobile/))return s.mobile;if(has(/create account/))return s.language}
+ if(id===s.language&&has(/continue/))return s.pref;
+ if(id===s.pref&&has(/sell produce|grower/)){st.mode='grower';return null}
+ if(id===s.pref&&has(/buy produce|buyer/)){st.mode='buyer';return null}
+ if(id===s.pref&&has(/continue/))return s.intro;
+ if(id===s.intro){if(has(/continue to verification/))return s.mobile;if(has(/browse produce/))return s.buyer}
+ if(id===s.mobile&&has(/send code|try again/))return s.otp;
+ if(id===s.otp&&has(/verify code/))return s.business;
+ if(id===s.invalid){if(has(/try again/))return s.otp;if(has(/change mobile/))return s.mobile}
+ if(id===s.unavailable){if(has(/try again|change mobile/))return s.mobile}
+ if(id===s.business&&has(/continue/))return s.pan;
+ if(id===s.pan&&has(/continue/))return s.bank;
+ if(id===s.bank&&has(/continue/))return s.review;
+ if(id===s.review&&has(/submit for verification/))return s.pending;
+ if(id===s.pending&&has(/check status/))return s.ready;
+ if(id===s.rejected){if(has(/review details/))return s.verifyDetails;if(has(/contact support/))return s.help}
+ if(id===s.correction){if(has(/replace document/))return s.pan;if(has(/back to status/))return s.pending}
+ if(id===s.ready&&has(/open marketplace/))return st.mode==='grower'?s.grower:s.buyer;
+ if(id===s.role||id===s.ready){
+  if(has(/grower|seller/)){st.mode='grower';return s.grower}
+  if(has(/buyer/)){st.mode='buyer';return s.buyer}
+ }
+ if(id===s.buyer){
+  if(has(/explore all produce|market|see all|view produce/))return s.market;
+  if(has(/inventory/)){st.mode='grower';return s.grower}
+  if(has(/deals/))return s.activeDeals;
+ }
+ if(id===s.market&&has(/filter|sort/))return s.filter;
+ if(id===s.filter&&has(/apply|show results|view produce/))return s.market;
+ if((id===s.market||id===s.filter)&&has(/tomato|mango|lot|view produce/))return s.lot;
+ if(id===s.lot){if(has(/seller information|seller profile/))return s.sellerInfo;if(has(/submit offer|place bid|make an offer/))return s.placeBid}
+ if(id===s.sellerInfo&&has(/back to lot|lot/))return s.lot;
+ if(id===s.placeBid&&has(/review|submit offer|continue/))return s.bidReview;
+ if(id===s.bidReview&&has(/submit bid/))return s.activeBids;
+ if(id===s.activeBids){
+  if(has(/adjust bid|edit/))return s.editBid;
+  if(has(/review & respond|view status|details/))return s.bidDetail;
+  if(has(/competing bids|rank/))return s.competing;
+ }
+ if(id===s.competing&&has(/raise bid/))return s.placeBid;
+ if(id===s.bidDetail){
+  if(has(/accept counteroffer|accept offer/))return s.offer;
+  if(has(/suggest price|send counteroffer|counter quote/))return s.counter;
+  if(has(/withdraw/))return s.withdraw;
+  if(has(/decline/))return s.confirm;
+ }
+ if(id===s.editBid&&has(/save changes|save|review/))return s.activeBids;
+ if(id===s.withdraw){if(has(/confirm withdrawal/))return s.confirm;if(has(/keep bid active/))return s.bidDetail}
+ if(id===s.confirm&&has(/confirm decline|confirm withdraw|withdraw entire/))return s.activeBids;
+ if(id===s.grower){
+  if(has(/list lot|add produce|new harvest/))return s.add;
+  if(has(/review bid/))return s.incoming;
+  if(has(/inventory/)){st.mode='grower';return s.inventory}
+  if(has(/deals/))return s.activeDeals;
+ }
+ if(id===s.inventory||id===s.sellerInventory){
+  if(has(/add produce|list new harvest/))return s.add;
+  if(has(/update stock/))return s.update;
+  if(has(/lot|tomato|mango|view detail/))return s.listing;
+ }
+ if(id===s.add&&has(/continue|next|media/))return s.media;
+ if(id===s.media&&has(/review listing|continue/))return s.publish;
+ if(id===s.publish&&has(/publish listing|lot listed live/))return s.sellerInventory;
+ if(id===s.listing&&has(/view offers|incoming bids/))return s.incoming;
+ if(id===s.update&&has(/save changes/))return s.sellerInventory;
+ if(id===s.incoming&&has(/review bid/))return s.reviewBid;
+ if(id===s.reviewBid){
+  if(has(/accept bid|confirm deal/))return s.offer;
+  if(has(/counter quote/))return s.counter;
+  if(has(/decline/))return s.confirm;
+ }
+ if(id===s.counter&&has(/review counter/))return s.counterReview;
+ if(id===s.counterReview&&has(/review counter quote|send counter/))return s.bidDetail;
+ if(id===s.offer&&has(/confirm deal/))return s.deal;
+ if(id===s.deal){
+  if(has(/unlocked contacts|contact details/))return st.mode==='grower'?s.sellerContact:s.dealContacts;
+  if(has(/active deals|view in deals/))return s.activeDeals;
+ }
+ if(id===s.sellerContact||id===s.dealContacts){if(has(/view all deals|view in deals|back to home/))return s.activeDeals;if(has(/contact|call buyer|call/))return s.unlocked}
+ if(id===s.unlocked&&has(/view deal|deal #|back to deals/))return s.activeDeals;
+ if(id===s.activeDeals&&has(/deal details|view contact/))return st.mode==='grower'?s.sellerContact:s.dealContacts;
+ if((id===s.history||id===s.tradeHistory)&&has(/view details|deal record/))return s.historyDetail;
+ if(id===s.cancelled&&has(/back to deals/))return s.activeDeals;
+ if(id===s.plans&&has(/review membership|renew membership/))return s.confirmPlan;
+ if(id===s.confirmPlan&&has(/continue securely/))return s.processing;
+ if(id===s.processing&&has(/check status/))return s.payPending;
+ if(id===s.payPending&&has(/check status/))return s.success;
+ if(id===s.failed&&has(/try another method|return to membership/))return s.plans;
+ if(id===s.success&&has(/continue to contact/))return s.unlocked;
+ if(id===s.expired&&has(/renew membership/))return s.plans;
+ if(id===s.account){
+  if(has(/switch to grower|switch role/)){st.mode='buyer';return s.role}
+  if(has(/switch to buyer/)){st.mode='grower';return s.role}
+  if(has(/farm & mandi profile|edit/))return s.profile;
+  if(has(/kyc|identity|verification/))return s.verifyDetails;
+  if(has(/membership/))return s.manage;
+  if(has(/notification/))return s.notifications;
+  if(has(/deals|history/))return s.activeDeals;
+ }
+ if((id===s.prefs||id===s.appPrefs)&&has(/language/))return s.languagePrefs;
+ if((id===s.prefs||id===s.appPrefs)&&has(/notification/))return s.noticePrefs;
+ if(id===s.help&&has(/contact support/))return s.support;
+ if(id===s.signout&&has(/sign out/))return s.welcome;
+ if(id===s.notifications||id===s.sellerNotices||id===s.onboardNotices){
+  if(has(/view offer|review bid/))return s.bidDetail;
+  if(has(/view deal/))return s.activeDeals;
+  if(has(/home/))return st.mode==='grower'?s.grower:s.buyer;
+ }
+ if(/switch trading mode/.test(t)){st.mode=st.mode==='grower'?'buyer':'grower';return st.mode==='grower'?s.grower:s.buyer}
+ if(/inventory|stock/.test(t)){st.mode='grower';return s.inventory}
+ if(/market|find produce|browse lots|search/.test(t)){st.mode='buyer';return s.market}
  if(/account|profile/.test(t))return s.account;
  if(/notification/.test(t))return s.notifications;
  if(/active deals|\bdeals\b/.test(t))return s.activeDeals;
- if(/membership|subscribe|unlock.*contact/.test(t)){if(/unlock.*contact/.test(t)&&!st.free){st.free=true;return s.unlocked}return s.plans}
+ if(/\bhome\b/.test(t))return st.mode==='grower'?s.grower:s.buyer;
+ if(/membership|subscribe/.test(t))return s.plans;
  if(/place bid|bid now|make.*bid/.test(t))return s.placeBid;
  if(/counter/.test(t))return s.counter;
- if(/accept/.test(t))return id===s.counterReview?s.offer:s.deal;
- if(/withdraw|decline|cancel/.test(t))return s.confirm;
- if(/unlock|contact/.test(t))return st.paid?s.unlocked:s.dealContacts;
  if(/payment|pay now/.test(t))return s.processing;
  return null
 }
 function attach(){
  try{const doc=frame.contentDocument;if(!doc||doc.documentElement.dataset.wired)return;doc.documentElement.dataset.wired='1';
-  doc.addEventListener('click',function(e){const c=e.target.closest('button,a,[role="button"],input[type="submit"]');if(!c)return;const label=c.getAttribute('aria-label')||c.title||c.innerText||c.value||'',path=c.closest('[data-path]')?.getAttribute('data-path')||'',target=action(label,path);
+  doc.addEventListener('click',function(e){const c=e.target.closest('button,a,[role="button"],[role="radio"],input[type="radio"],input[type="submit"]');if(!c)return;const label=c.getAttribute('aria-label')||c.title||c.innerText||c.value||'',path=c.closest('[data-path]')?.getAttribute('data-path')||'',target=action(label,path);
    if(target){e.preventDefault();go(target,st.id===s.role?(st.mode==='grower'?'grower':'buyer'):st.flow)}
    else if(/continue|next|submit|verify|save|review/i.test(label)){e.preventDefault();next()}
   },true);
