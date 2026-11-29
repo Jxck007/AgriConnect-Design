@@ -34,6 +34,22 @@ screens.forEach(function(x){if(!seen.has(x.id)){seen.add(x.id);allOrder.push(x.i
 const all={id:'all',name:'All '+screens.length+' screens · ordered by journey',steps:allOrder},journeys=flows.concat(all),$=function(id){return document.getElementById(id)},frame=$('screen');
 const st={flow:'onboarding',id:flows[0].steps[0],mode:'buyer',free:false,paid:false};
 const answers={};
+const navigationStack=[];
+// Demo trade data is kept in this tab only; no real offer or payment is submitted.
+let restoredTrade={};try{restoredTrade=JSON.parse(sessionStorage.getItem('agriconnect-demo-trade')||'{}')}catch(e){}
+const trade=Object.assign({quantity:1000,rate:46,stock:2400,remaining:2400,status:'draft',accepted:false},restoredTrade);
+st.showOwnBid=Boolean(trade.showOwnBid);
+function saveTrade(){try{sessionStorage.setItem('agriconnect-demo-trade',JSON.stringify(trade))}catch(e){}}
+const fmt=function(n){return Number(n).toLocaleString('en-IN',{maximumFractionDigits:2})};
+function setLabeled(doc,label,value){const el=Array.from(doc.querySelectorAll('span,p')).find(function(x){return x.children.length===0&&x.textContent.trim()===label});if(!el)return;let next=el.nextElementSibling;if(next)next.textContent=value}
+function renderTrade(doc){
+ if(st.id===s.bidReview){setLabeled(doc,'Bid Quantity',fmt(trade.quantity)+' kg');setLabeled(doc,'Offered Rate','₹'+fmt(trade.rate)+' / kg');setLabeled(doc,'Total Bid Value','₹'+fmt(trade.quantity*trade.rate))}
+ if(st.id===s.activeBids&&trade.status!=='draft'){setLabeled(doc,'Your Bid','₹'+fmt(trade.rate)+' / kg · '+fmt(trade.quantity)+' kg');setLabeled(doc,'Total Calculation','₹'+fmt(trade.quantity*trade.rate));if(trade.status!=='open'){const label=trade.status==='withdrawn'?'Withdrawn':'Accepted';doc.querySelectorAll('span').forEach(function(el){if(el.children.length===0&&el.textContent.trim()==='Awaiting Seller')el.textContent=label;if(el.children.length===0&&el.textContent.trim()==='Awaiting seller review · No action needed')el.textContent=trade.status==='withdrawn'?'This bid has been withdrawn':'This deal was accepted'})}}
+ if(st.id===s.bidDetail&&st.showOwnBid&&trade.status!=='draft'){const main=doc.querySelector('main');if(main){main.innerHTML='<div style="padding:24px 20px;font-family:system-ui;color:#16231c"><h2 style="font-size:22px;font-weight:700">Fresh Nashik Tomatoes</h2><p>Lot #NSK-8492 · Nashik</p><div style="background:white;border-radius:16px;padding:16px;margin-top:20px"><p style="font-weight:700">'+(trade.status==='accepted'?'Deal accepted':trade.status==='withdrawn'?'Bid withdrawn':'Awaiting grower response')+'</p><p>Quantity: '+fmt(trade.quantity)+' kg</p><p>Bid rate: ₹'+fmt(trade.rate)+' / kg</p><p style="font-size:20px;font-weight:700;color:#005b3f">Total: ₹'+fmt(trade.quantity*trade.rate)+'</p></div>'+(trade.status==='open'?'<div style="display:grid;gap:10px;margin-top:20px"><button type="button" data-demo-action="edit" style="min-height:48px;border:0;border-radius:12px;background:#005b3f;color:white;font-weight:700">Edit bid</button><button type="button" data-demo-action="withdraw" style="min-height:48px;border:1px solid #005b3f;border-radius:12px;background:white;color:#005b3f;font-weight:700">Withdraw bid</button></div>':'')+'</div>'}}
+ if(st.id===s.reviewBid&&trade.status==='open'){const main=doc.querySelector('main');if(main)main.innerHTML='<div style="padding:24px 20px;font-family:system-ui;color:#16231c"><h2 style="font-size:22px;font-weight:700">Incoming bid</h2><p>Fresh Nashik Tomatoes · Lot #NSK-8492</p><div style="background:white;border-radius:16px;padding:16px;margin-top:20px"><p>Quantity: '+fmt(trade.quantity)+' kg</p><p>Offered rate: ₹'+fmt(trade.rate)+' / kg</p><p style="font-size:20px;font-weight:700;color:#005b3f">Total: ₹'+fmt(trade.quantity*trade.rate)+'</p><p>Stock after acceptance: '+fmt(trade.remaining-trade.quantity)+' kg</p></div><button type="button" style="width:100%;min-height:48px;margin-top:20px;border:0;border-radius:12px;background:#005b3f;color:white;font-weight:700">Accept bid</button></div>'}
+ if(st.id===s.offer){setLabeled(doc,'Total Lot',fmt(trade.stock)+' kg');setLabeled(doc,'Deal Quantity',fmt(trade.quantity)+' kg');setLabeled(doc,'Remaining Stock',fmt(trade.accepted?trade.remaining:trade.stock-trade.quantity)+' kg available');setLabeled(doc,'Agreed Rate','₹'+fmt(trade.rate)+' / kg');setLabeled(doc,'Total Amount','₹'+fmt(trade.quantity*trade.rate))}
+ if(st.id===s.deal){setLabeled(doc,'Total Lot',fmt(trade.stock)+' kg');setLabeled(doc,'Agreed',fmt(trade.quantity)+' kg');setLabeled(doc,'Remaining Stock',fmt(trade.remaining)+' kg');setLabeled(doc,'Deal Amount','₹'+fmt(trade.quantity*trade.rate));const rate=Array.from(doc.querySelectorAll('p')).find(function(x){return /^Agreed:/.test(x.textContent.trim())});if(rate)rate.textContent='Agreed: ₹'+fmt(trade.rate)+' / kg'}
+}
 function feedback(doc,message){let el=doc.getElementById('prototype-feedback');if(!el){el=doc.createElement('div');el.id='prototype-feedback';el.setAttribute('role','status');Object.assign(el.style,{position:'fixed',bottom:'16px',left:'16px',right:'16px',zIndex:'99999',padding:'12px',borderRadius:'10px',background:'#173d2d',color:'white',font:'14px system-ui',boxShadow:'0 2px 12px #0003'});doc.body.append(el)}el.textContent=message;clearTimeout(el._timer);el._timer=setTimeout(function(){el.remove()},4000)}
 function flow(){return journeys.find(function(x){return x.id===st.flow})||flows[0]}
 function screen(){return byId.get(st.id)||screens[0]}
@@ -51,13 +67,14 @@ function draw(){
  const f=flow(),x=screen();let i=f.steps.indexOf(st.id);if(i<0)i=0;
  $('journey').textContent=f.name;$('title').textContent=x.title.replace(/ - AgriConnect$/,'');
  $('count').textContent=(i+1)+' / '+f.steps.length;$('bar').style.width=((i+1)/f.steps.length*100)+'%';
- $('back').disabled=i===0;$('next').textContent=i===f.steps.length-1?'Restart ↻':'Continue →';
+ $('back').disabled=navigationStack.length===0;$('next').textContent=i===f.steps.length-1?'Restart ↻':'Continue →';
  if(frame.dataset.id!==x.id){frame.dataset.id=x.id;frame.title=x.title;frame.srcdoc=x.html}
  document.querySelectorAll('.item').forEach(function(b){if(b.dataset.screen===st.id)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
  document.querySelectorAll('.group').forEach(function(d){d.open=d.dataset.flow===st.flow})
 }
 function go(id,flowId,push){
  if(!byId.has(id))return;
+ if(push!==false&&id!==st.id)navigationStack.push({id:st.id,flow:st.flow});
  const previousMode=st.mode;
  st.flow=journeys.some(function(f){return f.id===flowId})?flowId:st.flow;st.id=id;
  if(['grower-list','grower-accept'].includes(st.flow))st.mode='grower';
@@ -75,6 +92,7 @@ function go(id,flowId,push){
  if(push!==false){try{history.pushState({id:st.id,flow:st.flow},'','#'+st.id)}catch(e){}}
  draw()
 }
+function back(){const previous=navigationStack.pop();if(previous){go(previous.id,previous.flow,false);try{history.replaceState(previous,'','#'+previous.id)}catch(e){}}}
 function next(){const f=flow(),i=f.steps.indexOf(st.id);if(i<0||i>=f.steps.length-1){go(f.steps[0],f.id);return}go(f.steps[i+1],f.id)}
 function action(label,path){
  const t=(path+' '+label).toLowerCase().replace(/\s+/g,' ').trim(),id=st.id,has=function(re){return re.test(t)};
@@ -122,13 +140,14 @@ function action(label,path){
  }
  if(id===s.competing&&has(/raise bid/))return s.placeBid;
  if(id===s.bidDetail){
+  if(has(/edit bid/))return s.placeBid;
   if(has(/accept counteroffer|accept offer/))return s.offer;
   if(has(/suggest price|send counteroffer|counter quote/))return s.counter;
   if(has(/withdraw/))return s.withdraw;
   if(has(/decline/))return s.confirm;
  }
  if(id===s.editBid&&has(/save changes|save|review|update bid/))return s.activeBids;
- if(id===s.withdraw){if(has(/confirm withdrawal/))return s.confirm;if(has(/keep bid active/))return s.bidDetail}
+ if(id===s.withdraw){if(has(/confirm withdrawal/))return st.showOwnBid?s.activeBids:s.confirm;if(has(/keep bid active/))return s.bidDetail}
  if(id===s.confirm&&has(/confirm decline|confirm withdraw|withdraw entire/))return s.activeBids;
  if(id===s.grower){
   if(has(/list lot|add produce|new harvest/))return s.add;
@@ -206,23 +225,33 @@ function action(label,path){
 }
 function attach(){
  try{const doc=frame.contentDocument;if(!doc||doc.documentElement.dataset.wired)return;doc.documentElement.dataset.wired='1';
+  renderTrade(doc);
   const saved=answers[st.id]||{};
   if(st.id===s.confirmPlan||st.id===s.success){doc.querySelectorAll('h3,p,span').forEach(function(el){if(el.children.length===0&&/^(Annual|Monthly) membership/i.test(el.textContent.trim()))el.textContent=el.textContent.replace(/^(Annual|Monthly)/i,st.plan||'Monthly')})}
   if(st.id===s.review){const spans=Array.from(doc.querySelectorAll('span'));const replaceAfter=function(label,value){const heading=spans.find(function(el){return el.textContent.trim()===label});if(heading&&heading.nextElementSibling)heading.nextElementSibling.textContent=value};const mobile=answers[s.mobile]?.['mobile-number'];if(mobile)replaceAfter('Mobile number','+91 ••••• •'+mobile.replace(/\D/g,'').slice(-4));const b=answers[s.business]||{};if(b['trading-name']||b['business-address'])replaceAfter('Business details',[b['trading-name']||'Konkan Orchard Trading',b['business-address']||'12 Market Lane, Ratnagiri',b['trading-area']||''].filter(Boolean).join(' · '));const pan=answers[s.pan]?.['pan-input'];if(pan||st.aadhaarName)replaceAfter('Identity documents',(pan?pan.slice(0,5)+'••••'+pan.slice(-1):'ABCDE••••A')+' · '+(st.aadhaarName||'No Aadhaar attached'))}
   doc.querySelectorAll('input:not([type=file]),textarea,select').forEach(function(input,index){const key=input.id||input.name||String(index);if(Object.prototype.hasOwnProperty.call(saved,key)){if(input.type==='radio'||input.type==='checkbox')input.checked=saved[key]===input.value;else input.value=saved[key]}});
+  if(st.id===s.placeBid&&st.showOwnBid){const qty=doc.getElementById('quantity-input'),rate=doc.getElementById('price-input');if(qty&&rate){qty.value=trade.quantity;rate.value=trade.rate;qty.dispatchEvent(new doc.defaultView.Event('input',{bubbles:true}));rate.dispatchEvent(new doc.defaultView.Event('input',{bubbles:true}))}}
+  if(st.id===s.withdraw&&st.showOwnBid){const main=doc.querySelector('main');if(main)main.innerHTML='<div style="padding:24px 20px;font-family:system-ui"><h2 style="font-size:22px;font-weight:700">Withdraw bid?</h2><p>Fresh Nashik Tomatoes · '+fmt(trade.quantity)+' kg at ₹'+fmt(trade.rate)+' / kg</p><p>This removes your demo bid from the negotiation.</p><div style="display:grid;gap:10px;margin-top:24px"><button type="button" style="min-height:48px;border:0;border-radius:12px;background:#a52a31;color:white;font-weight:700">Confirm withdrawal</button><button type="button" style="min-height:48px;border:1px solid #005b3f;border-radius:12px;background:white;color:#005b3f;font-weight:700">Keep bid active</button></div></div>'}
   doc.addEventListener('change',function(e){const input=e.target;if(!input.matches('input,textarea,select'))return;const fields=Array.from(doc.querySelectorAll('input:not([type=file]),textarea,select'));const key=input.id||input.name||String(fields.indexOf(input));answers[st.id]??={};if(input.type!=='file')answers[st.id][key]=(input.type==='radio'||input.type==='checkbox')?(input.checked?input.value:null):input.value;if(st.id===s.pan&&input.id==='aadhaar-upload')st.aadhaarName=input.files?.[0]?.name||'';if(st.id===s.pref&&input.name==='trade_role')st.mode=input.value==='grower'?'grower':'buyer';});
   doc.addEventListener('click',function(e){const c=e.target.closest('button,a,[role="button"],[role="radio"],input[type="radio"],input[type="submit"]');if(!c)return;const label=c.getAttribute('aria-label')||c.title||c.innerText||c.value||'',path=c.closest('[data-path]')?.getAttribute('data-path')||'',target=action(label,path);
-   if(/^(go )?back$|^cancel$/i.test(label.trim())){e.preventDefault();const f=flow(),i=f.steps.indexOf(st.id);if(i>0)go(f.steps[i-1],f.id);else if(history.length>1)history.back();return}
+   if(/^(go )?back$|^cancel$/i.test(label.trim())){e.preventDefault();e.stopImmediatePropagation();back();return}
    if(st.id===s.otp&&/resend code/i.test(label)){e.preventDefault();feedback(doc,'Demo code: 123456. No message was sent.');return}
    if(st.id===s.otp&&/verify code/i.test(label)){const input=doc.getElementById('verification-code');if(!input||input.value.replace(/\D/g,'')!=='123456'){e.preventDefault();feedback(doc,'Enter the demo code 123456 to continue.');input?.focus();return}}
    if(st.id===s.mobile&&/send code/i.test(label)){const input=doc.getElementById('mobile-number');if(!input||input.value.replace(/\D/g,'').length!==10){e.preventDefault();feedback(doc,'Enter a 10-digit mobile number.');input?.focus();return}}
    if(st.id===s.pan&&/^continue$/i.test(label.trim())){const input=doc.getElementById('pan-input');if(!input||!(/^[A-Z]{5}[0-9]{4}[A-Z]$/).test(input.value.toUpperCase())){e.preventDefault();feedback(doc,'Enter a valid demo PAN in the format ABCDE0000A.');input?.focus();return}}
+   if(st.id===s.activeBids&&/view status/i.test(label)){st.showOwnBid=true;trade.showOwnBid=true;saveTrade()}
+   if(st.id===s.activeBids&&/review.*respond/i.test(label)){st.showOwnBid=false;trade.showOwnBid=false;saveTrade()}
+   if(st.id===s.placeBid&&target===s.bidReview){const q=Number(doc.getElementById('quantity-input')?.value),rate=Number(doc.getElementById('price-input')?.value);if(!Number.isFinite(q)||q<=0||q>trade.remaining||!Number.isFinite(rate)||rate<=0){e.preventDefault();e.stopImmediatePropagation();feedback(doc,'Enter a positive rate and a quantity within available stock.');return}trade.quantity=q;trade.rate=rate;trade.accepted=false;trade.stock=trade.remaining;trade.status='draft';saveTrade()}
+   if(st.id===s.bidReview&&target===s.activeBids){trade.status='open';saveTrade()}
+   if(st.id===s.withdraw&&target===s.activeBids&&st.showOwnBid){trade.status='withdrawn';saveTrade()}
+   if(st.id===s.confirm&&target===s.activeBids&&trade.status==='open'){trade.status='withdrawn';saveTrade()}
+   if(st.id===s.offer&&target===s.deal){if(!trade.accepted){if(trade.quantity>trade.remaining){e.preventDefault();e.stopImmediatePropagation();feedback(doc,'The available stock has changed. Review the quantity before accepting.');return}trade.stock=trade.remaining;trade.remaining-=trade.quantity;trade.accepted=true;trade.status='accepted';saveTrade()}}
    if(st.id===s.review&&/^edit$/i.test(label.trim())){e.preventDefault();const buttons=Array.from(doc.querySelectorAll('button')).filter(function(b){return b.textContent.trim()==='Edit'});st.returnReview=true;go([s.mobile,s.business,s.pan][buttons.indexOf(c)]||s.pan,st.flow);return}
    if(st.id===s.role&&c.matches('[role="radio"]')){e.preventDefault();st.mode=c.id==='role-grower'?'grower':'buyer';doc.querySelectorAll('[role="radio"]').forEach(function(card){const active=card===c;card.setAttribute('aria-checked',String(active));card.style.borderColor=active?'#18543c':'#9ca3af';card.style.background=active?'#e2ede6':'white'});const button=Array.from(doc.querySelectorAll('button')).find(function(b){return /continue as/i.test(b.textContent)});if(button)button.textContent='Continue as '+(st.mode==='grower'?'Grower':'Buyer');return}
    if(st.id===s.confirmPlan&&c.matches('[data-purpose^="payment-option-"]')){e.preventDefault();doc.querySelectorAll('[data-purpose^="payment-option-"]').forEach(function(button){const active=button===c;button.style.background=active?'#18543c':'#e5ebe6';button.style.color=active?'white':'#17251e';button.setAttribute('aria-pressed',String(active))});return}
    if(st.id===s.business&&/^continue$/i.test(label.trim())){const fields=['trading-name','business-address','pin-code'].map(function(id){return doc.getElementById(id)});const bad=fields.find(function(input){return !input||!input.value.trim()})||(!/^\d{6}$/.test(fields[2].value.trim())?fields[2]:null);if(bad){e.preventDefault();feedback(doc,'Enter your trading name, address and a 6-digit PIN code.');bad.focus();return}}
    if(st.id===s.plans&&c.matches('[data-purpose^="plan-card-"]')){e.preventDefault();doc.querySelectorAll('[data-purpose^="plan-card-"][role="button"]').forEach(function(card){card.setAttribute('aria-pressed',String(card===c));card.style.borderColor=card===c?'#184d3b':'#e4e8e5';card.style.borderWidth=card===c?'2px':'1px'});st.plan=c.dataset.purpose.includes('annual')?'Annual':'Monthly';return}
-   if(target){e.preventDefault();if(st.returnReview&&((st.id===s.business&&target===s.pan)||(st.id===s.pan&&target===s.review))){st.returnReview=false;go(s.review,st.flow)}else go(target,st.id===s.role?(st.mode==='grower'?'grower':'buyer'):st.flow)}
+   if(target){e.preventDefault();e.stopImmediatePropagation();if(st.returnReview&&((st.id===s.business&&target===s.pan)||(st.id===s.pan&&target===s.review))){st.returnReview=false;go(s.review,st.flow)}else go(target,st.id===s.role?(st.mode==='grower'?'grower':'buyer'):st.flow)}
    else if(c.type==='submit'){e.preventDefault();next()}
   },true);
   doc.addEventListener('submit',function(e){e.preventDefault();next()},true)
@@ -230,7 +259,7 @@ function attach(){
 }
 frame.addEventListener('load',attach);
  $('open').addEventListener('click',function(){$('picker').showModal()});$('done').addEventListener('click',function(){$('picker').close()});
- $('back').addEventListener('click',function(){const f=flow(),i=f.steps.indexOf(st.id);if(i>0)go(f.steps[i-1],f.id)});
+ $('back').addEventListener('click',back);
  $('next').addEventListener('click',next);
  $('search').addEventListener('input',function(e){const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.item').forEach(function(b){b.hidden=!b.textContent.toLowerCase().includes(q)});document.querySelectorAll('.group').forEach(function(d){if(q&&d.querySelector('.item:not([hidden])'))d.open=true})});
  $('fullscreen').addEventListener('click',function(){if(document.fullscreenElement)document.exitFullscreen();else $('app').requestFullscreen()});
