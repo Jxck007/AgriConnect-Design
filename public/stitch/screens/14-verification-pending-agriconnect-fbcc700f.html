@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriConnect - Verification Pending</title>
+<!-- Tailwind CSS v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#185039',
+              dark: '#13402e',
+              lightBg: '#f7f9f6',
+              textDark: '#1a221e',
+              muted: '#526058',
+              badgeBg: '#fdedcf',
+              badgeText: '#925611'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+<!-- Custom Styles for frame sizing and subtle details -->
+<style data-purpose="mobile-viewport-layout">
+    body {
+      background-color: #f0f2f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .mobile-screen-container {
+      width: 390px;
+      height: 844px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid #e2e8e0;
+      background-color: #f7f9f6;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    }
+  </style>
+</head>
+<body class="antialiased text-[#1a221e]">
+<!-- BEGIN: MobileContainer -->
+<div class="mobile-screen-container flex flex-col justify-between px-6 py-6" data-purpose="mobile-viewport">
+<!-- BEGIN: TopSection -->
+<div class="w-full">
+<!-- BEGIN: NavigationBar -->
+<header class="relative flex items-center justify-center pt-2 pb-5" data-purpose="top-navigation">
+<!-- Circular Back Button -->
+<button aria-label="Go back" class="absolute left-0 top-0.5 flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm transition hover:bg-gray-50 focus:outline-none" type="button">
+<svg class="w-5 h-5 text-[#185039]" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Brand Title -->
+<h1 class="text-[19px] font-bold tracking-tight text-[#185039]" data-purpose="app-branding">
+          AgriConnect
+        </h1>
+</header>
+<!-- END: NavigationBar -->
+<!-- BEGIN: ProgressBar -->
+<section aria-label="Registration Progress" class="mt-2" data-purpose="progress-container">
+<!-- Filled horizontal track -->
+<div class="h-1.5 w-full rounded-full bg-[#185039] overflow-hidden">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" class="h-full w-full bg-[#185039]" role="progressbar"></div>
+</div>
+<!-- Step Labels -->
+<div class="mt-3 flex items-center justify-between text-xs font-semibold tracking-wider">
+<span class="text-[#185039] uppercase">STEP 8 OF 8</span>
+<span class="text-[#596b61] font-medium tracking-normal text-[13px]">Verification status</span>
+</div>
+</section>
+<!-- END: ProgressBar -->
+<!-- BEGIN: HeroIllustration -->
+<section class="mt-7 flex justify-center items-center" data-purpose="hero-mascot">
+<!-- Mascot character with verification tablet -->
+<div class="relative w-[190px] h-[135px] flex items-center justify-center">
+<svg class="w-full h-full drop-shadow-sm" fill="none" viewbox="0 0 200 145" xmlns="http://www.w3.org/2000/svg">
+<!-- Sparks / Radiations above tablet -->
+<path d="M142 22L144 16" stroke="#fbbf24" stroke-linecap="round" stroke-width="3"></path>
+<path d="M152 24L158 20" stroke="#fbbf24" stroke-linecap="round" stroke-width="3"></path>
+<!-- Tablet Device -->
+<rect fill="#e7ece5" height="38" rx="8" stroke="#1f2937" stroke-width="2.5" width="48" x="110" y="27"></rect>
+<!-- Tablet Status Line and Checkmarks -->
+<path d="M123 41H147" stroke="#185039" stroke-linecap="round" stroke-width="2"></path>
+<!-- Step 1 Complete -->
+<circle cx="121" cy="41" fill="#34a853" r="4.5" stroke="#185039" stroke-width="1.5"></circle>
+<path d="M119.5 41L120.7 42.2L122.8 39.8" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"></path>
+<!-- Step 2 Complete -->
+<circle cx="134" cy="41" fill="#34a853" r="4.5" stroke="#185039" stroke-width="1.5"></circle>
+<path d="M132.5 41L133.7 42.2L135.8 39.8" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"></path>
+<!-- Step 3 Current/Pending circle -->
+<circle cx="147" cy="41" fill="white" r="4" stroke="#185039" stroke-width="1.5"></circle>
+<!-- Step next icon inside tablet -->
+<circle cx="144" cy="53" fill="#2d6a4f" r="5" stroke="#185039" stroke-width="1"></circle>
+<path d="M143 51L145 53L143 55" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"></path>
+<!-- Mascot Seed Leaves -->
+<!-- Left leaf -->
+<path d="M84 41C67 36 60 52 81 57C84 57 84 47 84 41Z" fill="#588157" stroke="#1f2937" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M72 45C78 48 82 51 84 54" stroke="#344e41" stroke-linecap="round" stroke-width="1.5"></path>
+<!-- Right / Top Main leaf -->
+<path d="M85 46C82 17 114 18 110 39C107 53 91 48 85 46Z" fill="#60994a" stroke="#1f2937" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M96 29C99 35 101 41 100 45" stroke="#386641" stroke-linecap="round" stroke-width="1.5"></path>
+<!-- Mascot Arm pointing right -->
+<path d="M109 68L127 59C128.5 58 130 60 128 62L124 67L122 71L108 77" fill="#f6bd60" stroke="#1f2937" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- Pointing Hand / Finger -->
+<path d="M125 60C127 58.5 130 58.5 130 60.5C130 61.5 127 63 125 64" stroke="#1f2937" stroke-linecap="round" stroke-width="2"></path>
+<!-- Wristband -->
+<path d="M112 67L116 75" stroke="#185039" stroke-linecap="round" stroke-width="3.5"></path>
+<!-- Mascot Body (Seed Shape) -->
+<path d="M82 45C104 47 114 67 110 88C106 106 90 114 74 114C56 114 47 101 50 82C53 62 67 44 82 45Z" fill="#f6bd60" stroke="#1f2937" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- Facial Features -->
+<!-- Left Eyebrow -->
+<path d="M63 60C67 58 72 59 74 61" stroke="#1f2937" stroke-linecap="round" stroke-width="2"></path>
+<!-- Right Eyebrow -->
+<path d="M83 59C87 57 93 59 95 62" stroke="#1f2937" stroke-linecap="round" stroke-width="2"></path>
+<!-- Left Eye -->
+<ellipse cx="69" cy="67" fill="#1f2937" rx="5" ry="6.5"></ellipse>
+<circle cx="67" cy="65" fill="white" r="1.8"></circle>
+<!-- Right Eye -->
+<ellipse cx="88" cy="66" fill="#1f2937" rx="5" ry="6.5"></ellipse>
+<circle cx="86" cy="64" fill="white" r="1.8"></circle>
+<!-- Cheeks -->
+<ellipse cx="62" cy="74" fill="#f28482" opacity="0.6" rx="3.5" ry="2"></ellipse>
+<ellipse cx="94" cy="73" fill="#f28482" opacity="0.6" rx="3.5" ry="2"></ellipse>
+<!-- Happy Open Mouth -->
+<path d="M73 75C73 75 75 83 83 83C90 83 92 75 92 75Z" fill="#8d0801" stroke="#1f2937" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M78 80C81 79 85 79 87 81C85 82.5 82 83 78 80Z" fill="#f28482"></path>
+<!-- Green Scarf / Bandana around Neck -->
+<path d="M49 89C49 89 57 83 75 87C93 91 107 88 107 88L103 97L56 97L49 89Z" fill="#185039" stroke="#1f2937" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M49 89L40 92L46 99L54 96Z" fill="#185039" stroke="#1f2937" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M47 98L42 106L52 102L54 96Z" fill="#185039" stroke="#1f2937" stroke-linejoin="round" stroke-width="2.2"></path>
+<!-- Knot center -->
+<circle cx="53" cy="94" fill="#185039" r="2.5" stroke="#1f2937" stroke-width="1.5"></circle>
+<!-- Scarf Fold Accent -->
+<path d="M76 90L77 96" stroke="#2d6a4f" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</section>
+<!-- END: HeroIllustration -->
+<!-- BEGIN: ContentSection -->
+<section class="mt-7" data-purpose="status-content">
+<!-- Main Headline -->
+<h2 class="text-[31px] font-extrabold leading-[1.18] tracking-tight text-[#111915]">
+          Your details are<br/>being reviewed
+        </h2>
+<!-- Subtitle Information -->
+<p class="mt-4 text-[16px] leading-[1.48] text-[#55635b] pr-2">
+          We’ll check your business details and document. You can come back to see the status.
+        </p>
+<!-- Status Badge Indicator -->
+<div class="mt-5 inline-flex items-center gap-2 rounded-full bg-[#faecd4] px-4 py-2 text-[14px] font-bold text-[#8d5218]" data-purpose="status-badge">
+<!-- Amber status bullet -->
+<span class="h-2.5 w-2.5 rounded-full bg-[#b86d1a]"></span>
+<span>Verification in progress</span>
+</div>
+</section>
+<!-- END: ContentSection -->
+</div>
+<!-- END: TopSection -->
+<!-- BEGIN: BottomActionSection -->
+<footer class="w-full pb-4 pt-4" data-purpose="bottom-action">
+<button class="w-full h-14 rounded-2xl bg-[#185039] text-[17px] font-bold text-white shadow-sm transition active:scale-[0.99] hover:bg-[#13422e] focus:outline-none focus:ring-2 focus:ring-[#185039] focus:ring-offset-2 flex items-center justify-center tracking-wide" data-purpose="primary-action-button" type="button">
+        Check status
+      </button>
+</footer>
+<!-- END: BottomActionSection -->
+</div>
+<!-- END: MobileContainer -->
+</body></html>

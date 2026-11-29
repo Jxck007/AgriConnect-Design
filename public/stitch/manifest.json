@@ -1,0 +1,560 @@
+{
+  "source": "Google Stitch",
+  "projectId": "5120463157422704762",
+  "count": 79,
+  "screens": [
+    {
+      "title": "Edit Bid",
+      "id": "be9f6e692dd04686befe40a2e64a6d63",
+      "filename": "edit-bid-be9f6e69.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "16 - Sign Out Confirmation - AgriConnect",
+      "id": "5a6c0361974045389da837f3a4079c5b",
+      "filename": "16-sign-out-confirmation-agriconnect-5a6c0361.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Grower Home - AgriConnect",
+      "id": "37bbf20679b74554951fcebd292258d2",
+      "filename": "grower-home-agriconnect-37bbf206.html",
+      "width": 780,
+      "height": 2836
+    },
+    {
+      "title": "Offer Acceptance - AgriConnect",
+      "id": "e88dde520f8445edb688fee58a96115a",
+      "filename": "offer-acceptance-agriconnect-e88dde52.html",
+      "width": 780,
+      "height": 1808
+    },
+    {
+      "title": "Deal Accepted & Contacts",
+      "id": "3bda4551561241ef85dd610ac3ffdbe4",
+      "filename": "deal-accepted-contacts-3bda4551.html",
+      "width": 780,
+      "height": 1832
+    },
+    {
+      "title": "11 - PAN & Aadhaar - AgriConnect",
+      "id": "dc1ea61323ae407a9e0a24eea0071512",
+      "filename": "11-pan-aadhaar-agriconnect-dc1ea613.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "05 - Payment Pending - AgriConnect",
+      "id": "7031939d9eac46cfaadc259333527003",
+      "filename": "05-payment-pending-agriconnect-7031939d.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Send Counter Quote",
+      "id": "aaf6871ea8dc486a8fe51aa0be5bbc32",
+      "filename": "send-counter-quote-aaf6871e.html",
+      "width": 780,
+      "height": 1798
+    },
+    {
+      "title": "02 - Preferences - AgriConnect",
+      "id": "1ad2748f1382410c8eb427bc4b410b80",
+      "filename": "02-preferences-agriconnect-1ad2748f.html",
+      "width": 780,
+      "height": 2100
+    },
+    {
+      "title": "Listing Media - AgriConnect",
+      "id": "34bce8fe6bb94228a5f2187588f984c9",
+      "filename": "listing-media-agriconnect-34bce8fe.html",
+      "width": 780,
+      "height": 2136
+    },
+    {
+      "title": "Search, Filters & Sorting",
+      "id": "6374ac598fce4776aa17224a160135eb",
+      "filename": "search-filters-sorting-6374ac59.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "13 - Contact Support - AgriConnect",
+      "id": "5016043faa1f4d07bce9169ee0b85f2a",
+      "filename": "13-contact-support-agriconnect-5016043f.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "06 - Verify Mobile - AgriConnect",
+      "id": "8d4fb731c2bf4471932e6c39f7a5e1c9",
+      "filename": "06-verify-mobile-agriconnect-8d4fb731.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Active Deals - AgriConnect",
+      "id": "3c512f311ec34ce4861703eaaaff98b8",
+      "filename": "active-deals-agriconnect-3c512f31.html",
+      "width": 780,
+      "height": 1990
+    },
+    {
+      "title": "Active Bids",
+      "id": "15452bbff4914d49aca6e7689e0ccda0",
+      "filename": "active-bids-15452bbf.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "06 - Verification Details - AgriConnect",
+      "id": "bf6e7d8166994022801089d04875e8e4",
+      "filename": "06-verification-details-agriconnect-bf6e7d81.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Deals & Trade History",
+      "id": "6aa023ca3d7e485889ee4a344a8cf75a",
+      "filename": "deals-trade-history-6aa023ca.html",
+      "width": 780,
+      "height": 1874
+    },
+    {
+      "title": "04 - Payment Failed - AgriConnect",
+      "id": "00e459ff81ee4d44aae2a05c8a3c5821",
+      "filename": "04-payment-failed-agriconnect-00e459ff.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "01 - Membership Plans - AgriConnect",
+      "id": "a2548f1df3ed4b3ab17ec30f8eb8e4bf",
+      "filename": "01-membership-plans-agriconnect-a2548f1d.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Seller Information",
+      "id": "d9a6641b1c3a4d5696eb742117eb595d",
+      "filename": "seller-information-d9a6641b.html",
+      "width": 780,
+      "height": 2426
+    },
+    {
+      "title": "Seller Deals & Payments",
+      "id": "262e9c6d44b2428080c9b54ffa7192e1",
+      "filename": "seller-deals-payments-262e9c6d.html",
+      "width": 780,
+      "height": 2452
+    },
+    {
+      "title": "06 - Payment Successful - AgriConnect",
+      "id": "cd2205b3b30b4c8bb505deea7ed72608",
+      "filename": "06-payment-successful-agriconnect-cd2205b3.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "09 - Invalid Code Recovery - AgriConnect",
+      "id": "3ea82f9c946940d0b6da1e91aaa30fa4",
+      "filename": "09-invalid-code-recovery-agriconnect-3ea82f9c.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "05 - Profile - AgriConnect",
+      "id": "aac6d5b4f34446ad848247bd1f4e6c9f",
+      "filename": "05-profile-agriconnect-aac6d5b4.html",
+      "width": 780,
+      "height": 1828
+    },
+    {
+      "title": "08 - App Preferences - AgriConnect",
+      "id": "f46dc26fa11a4521b934ec9c749e3ea2",
+      "filename": "08-app-preferences-agriconnect-f46dc26f.html",
+      "width": 780,
+      "height": 1968
+    },
+    {
+      "title": "Buyer Home - AgriConnect",
+      "id": "1f64c87d1d654e6b868b2616e710192f",
+      "filename": "buyer-home-agriconnect-1f64c87d.html",
+      "width": 780,
+      "height": 2156
+    },
+    {
+      "title": "Seller Notifications",
+      "id": "145d2b3b067f4bdc856aa6253dfe2082",
+      "filename": "seller-notifications-145d2b3b.html",
+      "width": 780,
+      "height": 1988
+    },
+    {
+      "title": "Deal Accepted - AgriConnect",
+      "id": "f087a6d0a96f4395a08e099974b94879",
+      "filename": "deal-accepted-agriconnect-f087a6d0.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Seller Inventory - AgriConnect",
+      "id": "fb290715ab6641b797dbcc9af8f72569",
+      "filename": "seller-inventory-agriconnect-fb290715.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "14 - Verification Pending - AgriConnect",
+      "id": "fbcc700f0b6942caa1d99a53eb52b3fa",
+      "filename": "14-verification-pending-agriconnect-fbcc700f.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "04 - Switch Role - AgriConnect",
+      "id": "c26b07a7894541628e48ed9dd940b89f",
+      "filename": "04-switch-role-agriconnect-c26b07a7.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "01 - Welcome - AgriConnect",
+      "id": "558284defb3a489f876bbfee2b5f213f",
+      "filename": "01-welcome-agriconnect-558284de.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "10 - Language - AgriConnect",
+      "id": "59ef759c05d34fc1a0e658ec030651c7",
+      "filename": "10-language-agriconnect-59ef759c.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "09 - Notification Preferences - AgriConnect",
+      "id": "683b78b7a68748809352eef35290468c",
+      "filename": "09-notification-preferences-agriconnect-683b78b7.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "07 - Membership Management - AgriConnect",
+      "id": "9f14a64cae0542ffabc2ac3f52062a14",
+      "filename": "07-membership-management-agriconnect-9f14a64c.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Trade History - AgriConnect",
+      "id": "a6f2ba350d4b496b92fd9f1f800e050c",
+      "filename": "trade-history-agriconnect-a6f2ba35.html",
+      "width": 780,
+      "height": 1792
+    },
+    {
+      "title": "03 - Payment Processing - AgriConnect",
+      "id": "d3fc2612979d40a2b06b4d2da1a1982f",
+      "filename": "03-payment-processing-agriconnect-d3fc2612.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Review Bid - AgriConnect",
+      "id": "29dc4aa584504a0191c4de4fb1641bf8",
+      "filename": "review-bid-agriconnect-29dc4aa5.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "14 - About - AgriConnect",
+      "id": "8367536318334c63b446a1cabf176d87",
+      "filename": "14-about-agriconnect-83675363.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "10 - Business and Location - AgriConnect",
+      "id": "8da3b2dc7433475e9432f06e56cc72c3",
+      "filename": "10-business-and-location-agriconnect-8da3b2dc.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "17 - Verification Rejected - AgriConnect",
+      "id": "a075ac9d7a394184a30d5ddbcd57540e",
+      "filename": "17-verification-rejected-agriconnect-a075ac9d.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "02 - Sign In - AgriConnect",
+      "id": "4211bde1faf34f7fa666a3ff63ac44ce",
+      "filename": "02-sign-in-agriconnect-4211bde1.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Deal Cancelled - AgriConnect",
+      "id": "4b77c70eb265405c9027e2e8373ffe72",
+      "filename": "deal-cancelled-agriconnect-4b77c70e.html",
+      "width": 780,
+      "height": 2252
+    },
+    {
+      "title": "Counter Quote Review",
+      "id": "c2614046ac7c430ca72b3c63dddff914",
+      "filename": "counter-quote-review-c2614046.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Notifications",
+      "id": "35a38096c57d47b8aee64e9e81017405",
+      "filename": "notifications-35a38096.html",
+      "width": 780,
+      "height": 2198
+    },
+    {
+      "title": "08 - Verification Unavailable - AgriConnect",
+      "id": "0058e6a0169f4653849f4bc5cfcd29b0",
+      "filename": "08-verification-unavailable-agriconnect-0058e6a0.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "11 - Privacy & Security - AgriConnect",
+      "id": "2cf6ed22287949bcbd9580d312d9a92f",
+      "filename": "11-privacy-security-agriconnect-2cf6ed22.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Listing Review & Publish",
+      "id": "923d5a14c5b14bc586a0f18fc00e5c61",
+      "filename": "listing-review-publish-923d5a14.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "04 - Trading Preference - AgriConnect",
+      "id": "c3e2258b0a614676b5a144b4b54a272e",
+      "filename": "04-trading-preference-agriconnect-c3e2258b.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Place Bid",
+      "id": "73cb5498698f433697a407ca1b14821e",
+      "filename": "place-bid-73cb5498.html",
+      "width": 780,
+      "height": 2412
+    },
+    {
+      "title": "13 - Review & Submit - AgriConnect",
+      "id": "bc1135c6523f4f02a32d1b009a746125",
+      "filename": "13-review-submit-agriconnect-bc1135c6.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "07 - Notifications - AgriConnect",
+      "id": "4550a283c71c4c92837f27fcee73689b",
+      "filename": "07-notifications-agriconnect-4550a283.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Update Listing",
+      "id": "218e3c9813aa4293b2c2e9607a219b15",
+      "filename": "update-listing-218e3c98.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Confirm Decline / Withdraw",
+      "id": "f87281300229403ea5e68461386d7894",
+      "filename": "confirm-decline-withdraw-f8728130.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "16 - Identity Correction - AgriConnect",
+      "id": "2a7d4348872b4bbaa3b3bb42dad1df4e",
+      "filename": "16-identity-correction-agriconnect-2a7d4348.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "12 - Legal Information - AgriConnect",
+      "id": "15c177274ffc4e978e3a6c9e847df80f",
+      "filename": "12-legal-information-agriconnect-15c17727.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Inventory Management - AgriConnect",
+      "id": "6ce82e2a65aa4190964cdc5463e30917",
+      "filename": "inventory-management-agriconnect-6ce82e2a.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Add Produce - Listing Details",
+      "id": "a43196d7fc77471ab07d4d76cfa3d044",
+      "filename": "add-produce-listing-details-a43196d7.html",
+      "width": 780,
+      "height": 2548
+    },
+    {
+      "title": "Agri-Market B2B Produce Bidding Flow",
+      "id": "d9e263333b9541c7ae648e32c11c965c",
+      "filename": "agri-market-b2b-produce-bidding-flow-d9e26333.html",
+      "width": 390,
+      "height": 884
+    },
+    {
+      "title": "Competing Bids",
+      "id": "92b77ee8ae9a4da9b10198740e88277f",
+      "filename": "competing-bids-92b77ee8.html",
+      "width": 780,
+      "height": 2592
+    },
+    {
+      "title": "Seller Account & Profile",
+      "id": "2e5c0625d60b4a8081a187863728d6f8",
+      "filename": "seller-account-profile-2e5c0625.html",
+      "width": 780,
+      "height": 2482
+    },
+    {
+      "title": "Listing Detail - AgriConnect",
+      "id": "2865a79b2d3343f88aca8d2acc0b2959",
+      "filename": "listing-detail-agriconnect-2865a79b.html",
+      "width": 780,
+      "height": 2722
+    },
+    {
+      "title": "Unlocked Contacts - AgriConnect",
+      "id": "93fe529a187c4ab8b90f16d68d552701",
+      "filename": "unlocked-contacts-agriconnect-93fe529a.html",
+      "width": 780,
+      "height": 2128
+    },
+    {
+      "title": "Bid Review",
+      "id": "4705ffc24ef64ee2b2405264eb4b69e9",
+      "filename": "bid-review-4705ffc2.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "15 - Account Ready - AgriConnect",
+      "id": "c4e8647fc6c34d06b24c33e805fe894f",
+      "filename": "15-account-ready-agriconnect-c4e8647f.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Find Produce - AgriConnect",
+      "id": "592d83afacc64bcd9dfeb0c01b70c903",
+      "filename": "find-produce-agriconnect-592d83af.html",
+      "width": 780,
+      "height": 2630
+    },
+    {
+      "title": "08 - Membership Expired - AgriConnect",
+      "id": "5dd0a0d64f114306937642f505b1e462",
+      "filename": "08-membership-expired-agriconnect-5dd0a0d6.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "15 - Help & Support - AgriConnect",
+      "id": "12d09bc875624e6fb5da5c96a58604b1",
+      "filename": "15-help-support-agriconnect-12d09bc8.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Incoming Bids",
+      "id": "a42199e7ea3d4b3d862529c479e7da87",
+      "filename": "incoming-bids-a42199e7.html",
+      "width": 780,
+      "height": 1952
+    },
+    {
+      "title": "12 - Bank Details - AgriConnect",
+      "id": "30eedb168ea84283913badec963624c5",
+      "filename": "12-bank-details-agriconnect-30eedb16.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Withdraw Bid",
+      "id": "a761abe8341244aeaa23cb011a856892",
+      "filename": "withdraw-bid-a761abe8.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Deal Confirmed & Buyer Contact",
+      "id": "8cd3c26258884228be6a7d8ff4bd4f8f",
+      "filename": "deal-confirmed-buyer-contact-8cd3c262.html",
+      "width": 780,
+      "height": 2358
+    },
+    {
+      "title": "05 - Trading Introduction - AgriConnect",
+      "id": "2a1ad12a9a4b4b5e88019b3f827e3035",
+      "filename": "05-trading-introduction-agriconnect-2a1ad12a.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "07 - Verify Code - AgriConnect",
+      "id": "56f6099ab6c748d7a4586e57a915d45c",
+      "filename": "07-verify-code-agriconnect-56f6099a.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Deal History Detail - AgriConnect",
+      "id": "f1d37cbeba60421d9927ad0fe83217b4",
+      "filename": "deal-history-detail-agriconnect-f1d37cbe.html",
+      "width": 780,
+      "height": 2210
+    },
+    {
+      "title": "03 - Language - AgriConnect",
+      "id": "9543f5c92d354838b60614e7e8b1d870",
+      "filename": "03-language-agriconnect-9543f5c9.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Bid Details & Negotiation",
+      "id": "c750b5e0617f43929e1095b1f1099118",
+      "filename": "bid-details-negotiation-c750b5e0.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "02 - Confirm Membership - AgriConnect",
+      "id": "f1760a40b75a4cec8d612817823f6659",
+      "filename": "02-confirm-membership-agriconnect-f1760a40.html",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "title": "Lot Details",
+      "id": "aa69270541844f9f9a8ed21e38626fcb",
+      "filename": "lot-details-aa692705.html",
+      "width": 780,
+      "height": 2658
+    }
+  ]
+}

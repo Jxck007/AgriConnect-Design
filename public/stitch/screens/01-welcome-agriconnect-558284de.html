@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriConnect - Welcome</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- BEGIN: Custom Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary: '#184e3a',
+              text: '#174d38',
+              surface: '#fbfbf7',
+              mint: '#e4f0e6',
+              subtle: '#526159'
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- END: Custom Tailwind Configuration -->
+<!-- BEGIN: Custom Viewport Styles -->
+<style data-purpose="layout-adjustments">
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: #f2f2ee;
+    }
+    .screen-container {
+      width: 390px;
+      min-height: 844px;
+      height: 844px;
+    }
+  </style>
+<!-- END: Custom Viewport Styles -->
+</head>
+<body class="flex items-center justify-center min-h-screen p-0 sm:p-4">
+<!-- BEGIN: MobileDeviceFrame -->
+<main class="screen-container bg-[#fbfbf7] flex flex-col justify-between px-6 pt-12 pb-10 border border-[#e5e5df] sm:rounded-[36px] shadow-sm relative overflow-hidden">
+<!-- BEGIN: HeaderSection -->
+<header class="w-full text-center" data-purpose="app-branding">
+<h1 class="text-[17px] font-bold text-[#184e3a] tracking-tight">
+        AgriConnect
+      </h1>
+</header>
+<!-- END: HeaderSection -->
+<!-- BEGIN: HeroIllustration -->
+<!-- Soft mint rounded container holding the waving mascot character -->
+<section class="mt-8 mb-6" data-purpose="mascot-display">
+<div class="w-full aspect-[1.28/1] bg-[#e4f0e6] rounded-[24px] flex items-center justify-center overflow-hidden p-6">
+<svg aria-label="Seedling mascot waving hello" class="w-48 h-48 drop-shadow-sm select-none" fill="none" role="img" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<!-- Top Sprout / Leaves -->
+<path d="M100 48C94 30 78 18 64 24C52 30 60 48 78 52C86 54 94 50 100 48Z" fill="#588e3f" stroke="#253f28" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M72 32C80 38 88 44 94 48" stroke="#3b6928" stroke-linecap="round" stroke-width="1.5"></path>
+<path d="M98 48C108 26 130 16 142 26C152 34 138 52 118 52C110 52 104 50 98 48Z" fill="#669e46" stroke="#253f28" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M128 32C120 38 112 45 106 48" stroke="#48782e" stroke-linecap="round" stroke-width="1.5"></path>
+<!-- Boots / Feet -->
+<ellipse cx="78" cy="172" fill="#324f39" rx="14" ry="7" stroke="#1d3123" stroke-width="2"></ellipse>
+<path d="M70 152L72 170H85L85 152Z" fill="#446a4d" stroke="#1d3123" stroke-width="2"></path>
+<ellipse cx="122" cy="172" fill="#324f39" rx="14" ry="7" stroke="#1d3123" stroke-width="2"></ellipse>
+<path d="M115 152L115 170H128L130 152Z" fill="#446a4d" stroke="#1d3123" stroke-width="2"></path>
+<!-- Legs -->
+<rect fill="#deb369" height="14" stroke="#253f28" stroke-width="2" width="8" x="74" y="142"></rect>
+<rect fill="#deb369" height="14" stroke="#253f28" stroke-width="2" width="8" x="118" y="142"></rect>
+<!-- Left Arm / Resting hand on hip -->
+<path d="M72 120L62 136C60 140 64 148 70 144L78 136" fill="none" stroke="#253f28" stroke-linecap="round" stroke-width="4.5"></path>
+<ellipse cx="66" cy="142" fill="#deb369" rx="4.5" ry="4.5" stroke="#253f28" stroke-width="2"></ellipse>
+<!-- Arm band / wrist wrap -->
+<rect fill="#2d4a33" height="3.5" rx="1.5" transform="rotate(30 65 134)" width="7" x="65" y="134"></rect>
+<!-- Right Arm / Waving -->
+<path d="M128 118L144 100C148 95 156 94 158 98L160 88" fill="none" stroke="#253f28" stroke-linecap="round" stroke-width="4.5"></path>
+<!-- Glove / Hand -->
+<path d="M150 82C150 78 153 76 156 78L158 84C160 80 164 78 166 82L167 87C170 85 174 88 172 92C170 98 164 106 156 104C150 102 148 92 148 88L150 82Z" fill="#ecc980" stroke="#253f28" stroke-linejoin="round" stroke-width="2"></path>
+<!-- Wrist wrap right -->
+<rect fill="#2d4a33" height="4" rx="1.5" transform="rotate(-35 144 96)" width="7" x="144" y="96"></rect>
+<!-- Main Seed Body -->
+<path d="M100 48C70 56 64 88 64 114C64 136 78 150 100 150C122 150 136 136 136 114C136 88 130 56 100 48Z" fill="#e7bc73" stroke="#253f28" stroke-width="2.5"></path>
+<!-- Belly shading/highlight subtle -->
+<path d="M84 94C80 110 82 134 100 142C116 134 120 110 116 94" fill="#eed18e" opacity="0.6"></path>
+<!-- Eyes -->
+<!-- Left Eye -->
+<ellipse cx="88" cy="98" fill="#222b23" rx="6" ry="7.5"></ellipse>
+<ellipse cx="86" cy="95" fill="#ffffff" rx="2" ry="3"></ellipse>
+<path d="M82 87C85 85 91 85 94 87" stroke="#253f28" stroke-linecap="round" stroke-width="2"></path>
+<!-- Right Eye -->
+<ellipse cx="112" cy="98" fill="#222b23" rx="6" ry="7.5"></ellipse>
+<ellipse cx="110" cy="95" fill="#ffffff" rx="2" ry="3"></ellipse>
+<path d="M106 87C109 85 115 85 118 87" stroke="#253f28" stroke-linecap="round" stroke-width="2"></path>
+<!-- Cheeks -->
+<circle cx="80" cy="106" fill="#ea9f72" opacity="0.5" r="4"></circle>
+<circle cx="120" cy="106" fill="#ea9f72" opacity="0.5" r="4"></circle>
+<!-- Friendly Smile -->
+<path d="M94 108C94 114 106 114 106 108" fill="#752b20" stroke="#253f28" stroke-linecap="round" stroke-width="2"></path>
+<!-- Neckerchief Bandana & Knot -->
+<path d="M72 114C78 126 94 140 100 142C106 140 122 126 128 114C118 124 106 126 100 126C94 126 82 124 72 114Z" fill="#2c4d36" stroke="#1d3123" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M96 126L100 134L104 126" stroke="#487854" stroke-linecap="round" stroke-width="2"></path>
+<!-- Bandana Small Leaf Emblem -->
+<path d="M99 130C97 127 98 125 101 126C102 127 101 130 99 130Z" fill="#eaf3eb"></path>
+<path d="M101 130C103 127 102 125 99 126C98 127 99 130 101 130Z" fill="#eaf3eb"></path>
+<!-- Bandana Knot/Ties Left -->
+<path d="M68 114L58 112C56 114 58 120 62 122L70 118" fill="#2c4d36" stroke="#1d3123" stroke-width="1.8"></path>
+</svg>
+</div>
+</section>
+<!-- END: HeroIllustration -->
+<!-- BEGIN: ValueProposition -->
+<section class="flex flex-col gap-3 my-auto" data-purpose="headline-text">
+<h2 class="text-[34px] leading-[1.12] font-extrabold text-[#111814] tracking-[-0.03em]">
+        Trade your harvest with confidence.
+      </h2>
+<p class="text-[16px] leading-[1.48] text-[#55635b] font-medium pr-1">
+        A clearer way for growers and buyers to find each other, agree on a price and do business directly.
+      </p>
+</section>
+<!-- END: ValueProposition -->
+<!-- BEGIN: ActionsFooter -->
+<footer class="flex flex-col gap-3.5 mt-8" data-purpose="onboarding-actions">
+<!-- Primary Action: Get started -->
+<button class="w-full h-[54px] bg-[#184e3a] hover:bg-[#144231] active:scale-[0.99] transition-all text-white font-bold text-[17px] rounded-2xl flex items-center justify-center shadow-sm" data-purpose="get-started-button" type="button">
+        Get started
+      </button>
+<!-- Secondary Action: Sign in -->
+<button class="w-full h-[54px] bg-transparent hover:bg-[#f2f4ee] active:scale-[0.99] transition-all text-[#184e3a] font-bold text-[17px] rounded-2xl border border-[#dce0d8] flex items-center justify-center" data-purpose="sign-in-button" type="button">
+        Sign in
+      </button>
+</footer>
+<!-- END: ActionsFooter -->
+</main>
+<!-- END: MobileDeviceFrame -->
+</body></html>

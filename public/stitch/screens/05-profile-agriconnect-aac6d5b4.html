@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AgriConnect - Profile</title>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#1c533e',
+              primaryDark: '#164232',
+              cream: '#f8faf6',
+              textDark: '#17201c',
+              border: '#78887e',
+              muted: '#526058'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-styling">
+    /* Custom styles for matching precise inputs and styling */
+    body {
+      background-color: #e5e7eb;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .custom-input {
+      border: 1px solid #7a8c82 !important;
+      border-radius: 0.75rem !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+      height: 52px;
+    }
+    .custom-input:focus {
+      border-color: #1c533e !important;
+      ring: 1px solid #1c533e !important;
+      outline: none !important;
+    }
+  </style>
+</head>
+<body class="flex justify-center items-start min-h-screen sm:py-6">
+<!-- BEGIN: PhoneContainer -->
+<!-- Container scaled to mobile viewport 390x844 matching reference dimensions -->
+<main class="w-full max-w-[390px] min-h-[844px] bg-[#f8faf6] flex flex-col justify-between text-[#17201c] shadow-xl sm:rounded-[36px] overflow-hidden border border-neutral-200">
+<!-- Top section wrapper containing status bar, navigation, title, and form fields -->
+<div class="flex-1 flex flex-col">
+<!-- BEGIN: StatusBar -->
+<!-- iOS Status Bar with Time and AgriConnect Brand -->
+<div class="pt-3 px-6 pb-2 flex justify-between items-center text-[15px] font-semibold tracking-tight" data-purpose="ios-status-bar">
+<span class="text-[#17201c]">9:41</span>
+<span class="font-bold text-[#1c533e] text-[15px] tracking-normal">AgriConnect</span>
+</div>
+<!-- END: StatusBar -->
+<!-- BEGIN: NavigationBar -->
+<!-- Back button and Navigation Title -->
+<nav class="px-5 pt-3 pb-4 flex items-center gap-3" data-purpose="screen-navigation">
+<a class="text-[#1c533e] font-semibold text-[17px] hover:opacity-80 transition-opacity" href="#">
+          Back
+        </a>
+<span class="text-[#1c533e] font-bold text-[17px]">
+          Profile
+        </span>
+</nav>
+<!-- END: NavigationBar -->
+<!-- BEGIN: ScreenContent -->
+<div class="px-5 flex-1 pb-6">
+<!-- Main Screen Title -->
+<h1 class="text-[34px] font-extrabold tracking-tight text-[#17201c] mb-5">
+          Profile
+        </h1>
+<!-- BEGIN: ProfileForm -->
+<form class="space-y-4" data-purpose="profile-edit-form" onsubmit="event.preventDefault();">
+<!-- Full Name Field -->
+<div class="flex flex-col space-y-1.5">
+<label class="font-bold text-[15px] text-[#17201c]" for="full-name">
+              Full name
+            </label>
+<input autocomplete="name" class="custom-input w-full px-4 text-[16px] text-[#17201c]" id="full-name" name="full-name" type="text" value=""/>
+</div>
+<!-- Mobile Number Field -->
+<div class="flex flex-col space-y-1.5">
+<label class="font-bold text-[15px] text-[#17201c]" for="mobile-number">
+              Mobile number
+            </label>
+<input autocomplete="tel" class="custom-input w-full px-4 text-[16px] text-[#17201c]" id="mobile-number" name="mobile-number" type="tel" value="90000 0105"/>
+</div>
+<!-- Business Name Field -->
+<div class="flex flex-col space-y-1.5">
+<label class="font-bold text-[15px] text-[#17201c]" for="business-name">
+              Business name
+            </label>
+<input autocomplete="organization" class="custom-input w-full px-4 text-[16px] text-[#17201c]" id="business-name" name="business-name" type="text" value="Konkan Orchard Trading"/>
+</div>
+<!-- Address Field -->
+<div class="flex flex-col space-y-1.5">
+<label class="font-bold text-[15px] text-[#17201c]" for="address">
+              Address
+            </label>
+<input autocomplete="street-address" class="custom-input w-full px-4 text-[16px] text-[#17201c]" id="address" name="address" type="text" value="12 Market Lane, Ratnagiri"/>
+</div>
+<!-- PIN Code Field -->
+<div class="flex flex-col space-y-1.5">
+<label class="font-bold text-[15px] text-[#17201c]" for="pin-code">
+              PIN code
+            </label>
+<input autocomplete="postal-code" class="custom-input w-full px-4 text-[16px] text-[#17201c]" id="pin-code" name="pin-code" type="text" value="415612"/>
+</div>
+<!-- Prototype Footnote Note -->
+<p class="text-[15px] leading-relaxed text-[#596860] pt-2">
+            Changes are saved in this prototype. A new mobile number must be verified with a code before it is applied.
+          </p>
+</form>
+<!-- END: ProfileForm -->
+</div>
+<!-- END: ScreenContent -->
+</div>
+<!-- BEGIN: BottomActionSection -->
+<!-- Action buttons fixed to the bottom with thin top divider line -->
+<div class="p-5 pt-4 pb-6 border-t border-[#e3e8e4] bg-[#f8faf6] flex flex-col space-y-3" data-purpose="bottom-action-buttons">
+<!-- Save Changes Button -->
+<button class="w-full h-[52px] bg-[#1c533e] hover:bg-[#164232] active:bg-[#113527] text-white text-[16px] font-bold rounded-xl transition duration-150 flex items-center justify-center shadow-sm" id="save-changes-btn" type="button">
+        Save changes
+      </button>
+<!-- Cancel Button -->
+<button class="w-full h-[52px] bg-transparent hover:bg-[#eef2ec] active:bg-[#e4eae2] border border-[#7a8c82] text-[#1c533e] text-[16px] font-bold rounded-xl transition duration-150 flex items-center justify-center" id="cancel-btn" type="button">
+        Cancel
+      </button>
+</div>
+<!-- END: BottomActionSection -->
+</main>
+<!-- END: PhoneContainer -->
+</body></html>

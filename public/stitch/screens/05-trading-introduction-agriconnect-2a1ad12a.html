@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriConnect - Trading Introduction</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Custom Tailwind Config -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#185339',
+              dark: '#144630',
+              accent: '#1e5f41',
+              bg: '#f8f9f4',
+            },
+            neutral: {
+              heading: '#151c18',
+              body: '#4a5550',
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+<style data-purpose="base-styling">
+    body {
+      background-color: #f0f2ed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body>
+<!-- BEGIN: MobileContainer -->
+<!-- Constrained precisely to 390x844 dimensions matching iPhone viewport -->
+<div class="w-[390px] h-[844px] bg-[#f8f9f4] text-[#151c18] relative flex flex-col justify-between overflow-hidden shadow-2xl rounded-[32px] border border-stone-200/60 box-border p-6 select-none" data-purpose="app-shell">
+<!-- Top Content Area -->
+<div class="w-full flex flex-col">
+<!-- BEGIN: NavigationHeader -->
+<header class="w-full pt-2 pb-6 relative flex items-center justify-center" data-purpose="top-navigation">
+<!-- Circular back button -->
+<button aria-label="Go back" class="absolute left-0 w-12 h-12 rounded-full border border-stone-200 bg-white flex items-center justify-center text-[#185339] shadow-sm active:scale-95 transition-transform" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Brand Name centered -->
+<h1 class="font-bold text-[19px] tracking-tight text-[#185339]">
+          AgriConnect
+        </h1>
+</header>
+<!-- END: NavigationHeader -->
+<!-- BEGIN: HeroIntro -->
+<section class="mt-4 mb-7" data-purpose="intro-section">
+<h2 class="text-[32px] font-extrabold tracking-tight text-[#151c18] leading-[1.15] mb-3">
+          A better way to trade
+        </h2>
+<p class="text-[17px] leading-[1.4] text-[#4d5952] font-normal pr-2">
+          Find a lot, agree on a rate and connect directly with the other business.
+        </p>
+</section>
+<!-- END: HeroIntro -->
+<!-- BEGIN: FeatureCards -->
+<main class="flex flex-col gap-3" data-purpose="step-list">
+<!-- Card 01 -->
+<article class="bg-white rounded-[16px] px-5 py-4 flex items-center shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-stone-100">
+<span class="font-bold text-[17px] text-[#185339] mr-4 tracking-tight min-w-[24px]">01</span>
+<span class="text-[15px] font-medium text-[#222b26] leading-snug">
+            Explore produce and available stock.
+          </span>
+</article>
+<!-- Card 02 -->
+<article class="bg-white rounded-[16px] px-5 py-4 flex items-center shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-stone-100">
+<span class="font-bold text-[17px] text-[#185339] mr-4 tracking-tight min-w-[24px]">02</span>
+<span class="text-[15px] font-medium text-[#222b26] leading-snug">
+            Agree on price and quantity directly.
+          </span>
+</article>
+<!-- Card 03 -->
+<article class="bg-white rounded-[16px] px-5 py-4 flex items-center shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-stone-100">
+<span class="font-bold text-[17px] text-[#185339] mr-4 tracking-tight min-w-[24px]">03</span>
+<span class="text-[15px] font-medium text-[#222b26] leading-snug">
+            Keep your business details in one place.
+          </span>
+</article>
+</main>
+<!-- END: FeatureCards -->
+</div>
+<!-- BEGIN: BottomAction -->
+<footer class="w-full pb-6" data-purpose="action-footer">
+<button class="w-full bg-[#185339] hover:bg-[#144630] active:scale-[0.99] text-white font-semibold text-[17px] py-[18px] px-6 rounded-[14px] shadow-sm transition-all duration-150 flex items-center justify-center tracking-tight" type="button">
+        Continue to verification
+      </button>
+</footer>
+<!-- END: BottomAction -->
+</div>
+<!-- END: MobileContainer -->
+</body></html>

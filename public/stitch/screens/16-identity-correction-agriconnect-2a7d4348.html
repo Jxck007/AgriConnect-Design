@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriConnect - Identity Verification</title>
+<!-- Tailwind CSS CDN with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#1c553d',
+              dark: '#14412e',
+              primary: '#1c553d',
+              text: '#17402f'
+            },
+            canvas: '#f8f9f5',
+            muted: '#4a5b52'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-layout">
+    /* Lock body display and center device viewport frame */
+    body {
+      background-color: #e5e7eb;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body>
+<!-- BEGIN: MobileDeviceFrame -->
+<main class="w-[390px] h-[844px] bg-[#f8f9f5] border border-gray-200 rounded-[32px] shadow-2xl flex flex-col justify-between overflow-hidden relative p-6 select-none box-border">
+<!-- Top Container: Header, Progress, Content -->
+<div class="w-full flex flex-col">
+<!-- BEGIN: TopNavigation -->
+<header class="relative flex items-center justify-center pt-2 pb-5">
+<!-- Back Button -->
+<button aria-label="Go back" class="absolute left-0 top-1 w-11 h-11 bg-white border border-[#e2e7df] rounded-full flex items-center justify-center shadow-xs active:scale-95 transition-transform" type="button">
+<svg class="w-4 h-4 text-[#17402f]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<line x1="19" x2="5" y1="12" y2="12"></line>
+<polyline points="12 19 5 12 12 5"></polyline>
+</svg>
+</button>
+<!-- Brand Title -->
+<span class="text-[19px] font-semibold tracking-tight text-[#17402f]">
+          AgriConnect
+        </span>
+</header>
+<!-- END: TopNavigation -->
+<!-- BEGIN: ProgressBar -->
+<section aria-label="Verification Progress" class="mt-2">
+<div class="w-full h-1.5 bg-[#e5ece5] rounded-full overflow-hidden">
+<!-- Step 5 of 8 = 62.5% filled -->
+<div class="h-full bg-[#1b563d] rounded-full w-[62.5%]"></div>
+</div>
+<!-- Step Labels -->
+<div class="flex justify-between items-center mt-3 text-xs tracking-wide">
+<span class="font-bold text-[#1b563d] tracking-wider uppercase text-[11px]">STEP 5 OF 8</span>
+<span class="text-[#4e5f55] font-medium text-[12px]">Identity verification</span>
+</div>
+</section>
+<!-- END: ProgressBar -->
+<!-- BEGIN: HeroIllustration -->
+<div class="flex justify-center items-center mt-5 mb-2" data-purpose="hero-mascot">
+<!-- Seedling mascot with verification tablet illustration -->
+<svg class="w-48 h-36" fill="none" viewbox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+<!-- Sparkles -->
+<path d="M142 32L140 26" stroke="#f6b82f" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M148 35L154 33" stroke="#f6b82f" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M136 38L130 39" stroke="#f6b82f" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Green Sprout Leaves on Head -->
+<path d="M64 45C52 42 42 55 58 64C72 61 74 48 64 45Z" fill="#588e3c" stroke="#22391b" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M58 64C56 56 61 49 67 47" stroke="#22391b" stroke-linecap="round" stroke-width="1.8"></path>
+<path d="M85 30C72 32 78 52 89 57C101 47 101 32 85 30Z" fill="#6ba747" stroke="#22391b" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M89 57C89 47 88 38 82 33" stroke="#22391b" stroke-linecap="round" stroke-width="1.8"></path>
+<!-- Body / Seed -->
+<path d="M78 54C54 66 43 90 48 116C54 133 75 142 98 138C119 133 130 112 126 89C122 68 97 50 78 54Z" fill="#f0be67" stroke="#22391b" stroke-linejoin="round" stroke-width="2.8"></path>
+<!-- Bandana / Scarf -->
+<path d="M43 113C36 112 30 118 36 128C43 132 60 133 77 136C70 130 52 124 43 113Z" fill="#1b452f" stroke="#22391b" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M54 125L46 138L62 133" fill="#1b452f" stroke="#22391b" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M82 135L87 142L95 135" fill="#e8ebe2" stroke="#22391b" stroke-linejoin="round" stroke-width="1.8"></path>
+<!-- Eyes -->
+<ellipse cx="69" cy="88" fill="#1e2d21" rx="6.5" ry="7.5"></ellipse>
+<ellipse cx="67.5" cy="86" fill="white" rx="2" ry="2.5"></ellipse>
+<ellipse cx="96" cy="85" fill="#1e2d21" rx="6.5" ry="7.5"></ellipse>
+<ellipse cx="94.5" cy="83" fill="white" rx="2" ry="2.5"></ellipse>
+<!-- Eyebrows -->
+<path d="M63 79C66 77 71 77 74 78" stroke="#22391b" stroke-linecap="round" stroke-width="2"></path>
+<path d="M90 75C94 74 98 75 101 77" stroke="#22391b" stroke-linecap="round" stroke-width="2"></path>
+<!-- Smile -->
+<path d="M76 96C77 101 84 103 89 98" fill="#bc4738" stroke="#22391b" stroke-linecap="round" stroke-width="2"></path>
+<!-- Arm Pointing -->
+<path d="M109 97L132 80C136 78 141 81 138 86L129 95L120 102" fill="#f0be67" stroke="#22391b" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M120 95C124 94 130 92 133 94C135 96 134 99 127 101" fill="#f0be67" stroke="#22391b" stroke-width="2"></path>
+<rect fill="#1c4731" height="6" rx="2" transform="rotate(-30 115 94)" width="7" x="115" y="94"></rect>
+<!-- Tablet / Document Frame -->
+<rect fill="#e8eee3" height="42" rx="10" stroke="#243d26" stroke-width="2.6" width="55" x="119" y="55"></rect>
+<!-- Checkpoint flow track -->
+<line stroke="#3b6942" stroke-width="2.5" x1="133" x2="162" y1="71" y2="71"></line>
+<!-- Step 1 Checked -->
+<circle cx="134" cy="71" fill="#4d864f" r="5" stroke="#243d26" stroke-width="1.5"></circle>
+<path d="M132 71L133.5 72.5L136.5 69.5" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"></path>
+<!-- Step 2 Checked -->
+<circle cx="149" cy="71" fill="#4d864f" r="4.5" stroke="#243d26" stroke-width="1.5"></circle>
+<path d="M147.5 71L148.5 72L150.5 70" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"></path>
+<!-- Step 3 Current/Active -->
+<circle cx="163" cy="71" fill="white" r="4.5" stroke="#243d26" stroke-width="1.5"></circle>
+<!-- Bottom Action Badge on Tablet -->
+<circle cx="160" cy="85" fill="#326343" r="7" stroke="#243d26" stroke-width="1.5"></circle>
+<path d="M158.5 82.5L161.5 85L158.5 87.5" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+</svg>
+</div>
+<!-- END: HeroIllustration -->
+<!-- BEGIN: ContentSection -->
+<section class="mt-4 flex flex-col" data-purpose="status-message">
+<h1 class="text-[31px] font-[750] leading-[1.18] tracking-tight text-[#162b20]">
+          We need a<br/>clearer document
+        </h1>
+<p class="mt-4 text-[15.5px] leading-[1.48] text-[#55695e]">
+          The document image was too faint to verify. Replace it with a clear copy to continue.
+        </p>
+</section>
+<!-- END: ContentSection -->
+</div>
+<!-- BEGIN: BottomActions -->
+<footer class="w-full flex flex-col items-center gap-3 pb-3">
+<!-- Primary Action: Replace document -->
+<button class="w-full h-[54px] bg-[#1a553c] hover:bg-[#144430] active:scale-[0.99] text-white font-semibold text-[16px] rounded-2xl flex items-center justify-center transition-all duration-150 shadow-sm" data-purpose="primary-cta" type="button">
+        Replace document
+      </button>
+<!-- Secondary Action: Back to status -->
+<button class="w-full h-[54px] bg-transparent border border-[#d6ded5] hover:bg-black/5 active:scale-[0.99] text-[#1a553c] font-semibold text-[16px] rounded-2xl flex items-center justify-center transition-all duration-150" data-purpose="secondary-cta" type="button">
+        Back to status
+      </button>
+<!-- Tertiary Link: Contact support -->
+<a class="self-start mt-2 px-1 text-[14.5px] font-bold text-[#1b553d] hover:underline cursor-pointer" data-purpose="support-link" href="#support">
+        Contact support
+      </a>
+</footer>
+<!-- END: BottomActions -->
+</main>
+<!-- END: MobileDeviceFrame -->
+</body></html>

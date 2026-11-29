@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Choose your language - AgriConnect</title>
+<!-- Tailwind CSS CDN with forms and container-queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#1b533b',
+              dark: '#143f2d',
+              light: '#e7f0e9',
+              border: '#1b533b'
+            },
+            bgPrimary: '#fbfbf7',
+            cardBorder: '#a2aca4'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="base-styling">
+    body {
+      background-color: #f2f4f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="p-0 sm:p-4">
+<!-- BEGIN: MobileContainer -->
+<!-- Main mobile viewport canvas representing 390x844 dimensions -->
+<main class="w-[390px] h-[844px] bg-[#f8f9f6] flex flex-col justify-between px-6 pt-7 pb-10 shadow-xl relative select-none rounded-[2.5rem] border border-gray-200 overflow-hidden box-border">
+<!-- Top Container: Header and Content -->
+<div>
+<!-- BEGIN: NavigationBar -->
+<nav class="relative flex items-center justify-between mb-8" data-purpose="top-navigation">
+<!-- Circular Back Arrow Button -->
+<button aria-label="Go back" class="w-12 h-12 bg-white rounded-full flex items-center justify-center border border-gray-200 shadow-sm active:scale-95 transition-transform" type="button">
+<svg class="w-5 h-5 text-[#1b533b]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<line x1="19" x2="5" y1="12" y2="12"></line>
+<polyline points="12 19 5 12 12 5"></polyline>
+</svg>
+</button>
+<!-- Centered Logo / App Title -->
+<div class="absolute left-1/2 -translate-x-1/2 flex items-center">
+<span class="text-xl font-bold tracking-tight text-[#1b533b]">AgriConnect</span>
+</div>
+<!-- Empty right placeholder for flex balance -->
+<div class="w-12 h-12 pointer-events-none"></div>
+</nav>
+<!-- END: NavigationBar -->
+<!-- BEGIN: HeaderSection -->
+<header class="mb-7">
+<h1 class="text-[32px] leading-tight font-extrabold text-[#111827] tracking-tight mb-2">
+          Choose your language
+        </h1>
+<p class="text-[17px] text-[#4b5563] font-normal leading-relaxed">
+          You can change this later in your account.
+        </p>
+</header>
+<!-- END: HeaderSection -->
+<!-- BEGIN: LanguageOptionsList -->
+<section class="space-y-3.5" data-purpose="language-selector">
+<!-- Language Option 1: English (Selected) -->
+<label class="block relative cursor-pointer" data-purpose="option-english">
+<input checked="" class="peer sr-only" name="language" type="radio" value="en"/>
+<div class="flex items-center justify-between p-4 px-5 rounded-2xl border-2 border-[#1b533b] bg-[#e7f0e9] transition-all duration-150">
+<div>
+<div class="text-[17px] font-bold text-[#111827] leading-tight">English</div>
+<div class="text-[15px] text-[#4b5563] mt-1 font-normal">Continue in English</div>
+</div>
+<!-- Checkmark Selected Indicator -->
+<div class="w-6 h-6 rounded-full bg-[#1b533b] flex items-center justify-center text-white flex-shrink-0">
+<svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</div>
+</div>
+</label>
+<!-- Language Option 2: Tamil -->
+<label class="block relative cursor-pointer" data-purpose="option-tamil">
+<input class="peer sr-only" name="language" type="radio" value="ta"/>
+<div class="flex items-center justify-between p-4 px-5 rounded-2xl border border-[#9ca3af] bg-transparent peer-checked:border-2 peer-checked:border-[#1b533b] peer-checked:bg-[#e7f0e9] transition-all duration-150">
+<div>
+<div class="text-[17px] font-bold text-[#111827] leading-tight">தமிழ்</div>
+<div class="text-[15px] text-[#4b5563] mt-1 font-normal">தமிழில் தொடரவும்</div>
+</div>
+<!-- Empty Radio Circle -->
+<div class="w-6 h-6 rounded-full border border-[#9ca3af] flex-shrink-0 peer-checked:border-none peer-checked:bg-[#1b533b]"></div>
+</div>
+</label>
+<!-- Language Option 3: Hindi -->
+<label class="block relative cursor-pointer" data-purpose="option-hindi">
+<input class="peer sr-only" name="language" type="radio" value="hi"/>
+<div class="flex items-center justify-between p-4 px-5 rounded-2xl border border-[#9ca3af] bg-transparent peer-checked:border-2 peer-checked:border-[#1b533b] peer-checked:bg-[#e7f0e9] transition-all duration-150">
+<div>
+<div class="text-[17px] font-bold text-[#111827] leading-tight">हिन्दी</div>
+<div class="text-[15px] text-[#4b5563] mt-1 font-normal">हिन्दी में जारी रखें</div>
+</div>
+<!-- Empty Radio Circle -->
+<div class="w-6 h-6 rounded-full border border-[#9ca3af] flex-shrink-0 peer-checked:border-none peer-checked:bg-[#1b533b]"></div>
+</div>
+</label>
+</section>
+<!-- END: LanguageOptionsList -->
+</div>
+<!-- BEGIN: FooterAction -->
+<footer class="w-full" data-purpose="bottom-cta">
+<button class="w-full py-4 bg-[#1b533b] active:bg-[#143f2d] text-white text-lg font-bold rounded-2xl shadow-sm text-center tracking-wide transition duration-150 active:scale-[0.99]" type="button">
+        Continue
+      </button>
+</footer>
+<!-- END: FooterAction -->
+</main>
+<!-- END: MobileContainer -->
+</body></html>

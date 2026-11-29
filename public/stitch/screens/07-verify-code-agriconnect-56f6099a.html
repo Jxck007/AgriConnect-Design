@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriConnect - Verify Code</title>
+<!-- Tailwind CSS v3 with forms and container-queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#1c563e',
+              dark: '#164531',
+              light: '#f7f9f6',
+              border: '#dbe3dc'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-resets">
+    /* Custom input outline overrides */
+    input:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(28, 86, 62, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-[#f7f9f6] flex justify-center items-center min-h-screen p-0 sm:p-4 text-[#1a201c] font-sans antialiased select-none">
+<!-- BEGIN: MobileContainer -->
+<!-- Target device dimensions: 390px x 844px -->
+<main class="w-[390px] h-[844px] bg-[#f7f9f6] rounded-[36px] sm:shadow-2xl border border-[#e5ebe6] flex flex-col justify-between p-6 box-border relative overflow-hidden" data-purpose="screen-wrapper">
+<!-- BEGIN: TopSection -->
+<div class="w-full flex flex-col">
+<!-- BEGIN: NavigationBar -->
+<header class="relative flex items-center justify-center pt-2 pb-6 w-full" data-purpose="top-navigation">
+<!-- Back Button -->
+<button aria-label="Go back" class="absolute left-0 w-12 h-12 bg-white rounded-full border border-[#e2e7e3] flex items-center justify-center text-[#1c563e] shadow-xs active:bg-[#f0f3f0] transition-colors" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M19 12H5m7 7l-7-7 7-7"></path>
+</svg>
+</button>
+<!-- Centered Logo/Brand Name -->
+<h1 class="text-[20px] font-bold tracking-tight text-[#1c563e] flex items-center">
+          Agri<span class="font-normal text-[#1c563e]">Connect</span>
+</h1>
+</header>
+<!-- END: NavigationBar -->
+<!-- BEGIN: ProgressBar -->
+<div class="w-full mt-1 mb-5" data-purpose="step-progress-bar">
+<div class="w-full h-1.5 bg-[#e5ebe6] rounded-full overflow-hidden flex">
+<!-- Step 3 of 8 is 37.5% filled -->
+<div class="h-full bg-[#1c563e] rounded-full w-[37.5%]"></div>
+</div>
+</div>
+<!-- END: ProgressBar -->
+<!-- BEGIN: StepIndicator -->
+<div class="flex items-center justify-between text-[13px] font-medium tracking-wide mb-6" data-purpose="step-metadata">
+<span class="text-[#1c563e] font-bold uppercase tracking-wider">STEP 3 OF 8</span>
+<span class="text-[#59655d]">Verify your mobile</span>
+</div>
+<!-- END: StepIndicator -->
+<!-- BEGIN: ContentArea -->
+<section class="flex flex-col" data-purpose="verification-form">
+<!-- Headline -->
+<h2 class="text-[32px] font-bold text-[#141d17] tracking-tight leading-tight mb-3">
+          Enter verification code
+        </h2>
+<!-- Subtext -->
+<p class="text-[17px] text-[#556158] leading-relaxed mb-7">
+          Enter the six-digit code sent to your mobile number.
+        </p>
+<!-- Form Input Container -->
+<div class="w-full mb-6">
+<label class="block text-[16px] font-bold text-[#141d17] mb-2" for="verification-code">
+            Verification code
+          </label>
+<input autocomplete="one-time-code" class="w-full h-[62px] px-4 rounded-[14px] bg-[#f7f9f6] border border-[#7d8b82] text-[#141d17] text-[20px] tracking-widest focus:border-[#1c563e] transition-colors" id="verification-code" inputmode="numeric" maxlength="6" name="verificationCode" pattern="[0-9]*" type="text"/>
+</div>
+<!-- Helper Text -->
+<p class="text-[15px] text-[#556158] mb-6">
+          Waiting for a text message
+        </p>
+<!-- Resend Link -->
+<div>
+<button class="text-[16px] font-bold text-[#1c563e] hover:underline focus:outline-none" type="button">
+            Resend code
+          </button>
+</div>
+</section>
+<!-- END: ContentArea -->
+</div>
+<!-- END: TopSection -->
+<!-- BEGIN: BottomCTA -->
+<footer class="w-full pb-2" data-purpose="action-buttons">
+<button class="w-full h-[58px] bg-[#1c563e] active:bg-[#164531] text-white text-[17px] font-semibold rounded-[16px] flex items-center justify-center tracking-wide shadow-sm transition-colors duration-150" type="button">
+        Verify code
+      </button>
+</footer>
+<!-- END: BottomCTA -->
+</main>
+<!-- END: MobileContainer -->
+</body></html>

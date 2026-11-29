@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AgriConnect - Language Selection</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter and Noto Sans for Indic script support -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Tamil:wght@500;600;700&amp;family=Noto+Sans+Devanagari:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="custom-theme">
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f7f9f6;
+    }
+    .font-tamil {
+      font-family: 'Noto Sans Tamil', sans-serif;
+    }
+    .font-devanagari {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+    }
+  </style>
+</head>
+<body class="flex justify-center items-start min-h-screen text-[#1a2e22] antialiased select-none">
+<!-- BEGIN: MobileContainer -->
+<!-- Screen container calibrated strictly to standard iPhone dimensions (390px x 844px) -->
+<main class="w-full max-w-[390px] min-h-[844px] bg-[#f7f9f6] flex flex-col justify-between relative shadow-sm border border-stone-200/40" data-purpose="mobile-screen-wrapper">
+<div class="w-full flex flex-col">
+<!-- BEGIN: StatusBar -->
+<!-- iOS top status bar elements -->
+<section class="w-full pt-3 px-6 pb-2 flex justify-between items-center text-[15px] font-semibold tracking-tight text-[#111827]" data-purpose="status-bar">
+<span>9:41</span>
+<span class="font-bold tracking-normal text-[#1a2e22]">AgriConnect</span>
+</section>
+<!-- END: StatusBar -->
+<!-- BEGIN: NavigationBar -->
+<!-- Sub-header navigation with Back action and section name -->
+<nav class="w-full px-6 pt-3 pb-5 flex items-center gap-3 text-[#185338]" data-purpose="navigation-bar">
+<button aria-label="Go back" class="font-medium text-[17px] active:opacity-60 transition-opacity" type="button">
+          Back
+        </button>
+<span class="font-bold text-[19px] tracking-tight">Language</span>
+</nav>
+<!-- END: NavigationBar -->
+<!-- BEGIN: MainContent -->
+<section class="w-full px-6 pt-4 flex flex-col" data-purpose="language-selection-content">
+<!-- Main page headline -->
+<h1 class="text-[34px] font-extrabold tracking-tight text-[#111a14] mb-1.5 leading-tight">
+          Language
+        </h1>
+<!-- Current selection indication indicator -->
+<p class="text-[17px] text-[#55635a] mb-6 tracking-normal">
+          Current selection: <span class="font-normal text-[#55635a]" id="currentSelectionLabel">English</span>
+</p>
+<!-- BEGIN: LanguageOptionList -->
+<!-- Interactive list of selectable languages -->
+<div aria-label="Choose Language" class="flex flex-col gap-3.5" data-purpose="language-options-group" role="radiogroup">
+<!-- Selected Option: English -->
+<button aria-checked="true" class="lang-option w-full h-[62px] px-5 rounded-[16px] border-2 border-[#185338] bg-[#e4eee7] flex items-center justify-start text-left shadow-sm transition-all focus:outline-none" data-lang="English" data-purpose="option-english" role="radio" type="button">
+<span class="text-[18px] font-bold text-[#185338]">
+              English
+            </span>
+</button>
+<!-- Unselected Option: Tamil -->
+<button aria-checked="false" class="lang-option w-full h-[62px] px-5 rounded-[16px] border border-stone-200 bg-white flex items-center justify-start text-left shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all active:scale-[0.99] focus:outline-none" data-lang="தமிழ்" data-purpose="option-tamil" role="radio" type="button">
+<span class="font-tamil text-[19px] font-semibold text-[#18231c]">
+              தமிழ்
+            </span>
+</button>
+<!-- Unselected Option: Hindi -->
+<button aria-checked="false" class="lang-option w-full h-[62px] px-5 rounded-[16px] border border-stone-200 bg-white flex items-center justify-start text-left shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all active:scale-[0.99] focus:outline-none" data-lang="हिन्दी" data-purpose="option-hindi" role="radio" type="button">
+<span class="font-devanagari text-[19px] font-semibold text-[#18231c]">
+              हिन्दी
+            </span>
+</button>
+</div>
+<!-- END: LanguageOptionList -->
+</section>
+<!-- END: MainContent -->
+</div>
+<!-- BEGIN: HomeIndicator -->
+<!-- iOS bottom gesture bar spacing/indicator -->
+<div class="w-full pb-3 flex justify-center items-center" data-purpose="ios-home-indicator">
+<div class="w-32 h-1 bg-neutral-300 rounded-full opacity-60"></div>
+</div>
+<!-- END: HomeIndicator -->
+</main>
+<!-- END: MobileContainer -->
+<script data-purpose="selection-handler">
+    document.addEventListener('DOMContentLoaded', () => {
+      const options = document.querySelectorAll('.lang-option');
+      const selectionLabel = document.getElementById('currentSelectionLabel');
+
+      options.forEach(option => {
+        option.addEventListener('click', () => {
+          // Deselect all options
+          options.forEach(opt => {
+            opt.setAttribute('aria-checked', 'false');
+            opt.className = 'lang-option w-full h-[62px] px-5 rounded-[16px] border border-stone-200 bg-white flex items-center justify-start text-left shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all active:scale-[0.99] focus:outline-none';
+            const span = opt.querySelector('span');
+            span.className = span.className.replace('font-bold text-[#185338]', 'font-semibold text-[#18231c]');
+          });
+
+          // Select current option
+          option.setAttribute('aria-checked', 'true');
+          option.className = 'lang-option w-full h-[62px] px-5 rounded-[16px] border-2 border-[#185338] bg-[#e4eee7] flex items-center justify-start text-left shadow-sm transition-all focus:outline-none';
+          const span = option.querySelector('span');
+          span.className = span.className.replace('font-semibold text-[#18231c]', 'font-bold text-[#185338]');
+
+          // Update current selection text
+          const lang = option.getAttribute('data-lang');
+          if (selectionLabel) {
+            selectionLabel.textContent = lang;
+          }
+        });
+      });
+    });
+  </script>
+</body></html>

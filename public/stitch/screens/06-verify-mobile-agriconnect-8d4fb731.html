@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriConnect - Verify Your Mobile</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Custom Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'agri-green': '#1b543f',
+            'agri-dark': '#1e2422',
+            'agri-muted': '#5c6460',
+            'agri-bg': '#f8f9f5',
+            'agri-border': '#dce1db',
+            'agri-track': '#e5e9e2'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Base styling rules -->
+<style data-purpose="base-layout">
+    body {
+      background-color: #f0f2ed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body class="p-0 sm:p-4">
+<!-- BEGIN: MobileContainer -->
+<!-- Main mobile viewport canvas constrained to 390x844 -->
+<main class="w-[390px] h-[844px] bg-[#f9faf7] rounded-[24px] shadow-2xl flex flex-col justify-between p-6 box-border relative overflow-hidden border border-[#e8ece5]" data-purpose="mobile-screen-wrapper">
+<!-- Top Content Area -->
+<div class="w-full flex flex-col">
+<!-- BEGIN: NavigationHeader -->
+<header class="flex items-center justify-between pt-2 pb-6 relative" data-purpose="top-navigation">
+<!-- Circular Back Arrow Button -->
+<button aria-label="Go back" class="w-12 h-12 rounded-full border border-gray-200 bg-white flex items-center justify-center shadow-xs text-gray-700 active:scale-95 transition-transform hover:bg-gray-50 focus:outline-none" type="button">
+<svg class="h-5 w-5 stroke-[2]" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Centered Brand Title -->
+<div class="absolute left-1/2 transform -translate-x-1/2">
+<span class="text-xl font-bold tracking-tight text-[#1b543f]">AgriConnect</span>
+</div>
+<!-- Spacer for balancing layout -->
+<div aria-hidden="true" class="w-12 h-12 opacity-0 pointer-events-none"></div>
+</header>
+<!-- END: NavigationHeader -->
+<!-- BEGIN: ProgressBar -->
+<!-- Visual step progress: 2/8 (25%) filled -->
+<div class="w-full mt-1 mb-5" data-purpose="progress-tracker">
+<div class="w-full h-1.5 bg-[#e5e9e2] rounded-full overflow-hidden">
+<div class="w-[25%] h-full bg-[#1b543f] rounded-full"></div>
+</div>
+</div>
+<!-- END: ProgressBar -->
+<!-- BEGIN: StepIndicator -->
+<div class="flex justify-between items-center text-xs tracking-wider mb-5" data-purpose="step-metadata">
+<span class="font-bold text-[#1b543f] tracking-wide">STEP 2 OF 8</span>
+<span class="text-[#5c6460] font-medium text-xs">Mobile verification</span>
+</div>
+<!-- END: StepIndicator -->
+<!-- BEGIN: VerificationContent -->
+<section data-purpose="verification-form-section">
+<!-- Main Heading -->
+<h1 class="text-[32px] leading-tight font-bold text-[#1c2420] tracking-tight mb-3">
+          Verify your mobile
+        </h1>
+<!-- Explanatory Subtext -->
+<p class="text-[#59615d] text-[16px] leading-relaxed mb-6 font-normal">
+          We’ll text a six-digit code to verify your mobile number.
+        </p>
+<!-- Input Field Container -->
+<form action="#" class="space-y-6" method="POST" onsubmit="event.preventDefault();">
+<div data-purpose="phone-input-field">
+<label class="block text-[15px] font-bold text-[#1c2420] mb-2.5" for="mobile-number">
+              Mobile number
+            </label>
+<!-- Styled Phone Input Box -->
+<input class="w-full px-4 py-3.5 bg-white border border-[#9ca39d] rounded-2xl text-[17px] text-[#1e2422] font-normal tracking-wide shadow-none focus:outline-none focus:ring-2 focus:ring-[#1b543f] focus:border-transparent transition" id="mobile-number" name="mobile-number" placeholder="Enter mobile number" type="tel" value="90000 00105"/>
+</div>
+<!-- Secondary Link Action -->
+<div>
+<a class="inline-block text-[#1b543f] font-semibold text-[14px] hover:underline focus:outline-none" data-purpose="trouble-link" href="#">
+              Having trouble receiving a code?
+            </a>
+</div>
+</form>
+</section>
+<!-- END: VerificationContent -->
+</div>
+<!-- BEGIN: BottomCTA -->
+<!-- Action Button fixed to bottom of view -->
+<footer class="w-full pb-4 pt-2" data-purpose="form-actions">
+<button class="w-full py-4 bg-[#1b543f] hover:bg-[#164534] active:bg-[#11372a] text-white font-semibold text-base rounded-2xl text-center shadow-sm transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1b543f]" type="button">
+        Send code
+      </button>
+</footer>
+<!-- END: BottomCTA -->
+</main>
+<!-- END: MobileContainer -->
+</body></html>

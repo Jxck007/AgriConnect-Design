@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriConnect - Invalid Code Recovery</title>
+<!-- Tailwind CSS CDN with forms and container-queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration for Custom Theme Colors -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'agri-green': {
+              DEFAULT: '#1c4d3d',
+              dark: '#163d30',
+              deep: '#1c4e3e'
+            },
+            'agri-bg': '#fbfbfa',
+            'rose-soft': '#faebeb',
+            'rose-border': '#f3d2d2',
+            'code-red': '#a83232',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+<style data-purpose="custom-layout">
+    /* Exact screen viewport constraints for iOS 390x844 layout */
+    .mobile-frame {
+      width: 390px;
+      height: 844px;
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body class="bg-stone-200 flex items-center justify-center min-h-screen p-0 sm:p-4 font-sans antialiased select-none">
+<!-- BEGIN: MainContainer -->
+<div class="mobile-frame bg-[#fcfbf7] border border-[#e8e7e1] sm:rounded-[36px] shadow-2xl flex flex-col justify-between overflow-hidden relative text-slate-800" data-purpose="mobile-screen-container">
+<!-- Top Content Area -->
+<div class="w-full">
+<!-- BEGIN: TopNavigation -->
+<header class="pt-6 px-6 pb-2 relative flex items-center justify-center min-h-[58px]" data-purpose="top-navigation-bar">
+<!-- Back Navigation Button -->
+<button aria-label="Go back" class="absolute left-6 top-5 w-12 h-12 rounded-full border border-gray-200/90 bg-white flex items-center justify-center text-gray-700 shadow-sm active:bg-gray-50 transition-colors" data-purpose="back-button" type="button">
+<svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Brand Title -->
+<h1 class="text-[20px] font-bold tracking-tight text-[#1c4d3d]" data-purpose="app-brand-title">
+          AgriConnect
+        </h1>
+</header>
+<!-- END: TopNavigation -->
+<!-- BEGIN: ProgressIndicator -->
+<section aria-label="Registration Progress" class="px-6 mt-4" data-purpose="stepper-progress-section">
+<!-- Thin Progress Track (3 of 8 filled) -->
+<div class="w-full bg-[#e3e6e2] h-[4px] rounded-full overflow-hidden">
+<div aria-valuemax="8" aria-valuemin="1" aria-valuenow="3" class="bg-[#1c4d3d] h-full w-[37.5%] rounded-full" role="progressbar"></div>
+</div>
+<!-- Step Labels -->
+<div class="flex justify-between items-center text-[12px] font-bold mt-3 tracking-wider">
+<span class="text-[#1c4d3d] uppercase">STEP 3 OF 8</span>
+<span class="text-gray-500 font-normal text-[13px]">Verify your mobile</span>
+</div>
+</section>
+<!-- END: ProgressIndicator -->
+<!-- BEGIN: MainContent -->
+<main class="px-6 mt-8 flex flex-col items-center text-center" data-purpose="error-feedback-container">
+<!-- Concentric Ring Graphic with Dashed Code Icon -->
+<div class="w-[136px] h-[136px] bg-[#fbebeb] rounded-[36px] flex items-center justify-center p-3 relative" data-purpose="error-icon-badge">
+<!-- Outer circle stroke -->
+<div class="w-[108px] h-[108px] rounded-full border border-[#f2caca] flex items-center justify-center">
+<!-- Inner circle stroke -->
+<div class="w-[84px] h-[84px] rounded-full border border-[#e8aaaa] flex items-center justify-center">
+<!-- Dashed rectangle badge icon -->
+<svg class="w-10 h-10 text-[#a33737]" fill="none" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+<!-- Rounded card border with dashed bottom-right -->
+<rect height="25" rx="5.5" stroke="currentColor" stroke-dasharray="70 6" stroke-linecap="round" stroke-width="2.2" width="31" x="4.5" y="7.5"></rect>
+<!-- Horizontal interior dashes representing code characters -->
+<line stroke="currentColor" stroke-linecap="round" stroke-width="2.2" x1="11" x2="14" y1="16.5" y2="16.5"></line>
+<line stroke="currentColor" stroke-linecap="round" stroke-width="2.2" x1="18.5" x2="21.5" y1="16.5" y2="16.5"></line>
+<line stroke="currentColor" stroke-linecap="round" stroke-width="2.2" x1="26" x2="29" y1="16.5" y2="16.5"></line>
+<line stroke="currentColor" stroke-linecap="round" stroke-width="2.2" x1="11" x2="14" y1="23.5" y2="23.5"></line>
+<line stroke="currentColor" stroke-linecap="round" stroke-width="2.2" x1="18.5" x2="21.5" y1="23.5" y2="23.5"></line>
+<!-- Bottom-right active vertical cursor line -->
+<line stroke="currentColor" stroke-linecap="round" stroke-width="2.2" x1="26" x2="26" y1="22" y2="25"></line>
+</svg>
+</div>
+</div>
+</div>
+<!-- Semantic Category Tag -->
+<span class="text-[13px] font-semibold text-gray-600 mt-5 tracking-tight" data-purpose="issue-category-label">
+          Code issue
+        </span>
+<!-- Primary Heading -->
+<h2 class="text-[31px] font-extrabold text-[#111815] tracking-tight leading-tight mt-3 text-left w-full" data-purpose="main-error-heading">
+          That code didn’t match
+        </h2>
+<!-- Explanatory Subtext -->
+<p class="text-[16.5px] leading-relaxed text-[#4b5550] text-left w-full mt-2" data-purpose="instructional-subtext">
+          Check the latest text message and try the six-digit code again.
+        </p>
+<!-- Informational Card -->
+<section class="w-full mt-6 bg-white border border-[#e5e5df] rounded-[18px] p-4 text-left shadow-none" data-purpose="status-info-card">
+<h3 class="font-bold text-[16px] text-gray-900 leading-snug">Next step</h3>
+<p class="text-[14.5px] text-gray-500 mt-0.5 font-normal">
+            Your mobile number is unchanged.
+          </p>
+</section>
+</main>
+<!-- END: MainContent -->
+</div>
+<!-- BEGIN: BottomActions -->
+<footer class="p-6 pb-9 space-y-3.5 bg-transparent" data-purpose="bottom-action-buttons">
+<!-- Primary Action CTA -->
+<button class="w-full py-4 bg-[#1c4d3d] hover:bg-[#163e31] active:bg-[#123328] text-white font-bold text-[17px] rounded-[18px] transition duration-150 flex items-center justify-center shadow-sm" data-purpose="primary-try-again-button" type="button">
+        Try again
+      </button>
+<!-- Secondary Action CTA -->
+<button class="w-full py-4 bg-white border border-[#deded9] hover:bg-stone-50 active:bg-stone-100 text-[#1c4d3d] font-bold text-[16.5px] rounded-[18px] transition duration-150 flex items-center justify-center shadow-none" data-purpose="secondary-change-number-button" type="button">
+        Change mobile number
+      </button>
+</footer>
+<!-- END: BottomActions -->
+</div>
+<!-- END: MainContainer -->
+</body></html>

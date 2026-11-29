@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriConnect - Sign In</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'agri-green': '#1b4d3e',
+            'agri-green-dark': '#13392e',
+            'agri-bg': '#f9faf7',
+            'agri-text': '#171a18',
+            'agri-muted': '#58635c',
+            'agri-border': '#86948a',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Base Presentation -->
+<style data-purpose="base-layout">
+    body {
+      background-color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mobile-frame {
+      width: 390px;
+      height: 844px;
+      background-color: #f9faf7;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+<body>
+<!-- BEGIN: MobileDeviceContainer -->
+<main class="mobile-frame" data-purpose="sign-in-screen">
+<!-- BEGIN: TopNavigation -->
+<header class="pt-8 px-6 pb-4" data-purpose="screen-navigation">
+<!-- Back button linking to previous step -->
+<a class="inline-flex items-center text-[#1b4d3e] font-semibold text-[17px] tracking-tight hover:opacity-80 transition-opacity" data-purpose="back-link" href="#">
+<span class="mr-1 text-[19px] leading-none select-none">‹</span> Back
+      </a>
+</header>
+<!-- END: TopNavigation -->
+<!-- BEGIN: SignInFormContent -->
+<div class="px-6 pt-5 flex-1 flex flex-col justify-start">
+<!-- Primary Heading -->
+<h1 class="text-[34px] font-bold text-[#171a18] tracking-tight mb-4 leading-tight">
+        Sign in
+      </h1>
+<!-- Description Subtext -->
+<p class="text-[#556059] text-[15.5px] leading-[1.4] mb-8 font-normal">
+        Use the mobile number linked to your AgriConnect account. Your existing profile and trading activity will be restored.
+      </p>
+<!-- Form Container -->
+<form class="w-full flex flex-col" data-purpose="sign-in-form" onsubmit="event.preventDefault();">
+<!-- Mobile Input Group -->
+<div class="mb-3">
+<label class="block text-[15px] font-bold text-[#171a18] mb-2.5" for="mobile-number">
+            Mobile number
+          </label>
+<div class="relative">
+<input class="w-full h-[54px] px-4 rounded-xl border border-[#7d8b82] text-[17px] text-[#171a18] bg-transparent focus:outline-none focus:ring-1 focus:ring-[#1b4d3e] focus:border-[#1b4d3e] transition-colors" data-purpose="mobile-input-field" id="mobile-number" name="mobile-number" placeholder="Enter mobile number" type="tel" value="90000 00105"/>
+</div>
+</div>
+<!-- Helper Instruction Note -->
+<p class="text-[#556059] text-[14.5px] leading-snug mb-7">
+          Demo account only · use 90000 00105 and code 000000.
+        </p>
+<!-- BEGIN: ActionButtons -->
+<div class="flex flex-col gap-3.5" data-purpose="form-actions">
+<!-- Primary CTA Button -->
+<button class="w-full h-[52px] bg-[#1b4d3e] hover:bg-[#143b2f] text-white text-[16px] font-semibold rounded-xl flex items-center justify-center transition-colors shadow-sm active:scale-[0.99]" data-purpose="continue-button" type="submit">
+            Continue with mobile
+          </button>
+<!-- Secondary CTA Button -->
+<button class="w-full h-[52px] bg-transparent hover:bg-[#1b4d3e]/5 text-[#1b4d3e] border border-[#7d8b82] text-[16px] font-semibold rounded-xl flex items-center justify-center transition-colors active:scale-[0.99]" data-purpose="create-account-button" type="button">
+            Create account
+          </button>
+</div>
+<!-- END: ActionButtons -->
+</form>
+</div>
+<!-- END: SignInFormContent -->
+</main>
+<!-- END: MobileDeviceContainer -->
+</body></html>

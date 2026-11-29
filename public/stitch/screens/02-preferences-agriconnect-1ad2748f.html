@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Preferences - AgriConnect</title>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#0e4a36',
+              bg: '#f8faf7',
+              text: '#1a1d1b',
+              subtle: '#526059',
+              border: '#e2e7e3',
+              toggle: '#1e5944'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="toggle-styling">
+    /* iOS Custom Toggle Switch Styling */
+    .toggle-checkbox:checked {
+      right: 2px;
+      transform: translateX(18px);
+    }
+    .toggle-checkbox {
+      transition: transform 0.25s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-[#f8faf7] text-[#1a1d1b] font-sans antialiased min-h-screen flex justify-center selection:bg-[#0e4a36]/10">
+<!-- BEGIN: MainContainer -->
+<div class="w-full max-w-[390px] min-h-screen bg-[#f8faf7] flex flex-col pb-12 relative" data-purpose="screen-wrapper">
+<!-- BEGIN: StatusBarAndTopNav -->
+<header class="pt-3 px-5 pb-2" data-purpose="navigation-header">
+<!-- iOS Status Bar Indicator Area -->
+<div class="flex justify-between items-center text-[15px] font-semibold tracking-tight text-neutral-900 pb-2">
+<span>9:41</span>
+<span class="font-bold text-[15px] tracking-tight">AgriConnect</span>
+</div>
+<!-- Navigation Row -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-4 mt-3">
+<button class="text-[#0e4a36] font-semibold text-[17px] hover:opacity-80 transition-opacity" data-purpose="back-button" type="button">
+          Back
+        </button>
+<span class="text-[#0e4a36] font-bold text-[17px]">Preferences</span>
+</nav>
+</header>
+<!-- END: StatusBarAndTopNav -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 px-5 pt-6" role="main">
+<!-- Primary Screen Title -->
+<h1 class="text-[34px] font-black tracking-tight text-[#111827] mb-7">Preferences</h1>
+<!-- BEGIN: SectionTrading -->
+<section aria-labelledby="trading-heading" class="mb-8" data-purpose="trading-section">
+<h2 class="text-[17px] font-bold text-[#44524c] mb-4" id="trading-heading">Trading</h2>
+<!-- Current Role Row -->
+<div class="flex justify-between items-center py-1">
+<span class="text-[17px] font-bold text-[#111827]">Current role</span>
+<span class="text-[17px] font-bold text-[#0e4a36]">Buyer</span>
+</div>
+<!-- Switch Mode Action Button -->
+<div class="mt-4 mb-2">
+<button class="w-full py-2.5 px-4 rounded-xl border border-[#0e4a36] text-[#0e4a36] font-bold text-[16px] text-center hover:bg-[#0e4a36]/5 active:bg-[#0e4a36]/10 transition-colors" data-purpose="switch-mode-button" type="button">
+            Switch trading mode
+          </button>
+</div>
+<!-- Produce Preferences Link -->
+<a class="flex justify-between items-center py-4 border-b border-[#e5ebe7] group" href="#produce-preferences">
+<div class="flex flex-col text-left">
+<span class="text-[17px] font-bold text-[#111827]">Produce preferences</span>
+<span class="text-[14px] text-[#55635d] mt-0.5">Choose produce</span>
+</div>
+<svg class="w-5 h-5 text-[#0e4a36] stroke-[2.5] transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+<!-- Trading Location Link -->
+<a class="flex justify-between items-center py-4 border-b border-[#e5ebe7] group" href="#trading-location">
+<div class="flex flex-col text-left">
+<span class="text-[17px] font-bold text-[#111827]">Trading location</span>
+<span class="text-[14px] text-[#55635d] mt-0.5">Ratnagiri, Maharashtra</span>
+</div>
+<svg class="w-5 h-5 text-[#0e4a36] stroke-[2.5] transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+</section>
+<!-- END: SectionTrading -->
+<!-- BEGIN: SectionApp -->
+<section aria-labelledby="app-heading" class="mb-8" data-purpose="app-section">
+<h2 class="text-[17px] font-bold text-[#44524c] mb-2" id="app-heading">App</h2>
+<!-- Language Link -->
+<a class="flex justify-between items-center py-3 border-b border-[#e5ebe7] group" href="#language">
+<div class="flex flex-col text-left">
+<span class="text-[17px] font-bold text-[#111827]">Language</span>
+<span class="text-[14px] text-[#55635d] mt-0.5">English</span>
+</div>
+<svg class="w-5 h-5 text-[#0e4a36] stroke-[2.5] transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+</section>
+<!-- END: SectionApp -->
+<!-- BEGIN: SectionNotifications -->
+<section aria-labelledby="notifications-heading" class="mb-6" data-purpose="notifications-section">
+<h2 class="text-[17px] font-bold text-[#44524c] mb-1.5" id="notifications-heading">Notifications</h2>
+<p class="text-[15px] leading-snug text-[#55635d] mb-4">
+          Preferences are saved on this device. Essential security and verification messages may still be sent when needed.
+        </p>
+<!-- Toggle Row: Bid updates -->
+<div class="flex justify-between items-center py-3 border-b border-[#e5ebe7]">
+<div class="flex flex-col pr-4">
+<label class="text-[17px] font-bold text-[#111827] cursor-pointer" for="toggle-bid-updates">Bid updates</label>
+<span class="text-[14px] text-[#55635d] mt-0.5">New bids and counter quotes</span>
+</div>
+<div class="relative inline-block w-[48px] h-[28px] flex-shrink-0">
+<input aria-label="Toggle bid updates" checked="" class="sr-only peer" id="toggle-bid-updates" type="checkbox"/>
+<label class="block w-[48px] h-[28px] rounded-full cursor-pointer transition-colors duration-200 ease-in-out bg-[#1e5944] peer-checked:bg-[#1e5944] peer-focus:outline-none" for="toggle-bid-updates">
+<span class="absolute top-[3px] right-[3px] w-[22px] h-[22px] bg-white rounded-full transition-transform duration-200 ease-in-out shadow-sm"></span>
+</label>
+</div>
+</div>
+<!-- Toggle Row: Trade updates -->
+<div class="flex justify-between items-center py-3 border-b border-[#e5ebe7]">
+<div class="flex flex-col pr-4">
+<label class="text-[17px] font-bold text-[#111827] cursor-pointer" for="toggle-trade-updates">Trade updates</label>
+<span class="text-[14px] text-[#55635d] mt-0.5">Accepted deals and contact status</span>
+</div>
+<div class="relative inline-block w-[48px] h-[28px] flex-shrink-0">
+<input aria-label="Toggle trade updates" checked="" class="sr-only peer" id="toggle-trade-updates" type="checkbox"/>
+<label class="block w-[48px] h-[28px] rounded-full cursor-pointer transition-colors duration-200 ease-in-out bg-[#1e5944] peer-checked:bg-[#1e5944] peer-focus:outline-none" for="toggle-trade-updates">
+<span class="absolute top-[3px] right-[3px] w-[22px] h-[22px] bg-white rounded-full transition-transform duration-200 ease-in-out shadow-sm"></span>
+</label>
+</div>
+</div>
+<!-- Toggle Row: Verification updates -->
+<div class="flex justify-between items-center py-3">
+<div class="flex flex-col pr-4">
+<label class="text-[17px] font-bold text-[#111827] cursor-pointer" for="toggle-verification-updates">Verification updates</label>
+</div>
+<div class="relative inline-block w-[48px] h-[28px] flex-shrink-0">
+<input aria-label="Toggle verification updates" checked="" class="sr-only peer" id="toggle-verification-updates" type="checkbox"/>
+<label class="block w-[48px] h-[28px] rounded-full cursor-pointer transition-colors duration-200 ease-in-out bg-[#1e5944] peer-checked:bg-[#1e5944] peer-focus:outline-none" for="toggle-verification-updates">
+<span class="absolute top-[3px] right-[3px] w-[22px] h-[22px] bg-white rounded-full transition-transform duration-200 ease-in-out shadow-sm"></span>
+</label>
+</div>
+</div>
+</section>
+<!-- END: SectionNotifications -->
+</main>
+<!-- END: MainContent -->
+</div>
+<!-- END: MainContainer -->
+</body></html>

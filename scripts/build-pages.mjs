@@ -41,6 +41,7 @@ if (!/^[a-f0-9]{7,40}$/i.test(revision)) throw new Error('Build revision must be
 rmSync(output, { recursive: true, force: true });
 mkdirSync(join(output, 'assets'), { recursive: true });
 cpSync(join(root, 'Prototype.html'), join(output, 'prototype.html'));
+cpSync(join(root, 'public', 'stitch'), join(output, 'stitch'), { recursive: true });
 for (const [source, target] of assetCopies) cpSync(join(root, source), join(output, target));
 cpSync(join(root, 'public', '_headers'), join(output, '_headers'));
 
@@ -98,7 +99,7 @@ writeFileSync(join(output, 'index.html'), `<!doctype html>
   </style>
 </head>
 <body>
-  <header><strong>AgriConnect · Review index</strong><a href="./prototype.html">Open full prototype</a><span class="meta">Build <code>${revision}</code></span></header>
+  <header><strong>AgriConnect · Review index</strong><a href="./prototype.html">Open full prototype</a><a href="./stitch/index.html">Open Stitch screen exports</a><span class="meta">Build <code>${revision}</code></span></header>
   <main><nav aria-label="Current screens and review states"><p class="note">Fictional review data. Choosing a route starts a clean, non-persistent preview.</p><div id="links"></div></nav>
     <section class="preview" aria-label="Screen preview"><iframe id="screen" title="Selected AgriConnect screen"></iframe></section>
   </main>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AgriConnect - Switch Role</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Custom Config -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#185339',
+              primaryHover: '#13422e',
+              background: '#f8faf7',
+              selectedBg: '#e2ede6',
+              selectedBorder: '#185339',
+              cardBorder: '#9ca3af',
+              textMain: '#111827',
+              textSecondary: '#4b5563',
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+<style data-purpose="custom-layout">
+    /* Lock layout to typical mobile frame while looking authentic */
+    body {
+      background-color: #f3f4f6;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-0 sm:p-4 text-brand-textMain">
+<!-- BEGIN: PhoneContainer -->
+<div class="w-full max-w-[390px] min-h-screen sm:min-h-[844px] bg-[#f8faf7] flex flex-col justify-between shadow-2xl relative sm:rounded-[44px] overflow-hidden border border-neutral-200">
+<!-- Top Section: Status Bar & Main Content -->
+<div class="flex flex-col flex-1">
+<!-- BEGIN: StatusBar -->
+<div class="pt-3 px-6 pb-2 flex justify-between items-center text-sm font-semibold tracking-tight text-brand-textMain" data-purpose="status-bar">
+<span>9:41</span>
+<span class="font-bold tracking-normal text-[15px]">AgriConnect</span>
+</div>
+<!-- END: StatusBar -->
+<!-- BEGIN: NavigationBar -->
+<header class="px-5 pt-3 pb-6 flex items-center gap-3">
+<button aria-label="Go back" class="text-brand-primary font-semibold text-[15px] hover:opacity-80 transition-opacity flex items-center gap-1 focus:outline-none" type="button">
+          Back
+        </button>
+<span class="text-brand-primary font-bold text-[15px]">Switch role</span>
+</header>
+<!-- END: NavigationBar -->
+<!-- BEGIN: ContentArea -->
+<main class="px-5 flex-1 flex flex-col">
+<!-- Primary Heading -->
+<h1 class="text-[32px] font-extrabold tracking-tight text-neutral-900 leading-tight mb-4">
+          Switch role
+        </h1>
+<!-- Explanatory Information -->
+<div class="space-y-4 text-[15px] leading-relaxed text-brand-textSecondary mb-7">
+<p>
+            Your Buyer and Grower activity stays with this account.
+          </p>
+<p>
+            Your profile, membership, free contact unlock and trading history stay with this account.
+          </p>
+</div>
+<!-- Role Selection Cards -->
+<div aria-label="Select role" class="space-y-3" role="radiogroup">
+<!-- Buyer Mode Card (Selected) -->
+<div aria-checked="true" class="w-full bg-[#e2ede6] border-2 border-brand-selectedBorder rounded-xl p-4 flex items-center cursor-pointer transition-all hover:bg-[#d9e8de] focus:outline-none" data-purpose="role-card-buyer" id="role-buyer" role="radio" tabindex="0">
+<span class="text-brand-primary font-bold text-[15px]">
+              Buyer mode · Current role
+            </span>
+</div>
+<!-- Grower Mode Card (Unselected) -->
+<div aria-checked="false" class="w-full bg-white border border-[#9ca3af] rounded-xl p-4 flex items-center cursor-pointer transition-all hover:bg-neutral-50 focus:outline-none" data-purpose="role-card-grower" id="role-grower" role="radio" tabindex="0">
+<span class="text-brand-primary font-bold text-[15px]">
+              Grower mode
+            </span>
+</div>
+</div>
+</main>
+<!-- END: ContentArea -->
+</div>
+<!-- BEGIN: BottomActionBar -->
+<footer class="p-5 border-t border-neutral-200 bg-[#f8faf7] flex flex-col gap-3">
+<!-- Primary Action -->
+<button class="w-full bg-brand-primary text-white font-bold text-[15px] py-3.5 px-4 rounded-xl hover:bg-brand-primaryHover active:scale-[0.99] transition-all shadow-sm focus:outline-none" id="btn-continue" type="button">
+        Continue as Buyer
+      </button>
+<!-- Secondary Action -->
+<button class="w-full bg-transparent border border-neutral-400 text-brand-primary font-bold text-[15px] py-3.5 px-4 rounded-xl hover:bg-neutral-100 active:scale-[0.99] transition-all focus:outline-none" id="btn-cancel" type="button">
+        Cancel
+      </button>
+</footer>
+<!-- END: BottomActionBar -->
+</div>
+<!-- END: PhoneContainer -->
+</body></html>

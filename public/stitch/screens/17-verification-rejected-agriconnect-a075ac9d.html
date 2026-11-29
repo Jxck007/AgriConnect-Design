@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verification Status - AgriConnect</title>
+<!-- Tailwind CSS CDN with forms and container queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#174f38', /* Dark green matching button background */
+              text: '#123e2c',
+              bg: '#fbfaf5', /* Soft off-white / ivory canvas background */
+            },
+            status: {
+              pink: '#fcebed',
+              roseBorder: '#f8d2d6',
+              redIcon: '#b93845',
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom styles for layout and fine-tuned borders -->
+<style data-purpose="custom-styling">
+    body {
+      background-color: #e5e7eb;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Concentric rings in illustration */
+    .concentric-outer {
+      width: 108px;
+      height: 108px;
+      border: 1px solid #f6ccd1;
+      border-radius: 9999px;
+    }
+    .concentric-inner {
+      width: 84px;
+      height: 84px;
+      border: 1px solid #f6ccd1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-0 sm:p-4">
+<!-- BEGIN: MobileDeviceFrame -->
+<main class="relative w-[390px] h-[844px] bg-[#fbfbf7] text-neutral-800 flex flex-col justify-between overflow-hidden shadow-2xl sm:rounded-[36px] border border-neutral-200" data-purpose="mobile-container">
+<!-- Top Content Area -->
+<div class="flex flex-col w-full pt-5 px-6">
+<!-- BEGIN: NavigationBar -->
+<header class="relative flex items-center justify-center h-12 w-full mb-4">
+<!-- Back Navigation Button -->
+<button aria-label="Go back" class="absolute left-0 w-11 h-11 rounded-full bg-white border border-neutral-200 flex items-center justify-center text-neutral-700 shadow-sm hover:bg-neutral-50 active:scale-95 transition-all" type="button">
+<svg class="w-5 h-5 text-neutral-700" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<line x1="19" x2="5" y1="12" y2="12"></line>
+<polyline points="12 19 5 12 12 5"></polyline>
+</svg>
+</button>
+<!-- Brand Title -->
+<div class="text-xl font-bold tracking-tight text-[#164e37] flex items-center">
+          AgriConnect
+        </div>
+</header>
+<!-- END: NavigationBar -->
+<!-- BEGIN: ProgressBar -->
+<section class="w-full mt-1 mb-3" data-purpose="progress-container">
+<!-- Filled progress bar across the screen -->
+<div class="w-full bg-[#1b4e3b] h-[3.5px] rounded-full"></div>
+<!-- Step status textual info -->
+<div class="flex justify-between items-center text-[12px] font-semibold mt-2.5">
+<span class="text-[#1a4e39] font-bold tracking-wider">STEP 8 OF 8</span>
+<span class="text-neutral-500 font-normal">Verification status</span>
+</div>
+</section>
+<!-- END: ProgressBar -->
+<!-- BEGIN: VerificationGraphic -->
+<div class="flex flex-col items-center mt-5 mb-2" data-purpose="verification-status-graphic">
+<!-- Soft rose rounded badge containing concentric circles and shield -->
+<div class="w-[136px] h-[136px] rounded-[34px] bg-[#fcecee] flex items-center justify-center relative shadow-sm">
+<!-- Concentric Outer Ring -->
+<div class="concentric-outer flex items-center justify-center">
+<!-- Concentric Inner Ring -->
+<div class="concentric-inner flex items-center justify-center">
+<!-- Red Shield with X Icon -->
+<svg class="w-9 h-9 text-[#ba3b46]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<line x1="9.5" x2="14.5" y1="9.5" y2="14.5"></line>
+<line x1="14.5" x2="9.5" y1="9.5" y2="14.5"></line>
+</svg>
+</div>
+</div>
+</div>
+<!-- Subtle Label Below Graphic -->
+<span class="text-neutral-600 font-semibold text-[13.5px] mt-4 tracking-normal">
+          Verification update
+        </span>
+</div>
+<!-- END: VerificationGraphic -->
+<!-- BEGIN: HeadingAndDescription -->
+<section class="mt-2" data-purpose="status-messaging">
+<h1 class="text-[32px] leading-[1.18] font-bold text-neutral-900 tracking-tight">
+          We couldn’t<br/>verify your details
+        </h1>
+<p class="text-[15.5px] leading-relaxed text-neutral-600 mt-3 font-normal">
+          Some information needs another look. Review your details or contact support for help.
+        </p>
+</section>
+<!-- END: HeadingAndDescription -->
+<!-- BEGIN: InfoCard -->
+<aside class="mt-5 p-4 rounded-xl border border-neutral-200 bg-white shadow-xs" data-purpose="guidance-card">
+<h2 class="text-[14.5px] font-bold text-neutral-900 leading-snug">
+          What you can do
+        </h2>
+<p class="text-[13.5px] text-neutral-600 mt-1.5 leading-normal">
+          Your application is saved so you can review the details.
+        </p>
+</aside>
+<!-- END: InfoCard -->
+</div>
+<!-- BEGIN: BottomActions -->
+<footer class="w-full px-6 pb-8 flex flex-col gap-3" data-purpose="action-buttons">
+<!-- Primary Action: Contact support -->
+<button class="w-full py-4 bg-[#1b4e3b] text-white rounded-xl text-[16px] font-semibold tracking-wide shadow hover:bg-[#153f30] active:scale-[0.99] transition-all text-center" type="button">
+        Contact support
+      </button>
+<!-- Secondary Action: Review details -->
+<button class="w-full py-4 bg-white text-[#1b4e3b] border border-neutral-200 rounded-xl text-[16px] font-bold tracking-wide shadow-xs hover:bg-neutral-50 active:scale-[0.99] transition-all text-center" type="button">
+        Review details
+      </button>
+</footer>
+<!-- END: BottomActions -->
+</main>
+<!-- END: MobileDeviceFrame -->
+</body></html>
