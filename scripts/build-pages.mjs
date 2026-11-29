@@ -15,6 +15,7 @@ const output = join(root, 'dist');
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 cpSync(join(root, 'public'), output, { recursive: true });
+cpSync(join(root, 'assets'), join(output, 'assets'), { recursive: true });
 const manifest = JSON.parse(readFileSync(join(root, 'prototype', 'manifest.json'), 'utf8'));
 const gallerySource = readFileSync(join(root, 'public', 'index.html'), 'utf8');
 const galleryStart = gallerySource.indexOf('const screens=');
@@ -37,4 +38,4 @@ const html = readFileSync(join(root, 'prototype', 'index.template.html'), 'utf8'
   .replace('__JS__', () => readFileSync(join(root, 'prototype', 'prototype.js'), 'utf8'));
 writeFileSync(join(root, 'prototype', 'index.html'), html);
 writeFileSync(join(output, 'index.html'), html);
-writeFileSync(join(output, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/images/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
+writeFileSync(join(output, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/images/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
