@@ -1,111 +1,27 @@
 <!DOCTYPE html>
-
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=390, height=844, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
-<title>Payment Successful - AgriConnect</title>
-<!-- Tailwind CSS CDN -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<!-- Google Fonts: Manrope -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<!-- Tailwind Configuration -->
-<script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Manrope', 'sans-serif'],
-          },
-          colors: {
-            forest: {
-              DEFAULT: '#1b4d3e',
-              dark: '#134e3a',
-            },
-            mint: {
-              badge: '#e1f0e5',
-              box: '#e3ece4',
-            }
-          }
-        }
-      }
-    }
-  </script>
-<!-- Custom Stylesheet -->
-<style data-purpose="typography">
-    body {
-      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Payment Successful - AgriConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--canvas:#f3f5f1;--ink:#172019;--muted:#667169;--brand:#1b4d3e}
+    *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}body{display:flex;justify-content:center;background:#dde3dc;color:var(--ink);font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button{font:inherit}.screen{width:min(390px,100vw);height:100dvh;position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--canvas)}
+    .background{padding:32px 24px}.back{width:36px;height:36px;margin:0 0 18px -8px;display:grid;place-items:center;border:0;background:transparent;color:var(--brand)}h1{margin:0;font-size:27px;letter-spacing:-.04em}.background p{margin:9px 0;color:var(--muted)}.backdrop{position:absolute;inset:0;background:rgba(31,45,37,.16)}
+    .sheet{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:10px 24px 24px;border-radius:24px 24px 0 0;background:#fff;text-align:center;box-shadow:0 -12px 36px rgba(23,42,31,.12)}
+    .handle{width:48px;height:5px;margin:0 auto 22px;border-radius:5px;background:#dce3dd}.icon{width:68px;height:68px;margin:0 auto 16px;display:grid;place-items:center;border-radius:50%;background:#edf5ef;color:var(--brand)}.icon svg{width:30px;height:30px}
+    h2{margin:0;font-size:21px}.sheet p{max-width:300px;margin:9px auto 16px;color:var(--muted);font-size:13.5px;line-height:1.55}.summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;margin:0 0 18px;border:1.5px solid #dde5df;border-radius:12px;background:#f9fbf8;text-align:left}.summary strong{font-size:13.5px}.summary span{color:var(--brand);font-size:11.5px;font-weight:800}
+    .primary{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:15px;font-weight:800}
   </style>
 </head>
-<body class="bg-[#adb5b0] min-h-screen flex items-center justify-center p-0 m-0">
-<!-- BEGIN: MobileContainer -->
-<!-- 390x844 iPhone canvas frame -->
-<div class="relative w-[390px] h-[844px] bg-[#afb8b1] overflow-hidden flex flex-col justify-between shadow-2xl select-none" data-purpose="screen-container">
-<!-- BEGIN: DimmedBackgroundScreen -->
-<!-- Represents the underlying screen dimmed beneath the modal overlay -->
-<div class="relative w-full h-full pt-10 px-6 flex flex-col opacity-65" data-purpose="background-content">
-<!-- Back Button -->
-<div class="mb-8">
-<button aria-label="Go back" class="w-12 h-12 bg-[#9ba79f] bg-opacity-70 rounded-2xl flex items-center justify-center text-slate-800" type="button">
-<svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg>
-</button>
-</div>
-<!-- Background Screen Headings -->
-<h1 class="text-[26px] font-bold text-gray-900 tracking-tight leading-tight">
-        Payment successful
-      </h1>
-<p class="text-[14px] text-gray-700 mt-2 font-medium">
-        Your AgriConnect membership is active.
-      </p>
-<!-- Background Card/Plant Graphic Preview -->
-<div class="mt-20 w-full h-44 bg-[#9ba79f] bg-opacity-35 rounded-2xl flex flex-col items-center justify-center relative overflow-hidden">
-<!-- Plant Icon Sketch Placeholder in background -->
-<div class="flex flex-col items-center opacity-80">
-<svg class="w-16 h-16 text-[#245236]" fill="none" viewbox="0 0 48 48">
-<path d="M24 38V24M24 24C24 16 32 14 36 14C36 20 32 26 24 26M24 24C24 18 16 16 12 18C12 24 18 27 24 26" stroke="#2c5339" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-<circle cx="18" cy="30" fill="#eab308" r="2.5"></circle>
-<circle cx="31" cy="28" fill="#eab308" r="2"></circle>
-</svg>
-</div>
-</div>
-</div>
-<!-- END: DimmedBackgroundScreen -->
-<!-- BEGIN: BottomSheetModal -->
-<!-- The primary active modal card -->
-<section class="absolute bottom-4 left-4 right-4 bg-white rounded-[32px] px-6 pt-3.5 pb-8 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] flex flex-col items-center z-20" data-purpose="confirmation-modal">
-<!-- Top Drag Handle Pill -->
-<div class="w-14 h-1.5 bg-[#dbe1dc] rounded-full mb-7" data-purpose="drag-handle"></div>
-<!-- Success Checkmark Badge -->
-<div class="w-[72px] h-[72px] rounded-full bg-[#e1eee4] flex items-center justify-center mb-5" data-purpose="status-badge">
-<svg class="w-7 h-7 text-[#194e3b]" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
-<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg>
-</div>
-<!-- Modal Title -->
-<h2 class="text-[22px] font-bold text-gray-900 text-center tracking-tight mb-2">
-        Membership active
-      </h2>
-<!-- Modal Description -->
-<p class="text-[14px] leading-relaxed text-[#57605a] text-center max-w-[270px] mb-6">
-        Your membership is ready. Continue to the contact you were opening.
-      </p>
-<!-- Membership Info Box -->
-<div class="w-full bg-[#e4ede5] rounded-xl px-4 py-3.5 mb-7 text-left" data-purpose="info-card">
-<span class="text-[13.5px] font-semibold text-[#1f2622] leading-snug block">
-          Annual membership · Price to be confirmed
-        </span>
-</div>
-<!-- Action Button -->
-<button class="w-full bg-[#1b4d3e] hover:bg-[#143d31] active:scale-[0.98] transition-all text-white font-semibold text-[15px] py-4 rounded-xl flex items-center justify-center shadow-sm" data-purpose="primary-action-button" type="button">
-        Continue to contact
-      </button>
-</section>
-<!-- END: BottomSheetModal -->
-</div>
-<!-- END: MobileContainer -->
-</body></html>
+<body><main class="screen" aria-label="Payment successful">
+  <div class="background"><button class="back" type="button" aria-label="Go back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 19l-7-7 7-7"/></svg></button><h1>Payment successful</h1><p>Your membership is active.</p></div>
+  <div class="backdrop"></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="success-title"><div class="handle"></div><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg></div>
+    <h2 id="success-title">Membership active</h2><p>Your membership is ready. Continue to the next step.</p>
+    <div class="summary"><strong>Annual membership</strong><span>Active</span></div><button class="primary" type="button">Continue</button>
+  </section>
+</main></body>
+</html>

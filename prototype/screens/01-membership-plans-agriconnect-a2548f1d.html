@@ -103,13 +103,6 @@
 </svg>
 </div>
 </article>
-<!-- Option 3: Shared Membership -->
-<article class="relative bg-white border border-[#e4e8e5] rounded-2xl p-[18px] transition-all" data-purpose="plan-card-shared">
-<h2 class="text-[16px] font-bold text-gray-900 leading-snug mb-1">Shared membership</h2>
-<p class="text-[13.5px] leading-[1.35] text-[#6b7770]">
-            One free contact is included. Additional unlocks use this membership across Buyer and Grower.
-          </p>
-</article>
 </div>
 <!-- END: MembershipPlansSelection -->
 <!-- Microcopy Note -->
@@ -183,8 +176,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       const cards = [
         document.querySelector('[data-purpose="plan-card-monthly"]'),
-        document.querySelector('[data-purpose="plan-card-annual"]'),
-        document.querySelector('[data-purpose="plan-card-shared"]')
+        document.querySelector('[data-purpose="plan-card-annual"]')
       ].filter(Boolean);
 
       cards.forEach(card => {

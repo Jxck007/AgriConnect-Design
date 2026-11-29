@@ -1,102 +1,39 @@
 <!DOCTYPE html>
-
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>AgriConnect - Payment Processing</title>
-<!-- Tailwind CSS CDN with plugins -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<!-- Google Fonts: Manrope -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Manrope', 'sans-serif'],
-          },
-          colors: {
-            forest: {
-              DEFAULT: '#1c4f39',
-              dark: '#133a2a',
-            },
-          }
-        }
-      }
-    }
-  </script>
-<style data-purpose="custom-typography">
-    body {
-      font-family: 'Manrope', sans-serif;
-    }
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Payment Processing - AgriConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--canvas:#f3f5f1;--ink:#172019;--muted:#667169;--line:#dde5df;--brand:#1b4d3e}
+    *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}
+    body{display:flex;justify-content:center;background:#dde3dc;color:var(--ink);font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button{font:inherit}.screen{width:min(390px,100vw);height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--canvas)}
+    .background{padding:32px 24px}.back{width:36px;height:36px;margin:0 0 18px -8px;display:grid;place-items:center;border:0;background:transparent;color:var(--brand)}
+    h1{margin:0;font-size:27px;letter-spacing:-.04em}.background p{margin:9px 0;color:var(--muted);line-height:1.55}
+    .backdrop{position:absolute;inset:0;background:rgba(31,45,37,.16)}
+    .sheet{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:10px 24px 24px;border-radius:24px 24px 0 0;background:#fff;text-align:center;box-shadow:0 -12px 36px rgba(23,42,31,.12)}
+    .handle{width:48px;height:5px;margin:0 auto 22px;border-radius:5px;background:#dce3dd}
+    .status-icon{width:68px;height:68px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:50%;background:#edf3f7}
+    .dot{width:8px;height:8px;border-radius:50%;background:#315f82;animation:pulse 1.2s ease-in-out infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}@keyframes pulse{50%{transform:translateY(-4px);opacity:.55}}
+    h2{margin:0;font-size:21px}.sheet p{max-width:300px;margin:9px auto 24px;color:var(--muted);font-size:13.5px;line-height:1.55}
+    .text-action{border:0;background:transparent;color:var(--brand);font-size:14px;font-weight:800;cursor:pointer}.primary{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
   </style>
 </head>
-<body class="bg-[#2d3732] flex items-center justify-center min-h-screen p-0 sm:p-4 selection:bg-emerald-200">
-<!-- BEGIN: MobileDeviceFrame -->
-<main class="w-[390px] h-[844px] bg-[#b1bdb4] relative overflow-hidden flex flex-col justify-between shadow-2xl rounded-[40px]" data-purpose="mobile-container">
-<!-- BEGIN: BackgroundScreenContent -->
-<!-- Dimmed underlying screen content visible above and behind the modal -->
-<div class="px-6 pt-12 flex-1 select-none pointer-events-none" data-purpose="underlying-screen">
-<!-- Back Button -->
-<div class="w-12 h-12 rounded-2xl bg-[#98a69d] flex items-center justify-center mb-7">
-<svg class="w-5 h-5 text-[#20362c]" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg>
-</div>
-<!-- Page Titles Behind Modal -->
-<h1 class="text-[26px] font-semibold text-[#1e2d26] leading-tight mb-2 tracking-tight">Payment processing</h1>
-<p class="text-[#3c5046] text-[15px] font-normal leading-normal">We're checking your payment securely.</p>
-<!-- Background Graphic Card (Partially Visible under modal) -->
-<div class="mt-14 w-full h-52 bg-[#9fae9d] rounded-2xl flex items-center justify-center relative overflow-hidden opacity-90">
-<!-- Botanical Illustration Graphic -->
-<div class="relative flex flex-col items-center">
-<svg class="text-forest" fill="none" height="76" viewbox="0 0 76 76" width="76" xmlns="http://www.w3.org/2000/svg">
-<path d="M43 32C52 25 58 12 43 12C28 12 36 28 43 32Z" fill="#587955" stroke="#233b28" stroke-linejoin="round" stroke-width="2.5"></path>
-<path d="M33 34C24 27 18 16 31 14C44 12 38 29 33 34Z" fill="#6e936a" stroke="#233b28" stroke-linejoin="round" stroke-width="2.5"></path>
-<circle cx="38" cy="46" fill="#df9a44" r="14" stroke="#233b28" stroke-width="2.5"></circle>
-<path d="M49 46H56M54 39L59 36M54 53L59 56" stroke="#eeb156" stroke-linecap="round" stroke-width="2.5"></path>
-</svg>
-</div>
-</div>
-</div>
-<!-- END: BackgroundScreenContent -->
-<!-- Backdrop Dimming Layer -->
-<div class="absolute inset-0 bg-black/15 pointer-events-none" data-purpose="modal-backdrop"></div>
-<!-- BEGIN: BottomSheetModal -->
-<div class="relative w-full bg-white rounded-t-[34px] rounded-b-[40px] px-6 pt-3.5 pb-8 shadow-2xl flex flex-col items-center z-10" data-purpose="payment-bottom-sheet">
-<!-- Drag Handle Pill -->
-<div class="w-12 h-1 bg-[#d3dcd4] rounded-full mb-8" data-purpose="sheet-drag-handle"></div>
-<!-- Icon Container (Soft Blue/Mint Circle with Three Dots) -->
-<div class="w-[68px] h-[68px] rounded-full bg-[#e8f1fc] flex items-center justify-center mb-6" data-purpose="processing-icon">
-<div class="flex items-center space-x-1.5">
-<span class="w-1.5 h-1.5 rounded-full bg-[#1b4372]"></span>
-<span class="w-1.5 h-1.5 rounded-full bg-[#1b4372]"></span>
-<span class="w-1.5 h-1.5 rounded-full bg-[#1b4372]"></span>
-</div>
-</div>
-<!-- Modal Title -->
-<h2 class="text-[22px] font-bold text-[#111827] text-center tracking-tight mb-3">
-        Payment is processing
-      </h2>
-<!-- Informational Description -->
-<p class="text-center text-[14px] leading-[1.5] text-[#55645e] px-4 mb-20 max-w-[310px]">
-        We're checking your payment securely. Keep this window open while we wait for a response.
-      </p>
-<!-- Action Buttons Area -->
-<div class="w-full flex flex-col items-center" data-purpose="modal-actions">
-<!-- Close / Tertiary Action -->
-<button class="text-[15px] font-bold text-[#1c4f39] hover:text-emerald-900 transition-colors mb-5 cursor-pointer py-1" type="button">
-          Close and check later
-        </button>
-<!-- Primary Status Action Button -->
-<button class="w-full h-[52px] bg-[#1c4f39] active:bg-[#133a2a] text-white font-semibold text-[15px] rounded-xl flex items-center justify-center transition-all shadow-sm" type="button">
-          Check status
-        </button>
-</div>
-</div>
-<!-- END: BottomSheetModal -->
-</main>
-<!-- END: MobileDeviceFrame -->
-</body></html>
+<body>
+  <main class="screen" aria-label="Payment processing">
+    <div class="background"><button class="back" type="button" aria-label="Go back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 19l-7-7 7-7"/></svg></button><h1>Payment processing</h1><p>We are confirming your membership payment.</p></div>
+    <div class="backdrop"></div>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="processing-title">
+      <div class="handle"></div><div class="status-icon" aria-label="Processing"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <h2 id="processing-title">Payment is processing</h2>
+      <p>Keep this window open while we confirm the payment securely.</p>
+      <button class="text-action" type="button">Close and check later</button>
+      <button class="primary" type="button">Check status</button>
+    </section>
+  </main>
+</body>
+</html>

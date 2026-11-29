@@ -1,168 +1,274 @@
 <!DOCTYPE html>
-
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=390, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
-<title>Membership Expired - AgriConnect</title>
-<!-- Tailwind CSS CDN with forms and container queries -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<!-- Google Fonts: Manrope -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style data-purpose="typography">
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Membership Expired - AgriConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --canvas: #fbfbf8;
+      --ink: #172019;
+      --muted: #667169;
+      --line: #dde5df;
+      --brand: #1b4d3e;
+      --brand-soft: #edf3ee;
+      --amber: #a96d16;
+      --amber-soft: #fff6df;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
     body {
-      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      justify-content: center;
+      background: #eef2ed;
+      color: var(--ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
-  </style>
-<style data-purpose="custom-colors">
-    /* Exact screen color tokens */
-    .bg-canvas {
-      background-color: #fbfbf8;
+    button { font: inherit; }
+    .screen {
+      width: min(390px, 100vw);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--canvas);
     }
-    .text-brand-dark {
-      color: #1a231f;
+    .content {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 32px 24px 16px;
+      scrollbar-width: none;
     }
-    .text-brand-muted {
-      color: #55605a;
+    .content::-webkit-scrollbar { display: none; }
+    .back-button {
+      width: 36px;
+      height: 36px;
+      margin: 0 0 18px -8px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--brand);
+      cursor: pointer;
     }
-    .text-brand-subtle {
-      color: #6d7872;
+    .back-button:focus-visible,
+    .plan-card:focus-visible,
+    .renew-button:focus-visible {
+      outline: 3px solid #24558a;
+      outline-offset: 2px;
     }
-    .border-brand-active {
-      border-color: #1b4d3e;
+    .back-button svg { width: 22px; height: 22px; }
+    .title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .bg-brand-button {
-      background-color: #1b4d3e;
+    h1 {
+      margin: 0;
+      font-size: 27px;
+      line-height: 1.12;
+      letter-spacing: -0.04em;
     }
-    .bg-mascot-box {
-      background-color: #e5ece6;
+    .expired-badge {
+      flex: none;
+      margin-top: 2px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .intro {
+      margin: 9px 0 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .status-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 12px;
+      border: 1px solid #e8e0cc;
+      border-radius: 12px;
+      background: #fffaf0;
+    }
+    .status-note svg {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      color: var(--amber);
+    }
+    .status-note p {
+      margin: 0;
+      color: #665b42;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .section-label {
+      margin: 0 0 8px;
+      color: #526158;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .plans {
+      display: grid;
+      gap: 9px;
+    }
+    .plan-card {
+      width: 100%;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+    }
+    .plan-card:active { transform: scale(0.992); }
+    .plan-card.selected {
+      border: 2px solid var(--brand);
+      background: #fcfdfb;
+      padding: 12.5px 13.5px;
+    }
+    .plan-copy { min-width: 0; }
+    .plan-name {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .plan-detail {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+    .radio {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid #aab5ae;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .selected .radio {
+      border-color: var(--brand);
+      box-shadow: inset 0 0 0 4px #fff;
+      background: var(--brand);
+    }
+    .shared-card { min-height: 84px; }
+    .shared-card .plan-detail { max-width: 275px; }
+    .footer {
+      flex: none;
+      padding: 10px 24px 24px;
+      border-top: 1px solid rgba(221, 229, 223, 0.72);
+      background: var(--canvas);
+    }
+    .renew-button {
+      width: 100%;
+      min-height: 52px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 150ms ease, transform 100ms ease;
+    }
+    .renew-button:active { transform: scale(0.99); background: #153f32; }
+    @media (max-height: 760px) {
+      .content { padding-top: 18px; }
+      .back-button { margin-bottom: 10px; }
+      h1 { font-size: 24px; }
+      .intro { margin-bottom: 10px; }
+      .status-note { margin-bottom: 10px; padding: 9px 10px; }
+      .plan-card { min-height: 64px; padding-top: 10px; padding-bottom: 10px; }
+      .plan-card.selected { padding-top: 9.5px; padding-bottom: 9.5px; }
+      .shared-card { min-height: 74px; }
+      .footer { padding-bottom: 16px; }
     }
   </style>
 </head>
-<body class="bg-canvas text-brand-dark flex justify-center items-start min-h-screen">
-<!-- BEGIN: MobileContainer -->
-<!-- Constrained precisely to mobile viewport 390px wide -->
-<div class="w-[390px] min-h-[844px] bg-canvas px-6 pt-12 pb-8 flex flex-col justify-between" data-purpose="viewport-container">
-<!-- Top and Main Content Area -->
-<div>
-<!-- BEGIN: NavigationBar -->
-<nav class="mb-6" data-purpose="navigation">
-<button aria-label="Go back" class="p-1 -ml-1 text-[#1b4d3e] focus:outline-none" type="button">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
-<path d="M15 19l-7-7 7-7"></path>
-</svg>
-</button>
-</nav>
-<!-- END: NavigationBar -->
-<!-- BEGIN: HeaderSection -->
-<header class="mb-6" data-purpose="header">
-<h1 class="text-[26px] font-bold tracking-tight text-[#111915] leading-tight mb-2">
-          Membership expired
-        </h1>
-<p class="text-[14px] leading-snug text-brand-muted">
-          Existing unlocked contacts remain available. Choose a plan to renew.
-        </p>
-</header>
-<!-- END: HeaderSection -->
-<!-- BEGIN: PlanSelectionList -->
-<section aria-label="Membership options" class="space-y-3.5 mb-3" data-purpose="membership-plans">
-<!-- Monthly Membership (Selected State) -->
-<div class="bg-white rounded-2xl p-4 border-2 border-brand-active shadow-sm flex items-center justify-between cursor-pointer" data-purpose="plan-card-monthly">
-<div>
-<h2 class="text-[15px] font-bold text-gray-900 leading-tight">Monthly membership</h2>
-<p class="text-[13px] text-brand-subtle mt-1 font-normal">Price to be confirmed</p>
-</div>
-<div class="text-brand-muted pl-2">
-<svg class="w-4 h-4 text-brand-muted" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
-<path d="M9 5l7 7-7 7"></path>
-</svg>
-</div>
-</div>
-<!-- Annual Membership (Unselected State) -->
-<div class="bg-white rounded-2xl p-4 border border-[#e5ebe7] shadow-sm flex items-center justify-between cursor-pointer hover:border-gray-300 transition-colors" data-purpose="plan-card-annual">
-<div>
-<h2 class="text-[15px] font-bold text-gray-900 leading-tight">Annual membership</h2>
-<p class="text-[13px] text-brand-subtle mt-1 font-normal">Price to be confirmed</p>
-</div>
-<div class="text-brand-muted pl-2">
-<svg class="w-4 h-4 text-brand-muted" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
-<path d="M9 5l7 7-7 7"></path>
-</svg>
-</div>
-</div>
-<!-- Shared Membership -->
-<div class="bg-white rounded-2xl p-4 border border-[#e5ebe7] shadow-sm cursor-pointer" data-purpose="plan-card-shared">
-<h2 class="text-[15px] font-bold text-gray-900 leading-tight">Shared membership</h2>
-<p class="text-[13px] text-brand-subtle mt-1.5 leading-relaxed font-normal">
-            One free contact is included. Additional unlocks use this membership across Buyer and Grower.
-          </p>
-</div>
-</section>
-<!-- END: PlanSelectionList -->
-<!-- Helper microcopy -->
-<p class="text-[13px] text-brand-subtle mb-5 px-0.5 font-normal" data-purpose="pricing-note">
-        Choose a new period · prices to be confirmed
-      </p>
-<!-- BEGIN: MascotSection -->
-<section class="w-full h-36 bg-mascot-box rounded-2xl flex items-center justify-center p-3 mb-6" data-purpose="mascot-illustration">
-<!-- SVG recreation of sprout character holding a membership gold card -->
-<svg class="h-28 w-auto" fill="none" viewbox="0 0 160 140" xmlns="http://www.w3.org/2000/svg">
-<!-- Top Sprout Leaves -->
-<path d="M80 32C72 16 58 14 55 18C52 23 60 38 74 42" fill="#527d43" stroke="#1f3b25" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-<path d="M80 33C87 14 104 12 108 17C112 23 99 37 83 42" fill="#699e52" stroke="#1f3b25" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-<path d="M80 32V42" stroke="#1f3b25" stroke-linecap="round" stroke-width="2.5"></path>
-<!-- Feet & Boots -->
-<!-- Left Leg/Boot -->
-<path d="M68 96V108" stroke="#1f3b25" stroke-linecap="round" stroke-width="3.5"></path>
-<path d="M58 116C58 112 62 108 67 108H73C74.5 108 76 110 76 112.5V117C76 117.5 73 118 67 118C61 118 58 117 58 116Z" fill="#2d4a36" stroke="#1f3b25" stroke-linejoin="round" stroke-width="2.5"></path>
-<line stroke="#1f3b25" stroke-linecap="round" stroke-width="3" x1="57" x2="77" y1="118" y2="118"></line>
-<!-- Right Leg/Boot -->
-<path d="M92 96V108" stroke="#1f3b25" stroke-linecap="round" stroke-width="3.5"></path>
-<path d="M84 116C84 112 88 108 93 108H99C100.5 108 102 110 102 112.5V117C102 117.5 99 118 93 118C87 118 84 117 84 116Z" fill="#2d4a36" stroke="#1f3b25" stroke-linejoin="round" stroke-width="2.5"></path>
-<line stroke="#1f3b25" stroke-linecap="round" stroke-width="3" x1="83" x2="103" y1="118" y2="118"></line>
-<!-- Body / Seed Head -->
-<path d="M80 38C58 38 46 56 46 74C46 95 62 100 80 100C98 100 114 95 114 74C114 56 102 38 80 38Z" fill="#f5b864" stroke="#1f3b25" stroke-width="2.5"></path>
-<!-- Belly Patch -->
-<path d="M80 62C68 62 60 74 60 86C60 96 68 99 80 99C92 99 100 96 100 86C100 74 92 62 80 62Z" fill="#fbd394"></path>
-<!-- Scarf / Collar -->
-<path d="M50 72C56 75 70 82 80 82C90 82 104 75 110 72C108 76 96 85 80 85C64 85 52 76 50 72Z" fill="#1b4d3e" stroke="#1f3b25" stroke-width="2"></path>
-<circle cx="80" cy="85" fill="#699e52" r="3"></circle>
-<!-- Eyes -->
-<ellipse cx="68" cy="62" fill="#1f3b25" rx="3.5" ry="4.5"></ellipse>
-<circle cx="67" cy="60.5" fill="#ffffff" r="1.3"></circle>
-<ellipse cx="88" cy="62" fill="#1f3b25" rx="3.5" ry="4.5"></ellipse>
-<circle cx="87" cy="60.5" fill="#ffffff" r="1.3"></circle>
-<!-- Cheeks -->
-<circle cx="61" cy="69" fill="#f99e5b" opacity="0.7" r="3.5"></circle>
-<circle cx="95" cy="69" fill="#f99e5b" opacity="0.7" r="3.5"></circle>
-<!-- Cute Smile -->
-<path d="M75 70Q78 74 81 70" stroke="#1f3b25" stroke-linecap="round" stroke-width="2"></path>
-<!-- Left Arm & Hand -->
-<path d="M49 75C42 80 43 89 53 87" fill="#f5b864" stroke="#1f3b25" stroke-linecap="round" stroke-width="2.5"></path>
-<!-- Right Arm & Hand holding card -->
-<path d="M107 72C118 76 118 84 105 91" fill="#f5b864" stroke="#1f3b25" stroke-linecap="round" stroke-width="2.5"></path>
-<!-- Membership Gold Card -->
-<g transform="rotate(-5 110 65)">
-<rect fill="#d99b26" height="18" rx="3" stroke="#1f3b25" stroke-width="2" width="28" x="100" y="52"></rect>
-<!-- Crown insignia on card -->
-<path d="M109 64L110 59L114 62L118 59L119 64Z" fill="#2d4a36" stroke="#1f3b25" stroke-width="1"></path>
-<!-- Sparkles -->
-<path d="M130 50L131 48L132 50L134 51L132 52L131 54L130 52L128 51Z" fill="#f7d046"></path>
-</g>
-</svg>
-</section>
-<!-- END: MascotSection -->
-</div>
-<!-- BEGIN: BottomCTA -->
-<footer class="w-full" data-purpose="actions">
-<button class="w-full bg-brand-button hover:bg-[#153f32] active:scale-[0.99] text-white font-medium text-[16px] py-4 px-6 rounded-xl transition duration-150 flex items-center justify-center tracking-wide shadow-sm" type="button">
-        Renew membership
-      </button>
-</footer>
-<!-- END: BottomCTA -->
-</div>
-<!-- END: MobileContainer -->
-</body></html>
+<body>
+  <main class="screen" aria-labelledby="page-title">
+    <div class="content">
+      <nav aria-label="Screen navigation">
+        <button class="back-button" type="button" aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+      </nav>
+
+      <header>
+        <div class="title-row">
+          <h1 id="page-title">Membership expired</h1>
+          <span class="expired-badge">Expired</span>
+        </div>
+        <p class="intro">Renew your membership to continue unlocking contacts and B2B deals.</p>
+      </header>
+
+      <section aria-labelledby="membership-options">
+        <h2 class="section-label" id="membership-options">Choose a plan</h2>
+        <div class="plans" role="radiogroup" aria-label="Membership options">
+          <button class="plan-card selected" type="button" role="radio" aria-checked="true" data-purpose="plan-card-monthly">
+            <span class="plan-copy">
+              <span class="plan-name">Monthly membership</span>
+              <span class="plan-detail">Price to be confirmed</span>
+            </span>
+            <span class="radio" aria-hidden="true"></span>
+          </button>
+
+          <button class="plan-card" type="button" role="radio" aria-checked="false" data-purpose="plan-card-annual">
+            <span class="plan-copy">
+              <span class="plan-name">Annual membership</span>
+              <span class="plan-detail">Price to be confirmed</span>
+            </span>
+            <span class="radio" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <button class="renew-button" type="button">Renew membership</button>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll(".plan-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".plan-card").forEach((option) => {
+          option.classList.remove("selected");
+          option.setAttribute("aria-checked", "false");
+        });
+        card.classList.add("selected");
+        card.setAttribute("aria-checked", "true");
+      });
+    });
+  </script>
+</body>
+</html>

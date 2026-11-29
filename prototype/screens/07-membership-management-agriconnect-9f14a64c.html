@@ -43,7 +43,7 @@
 </head>
 <body class="flex items-center justify-center min-h-screen">
 <!-- Mobile iOS Frame Container (390px x 844px) -->
-<main class="w-[390px] h-[844px] bg-[#f9faf6] flex flex-col justify-between px-6 pt-12 pb-8 relative overflow-hidden select-none shadow-2xl">
+<main class="w-[390px] h-[100dvh] bg-[#f9faf6] flex flex-col justify-between px-6 pt-12 pb-8 relative overflow-hidden shadow-2xl">
 <!-- BEGIN: TopNavigationAndContent -->
 <div class="flex flex-col w-full" data-purpose="top-content-wrapper">
 <!-- BEGIN: NavigationBar -->
@@ -57,24 +57,26 @@
 </nav>
 <!-- END: NavigationBar -->
 <!-- BEGIN: HeaderSection -->
-<header class="mt-2 mb-8" data-purpose="page-header">
+<header class="mt-2 mb-6" data-purpose="page-header">
 <h1 class="text-[27px] font-bold text-[#1b2220] tracking-tight leading-tight">
           Membership active
         </h1>
 <p class="text-[14.5px] font-medium text-[#5c6861] mt-2.5 leading-relaxed">
-          Your membership is shared across Buyer and Grower.
+          Your selected membership is ready to use.
         </p>
 </header>
 <!-- END: HeaderSection -->
 <!-- BEGIN: MembershipInfoCard -->
 <section data-purpose="membership-summary-card">
 <div class="bg-white rounded-[18px] p-5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] border border-neutral-100/80">
-<h2 class="text-[17px] font-semibold text-[#1c2420] tracking-tight">
+<h2 class="text-[17px] font-semibold text-[#1c2420] tracking-tight mb-4">
             Current membership
           </h2>
-<p class="text-[13.5px] font-medium text-[#5e6b64] mt-1.5 leading-normal">
-            Your plan, renewal date and payment activity appear here.
-          </p>
+<dl class="space-y-3 text-[13.5px]">
+<div class="flex items-center justify-between gap-4 border-t border-[#edf1ed] pt-3"><dt class="text-[#68756f]">Plan</dt><dd class="font-semibold text-[#1c2420]">Annual membership</dd></div>
+<div class="flex items-center justify-between gap-4 border-t border-[#edf1ed] pt-3"><dt class="text-[#68756f]">Status</dt><dd class="font-semibold text-[#174f38]">Active</dd></div>
+<div class="flex items-center justify-between gap-4 border-t border-[#edf1ed] pt-3"><dt class="text-[#68756f]">Renewal</dt><dd class="font-semibold text-right text-[#1c2420]">Shown in account</dd></div>
+</dl>
 </div>
 </section>
 <!-- END: MembershipInfoCard -->

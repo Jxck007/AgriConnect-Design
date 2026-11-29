@@ -1,114 +1,63 @@
 <!DOCTYPE html>
-
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Confirm Membership - AgriConnect</title>
-<!-- Tailwind CSS v3 CDN with forms and container queries -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<!-- Google Fonts: Manrope -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style data-purpose="base-typography">
-    body {
-      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-  </style>
-<style data-purpose="theme-colors">
-    /* Theme color definitions matching the screenshot */
-    .bg-forest-primary {
-      background-color: #1a4d3b;
-    }
-    .bg-forest-primary:hover {
-      background-color: #143d2f;
-    }
-    .bg-soft-mint {
-      background-color: #e5eee5;
-    }
-    .bg-btn-inactive {
-      background-color: #f7f8f4;
-    }
-    .bg-back-btn {
-      background-color: #9cb09f;
-    }
-    .bg-screen-backdrop {
-      background-color: #abb6ab;
-    }
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Confirm Membership - AgriConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--canvas:#f3f5f1;--ink:#172019;--muted:#667169;--line:#dde5df;--brand:#1b4d3e}
+    *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}
+    body{display:flex;justify-content:center;background:#dde3dc;color:var(--ink);font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button{font:inherit}
+    .screen{width:min(390px,100vw);height:100dvh;display:flex;flex-direction:column;overflow:hidden;position:relative;background:var(--canvas)}
+    .backdrop{position:absolute;inset:0;z-index:0;background:rgba(31,45,37,.12)}
+    .background{padding:32px 24px;opacity:.68}
+    .back{width:36px;height:36px;margin:0 0 18px -8px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--brand)}
+    h1{margin:0;font-size:27px;letter-spacing:-.04em}.background p{margin:10px 0 0;color:var(--muted)}
+    .sheet{position:absolute;z-index:2;left:0;right:0;bottom:0;max-height:76dvh;overflow-y:auto;border-radius:24px 24px 0 0;background:#fff;padding:10px 24px 24px;box-shadow:0 -12px 36px rgba(23,42,31,.12)}
+    .handle{width:48px;height:5px;margin:0 auto 18px;border-radius:5px;background:#dce3dd}
+    h2{margin:0;font-size:21px;letter-spacing:-.02em}.subtitle{margin:6px 0 18px;color:var(--muted);font-size:13.5px}
+    .summary{display:flex;justify-content:space-between;gap:12px;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:#f9fbf8}
+    .summary strong{display:block;font-size:14.5px}.summary span{display:block;margin-top:4px;color:var(--muted);font-size:12.5px}
+    .status-badge{align-self:flex-start;padding:5px 8px;border-radius:999px;background:#edf3ee;color:var(--brand);font-size:10.5px;font-weight:800}
+    .label{margin:16px 0 8px;font-size:12.5px;font-weight:800}.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .method{min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;cursor:pointer}
+    .method.selected{border:2px solid var(--brand);background:var(--brand);color:#fff}
+    .disclaimer{margin:16px 0;color:var(--muted);font-size:12.5px}.primary{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+    button:focus-visible{outline:3px solid #24558a;outline-offset:2px}
+    .method:hover{border-color:#789087;background:#f7faf7}.method.selected:hover{border-color:var(--brand);background:var(--brand)}
   </style>
 </head>
-<body class="bg-neutral-800 flex justify-center items-center min-h-screen p-0 m-0 select-none">
-<!-- BEGIN: MobileDeviceFrame -->
-<div class="relative w-[390px] h-[844px] bg-screen-backdrop overflow-hidden flex flex-col justify-between shadow-2xl" data-purpose="mobile-viewport">
-<!-- BEGIN: BackgroundScreenContent -->
-<!-- Dimmed underlying screen for "Confirm membership" -->
-<div class="px-6 pt-10 opacity-70 flex-1" data-purpose="underlying-page">
-<!-- Back navigation button -->
-<button aria-label="Back" class="w-11 h-11 rounded-2xl bg-back-btn flex items-center justify-center text-neutral-800 mb-9 shadow-sm">
-<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-</svg>
-</button>
-<!-- Page Title & Subtitle -->
-<h1 class="text-[28px] leading-tight font-normal text-neutral-800 mb-3 tracking-tight">Confirm membership</h1>
-<p class="text-[15px] leading-snug text-neutral-600 max-w-[300px] mb-8 font-normal">
-        Review the selected plan and renewal terms before continuing.
-      </p>
-<!-- Background Card representation -->
-<div class="bg-[#bec9be] rounded-2xl p-5 shadow-sm text-neutral-700 text-sm">
-<p class="font-normal text-[15px]">Selected plan · price to be confirmed</p>
-</div>
-</div>
-<!-- END: BackgroundScreenContent -->
-<!-- BEGIN: BottomSheetModal -->
-<!-- Foreground elevated modal card representing payment options -->
-<section class="bg-white rounded-3xl mx-4 mb-5 pt-3 px-6 pb-6 shadow-2xl relative flex flex-col" data-purpose="payment-modal-sheet">
-<!-- Modal Pull Handle Bar -->
-<div class="w-full flex justify-center py-1 mb-3" data-purpose="drag-handle">
-<div class="w-14 h-1.5 bg-[#d9e0d9] rounded-full"></div>
-</div>
-<!-- Sheet Header -->
-<div class="mb-5" data-purpose="sheet-header">
-<h2 class="text-[22px] font-bold text-neutral-900 tracking-tight mb-1">Choose how to pay</h2>
-<p class="text-[14px] text-neutral-600 font-normal">Select how you want to continue.</p>
-</div>
-<!-- Selected Plan Summary Card -->
-<div class="bg-soft-mint rounded-2xl p-3.5 px-4 mb-5" data-purpose="plan-summary-badge">
-<h3 class="text-[16px] font-semibold text-neutral-900 leading-snug">Annual membership</h3>
-<p class="text-[13px] text-neutral-600 leading-normal">Price to be confirmed</p>
-</div>
-<!-- Payment Method Selection Section -->
-<div class="mb-5" data-purpose="payment-method-selector">
-<label class="block text-[15px] font-bold text-neutral-900 mb-3">Payment method</label>
-<!-- 3-Button Option Segment -->
-<div class="grid grid-cols-3 gap-3">
-<!-- UPI Option (Active/Selected) -->
-<button class="bg-forest-primary text-white font-semibold text-[14px] py-3.5 px-2 rounded-2xl flex items-center justify-center transition-colors shadow-sm focus:outline-none" data-purpose="payment-option-upi" type="button">
-            UPI
-          </button>
-<!-- Card Option -->
-<button class="bg-btn-inactive text-neutral-800 font-semibold text-[14px] py-3.5 px-2 rounded-2xl flex items-center justify-center transition-colors hover:bg-neutral-100 focus:outline-none" data-purpose="payment-option-card" type="button">
-            Card
-          </button>
-<!-- Net Banking Option -->
-<button class="bg-btn-inactive text-neutral-800 font-semibold text-[14px] py-3.5 px-2 rounded-2xl flex items-center justify-center text-center transition-colors hover:bg-neutral-100 focus:outline-none" data-purpose="payment-option-netbanking" type="button">
-            Net banking
-          </button>
-</div>
-</div>
-<!-- Informational Disclaimer -->
-<p class="text-[13px] text-neutral-600 mb-16 font-normal" data-purpose="simulation-disclaimer">
-        Payment is simulated. No amount is charged.
-      </p>
-<!-- Primary Confirmation Action Button -->
-<div class="w-full" data-purpose="primary-action-wrapper">
-<button class="w-full bg-forest-primary hover:bg-[#133d2f] text-white font-semibold text-[16px] py-3.5 rounded-2xl transition duration-150 ease-in-out active:scale-[0.99] flex items-center justify-center" id="btn-continue-securely" type="button">
-          Continue securely
-        </button>
-</div>
-</section>
-<!-- END: BottomSheetModal -->
-</div>
-<!-- END: MobileDeviceFrame -->
-</body></html>
+<body>
+  <main class="screen" aria-label="Confirm membership">
+    <div class="backdrop"></div>
+    <div class="background">
+      <button class="back" type="button" aria-label="Go back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 19l-7-7 7-7"/></svg></button>
+      <h1>Confirm membership</h1><p>Review your plan before payment.</p>
+    </div>
+    <section class="sheet" aria-labelledby="sheet-title">
+      <div class="handle"></div>
+      <h2 id="sheet-title">Choose how to pay</h2>
+      <p class="subtitle">Select a payment method to continue.</p>
+      <div class="summary"><div><strong>Annual membership</strong><span>Price to be confirmed</span></div><span class="status-badge">Selected</span></div>
+      <p class="label">Payment method</p>
+      <div class="methods" role="radiogroup" aria-label="Payment method">
+        <button class="method selected" type="button" role="radio" aria-checked="true">UPI</button>
+        <button class="method" type="button" role="radio" aria-checked="false">Card</button>
+        <button class="method" type="button" role="radio" aria-checked="false">Net banking</button>
+      </div>
+      <p class="disclaimer">Payment is simulated. No amount is charged.</p>
+      <button class="primary" type="button">Continue securely</button>
+    </section>
+  </main>
+  <script>
+    document.querySelectorAll(".method").forEach((method)=>method.addEventListener("click",()=>{
+      document.querySelectorAll(".method").forEach((item)=>{item.classList.remove("selected");item.setAttribute("aria-checked","false")});
+      method.classList.add("selected");method.setAttribute("aria-checked","true");
+    }));
+  </script>
+</body>
+</html>
