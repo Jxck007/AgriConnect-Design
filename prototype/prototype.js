@@ -33,6 +33,8 @@ flows.forEach(function(f){f.steps.forEach(function(id){if(!seen.has(id)){seen.ad
 screens.forEach(function(x){if(!seen.has(x.id)){seen.add(x.id);allOrder.push(x.id)}});
 const all={id:'all',name:'All '+screens.length+' screens · ordered by journey',steps:allOrder},journeys=flows.concat(all),$=function(id){return document.getElementById(id)},frame=$('screen');
 const st={flow:'onboarding',id:flows[0].steps[0],mode:'buyer',free:false,paid:false};
+const answers={};
+function feedback(doc,message){let el=doc.getElementById('prototype-feedback');if(!el){el=doc.createElement('div');el.id='prototype-feedback';el.setAttribute('role','status');Object.assign(el.style,{position:'fixed',bottom:'16px',left:'16px',right:'16px',zIndex:'99999',padding:'12px',borderRadius:'10px',background:'#173d2d',color:'white',font:'14px system-ui',boxShadow:'0 2px 12px #0003'});doc.body.append(el)}el.textContent=message;clearTimeout(el._timer);el._timer=setTimeout(function(){el.remove()},4000)}
 function flow(){return journeys.find(function(x){return x.id===st.flow})||flows[0]}
 function screen(){return byId.get(st.id)||screens[0]}
 function makePicker(){
@@ -77,42 +79,45 @@ function next(){const f=flow(),i=f.steps.indexOf(st.id);if(i<0||i>=f.steps.lengt
 function action(label,path){
  const t=(path+' '+label).toLowerCase().replace(/\s+/g,' ').trim(),id=st.id,has=function(re){return re.test(t)};
  if(id===s.welcome){if(has(/get started|create account/))return s.language;if(has(/sign in|log in/))return s.signin}
- if(id===s.signin){if(has(/continue with mobile/))return s.mobile;if(has(/create account/))return s.language}
+ if(id===s.signin){if(has(/continue with mobile/)){st.returning=true;return s.mobile}if(has(/create account/)){st.returning=false;return s.language}}
  if(id===s.language&&has(/continue/))return s.pref;
  if(id===s.pref&&has(/sell produce|grower/)){st.mode='grower';return null}
  if(id===s.pref&&has(/buy produce|buyer/)){st.mode='buyer';return null}
  if(id===s.pref&&has(/continue/))return s.intro;
  if(id===s.intro){if(has(/continue to verification/))return s.mobile;if(has(/browse produce/))return s.buyer}
  if(id===s.mobile&&has(/send code|try again/))return s.otp;
- if(id===s.otp&&has(/verify code/))return s.business;
+ if(id===s.otp&&has(/verify code/))return st.returning?s.ready:s.business;
  if(id===s.invalid){if(has(/try again/))return s.otp;if(has(/change mobile/))return s.mobile}
  if(id===s.unavailable){if(has(/try again|change mobile/))return s.mobile}
  if(id===s.business&&has(/continue/))return s.pan;
  if(id===s.pan&&has(/continue/))return s.review;
  if(id===s.review&&has(/submit for verification/))return s.pending;
+ if(id===s.verifyDetails&&has(/add pan|add aadhaar/))return s.pan;
  if(id===s.pending&&has(/check status/))return s.ready;
  if(id===s.rejected){if(has(/review details/))return s.verifyDetails;if(has(/contact support/))return s.help}
  if(id===s.correction){if(has(/replace document/))return s.pan;if(has(/back to status/))return s.pending}
  if(id===s.ready&&has(/open marketplace/))return st.mode==='grower'?s.grower:s.buyer;
- if(id===s.role||id===s.ready){
+ if(id===s.role&&has(/continue as/))return st.mode==='grower'?s.grower:s.buyer;
+ if(id===s.ready){
   if(has(/grower|seller/)){st.mode='grower';return s.grower}
   if(has(/buyer/)){st.mode='buyer';return s.buyer}
  }
  if(id===s.buyer){
+  if(has(/filter|search/))return s.filter;
   if(has(/explore all produce|market|see all|view produce/))return s.market;
   if(has(/inventory/)){st.mode='grower';return s.grower}
   if(has(/deals/))return s.activeDeals;
  }
  if(id===s.market&&has(/filter|sort/))return s.filter;
  if(id===s.filter&&has(/apply|show results|view produce/))return s.market;
- if((id===s.market||id===s.filter)&&has(/tomato|mango|lot|view produce/))return s.lot;
+ if(id===s.market&&has(/tomato|mango|lot|view produce/))return s.lot;
  if(id===s.lot){if(has(/seller information|seller profile/))return s.sellerInfo;if(has(/submit offer|place bid|make an offer/))return s.placeBid}
  if(id===s.sellerInfo&&has(/back to lot|lot/))return s.lot;
  if(id===s.placeBid&&has(/review|submit offer|continue/))return s.bidReview;
  if(id===s.bidReview&&has(/submit bid/))return s.activeBids;
  if(id===s.activeBids){
   if(has(/adjust bid|edit/))return s.editBid;
-  if(has(/review & respond|view status|details/))return s.bidDetail;
+  if(has(/review\s*(?:&|and)\s*respond|view status|details/))return s.bidDetail;
   if(has(/competing bids|rank/))return s.competing;
  }
  if(id===s.competing&&has(/raise bid/))return s.placeBid;
@@ -122,7 +127,7 @@ function action(label,path){
   if(has(/withdraw/))return s.withdraw;
   if(has(/decline/))return s.confirm;
  }
- if(id===s.editBid&&has(/save changes|save|review/))return s.activeBids;
+ if(id===s.editBid&&has(/save changes|save|review|update bid/))return s.activeBids;
  if(id===s.withdraw){if(has(/confirm withdrawal/))return s.confirm;if(has(/keep bid active/))return s.bidDetail}
  if(id===s.confirm&&has(/confirm decline|confirm withdraw|withdraw entire/))return s.activeBids;
  if(id===s.grower){
@@ -148,7 +153,7 @@ function action(label,path){
   if(has(/decline/))return s.confirm;
  }
  if(id===s.counter&&has(/review counter/))return s.counterReview;
- if(id===s.counterReview&&has(/review counter quote|send counter/))return s.bidDetail;
+ if(id===s.counterReview&&has(/confirm.*send quote/))return s.bidDetail;
  if(id===s.offer&&has(/confirm deal/))return s.deal;
  if(id===s.deal){
   if(has(/unlocked contacts|contact details/))return st.mode==='grower'?s.sellerContact:s.dealContacts;
@@ -167,6 +172,7 @@ function action(label,path){
  if(id===s.success&&has(/continue to contact/))return s.unlocked;
  if(id===s.expired&&has(/renew membership/))return s.plans;
  if(id===s.account){
+  if(has(/sign out/))return s.signout;
   if(has(/switch to grower|switch role/)){st.mode='buyer';return s.role}
   if(has(/switch to buyer/)){st.mode='grower';return s.role}
   if(has(/farm & mandi profile|edit/))return s.profile;
@@ -175,6 +181,7 @@ function action(label,path){
   if(has(/notification/))return s.notifications;
   if(has(/deals|history/))return s.activeDeals;
  }
+ if(id===s.profile&&has(/save changes/))return s.account;
  if((id===s.prefs||id===s.appPrefs)&&has(/language/))return s.languagePrefs;
  if((id===s.prefs||id===s.appPrefs)&&has(/notification/))return s.noticePrefs;
  if(id===s.help&&has(/contact support/))return s.support;
@@ -199,9 +206,24 @@ function action(label,path){
 }
 function attach(){
  try{const doc=frame.contentDocument;if(!doc||doc.documentElement.dataset.wired)return;doc.documentElement.dataset.wired='1';
+  const saved=answers[st.id]||{};
+  if(st.id===s.confirmPlan||st.id===s.success){doc.querySelectorAll('h3,p,span').forEach(function(el){if(el.children.length===0&&/^(Annual|Monthly) membership/i.test(el.textContent.trim()))el.textContent=el.textContent.replace(/^(Annual|Monthly)/i,st.plan||'Monthly')})}
+  if(st.id===s.review){const spans=Array.from(doc.querySelectorAll('span'));const replaceAfter=function(label,value){const heading=spans.find(function(el){return el.textContent.trim()===label});if(heading&&heading.nextElementSibling)heading.nextElementSibling.textContent=value};const mobile=answers[s.mobile]?.['mobile-number'];if(mobile)replaceAfter('Mobile number','+91 ••••• •'+mobile.replace(/\D/g,'').slice(-4));const b=answers[s.business]||{};if(b['trading-name']||b['business-address'])replaceAfter('Business details',[b['trading-name']||'Konkan Orchard Trading',b['business-address']||'12 Market Lane, Ratnagiri',b['trading-area']||''].filter(Boolean).join(' · '));const pan=answers[s.pan]?.['pan-input'];if(pan||st.aadhaarName)replaceAfter('Identity documents',(pan?pan.slice(0,5)+'••••'+pan.slice(-1):'ABCDE••••A')+' · '+(st.aadhaarName||'No Aadhaar attached'))}
+  doc.querySelectorAll('input:not([type=file]),textarea,select').forEach(function(input,index){const key=input.id||input.name||String(index);if(Object.prototype.hasOwnProperty.call(saved,key)){if(input.type==='radio'||input.type==='checkbox')input.checked=saved[key]===input.value;else input.value=saved[key]}});
+  doc.addEventListener('change',function(e){const input=e.target;if(!input.matches('input,textarea,select'))return;const fields=Array.from(doc.querySelectorAll('input:not([type=file]),textarea,select'));const key=input.id||input.name||String(fields.indexOf(input));answers[st.id]??={};if(input.type!=='file')answers[st.id][key]=(input.type==='radio'||input.type==='checkbox')?(input.checked?input.value:null):input.value;if(st.id===s.pan&&input.id==='aadhaar-upload')st.aadhaarName=input.files?.[0]?.name||'';if(st.id===s.pref&&input.name==='trade_role')st.mode=input.value==='grower'?'grower':'buyer';});
   doc.addEventListener('click',function(e){const c=e.target.closest('button,a,[role="button"],[role="radio"],input[type="radio"],input[type="submit"]');if(!c)return;const label=c.getAttribute('aria-label')||c.title||c.innerText||c.value||'',path=c.closest('[data-path]')?.getAttribute('data-path')||'',target=action(label,path);
-   if(target){e.preventDefault();go(target,st.id===s.role?(st.mode==='grower'?'grower':'buyer'):st.flow)}
-   else if(/continue|next|submit|verify|save|review/i.test(label)){e.preventDefault();next()}
+   if(/^(go )?back$|^cancel$/i.test(label.trim())){e.preventDefault();const f=flow(),i=f.steps.indexOf(st.id);if(i>0)go(f.steps[i-1],f.id);else if(history.length>1)history.back();return}
+   if(st.id===s.otp&&/resend code/i.test(label)){e.preventDefault();feedback(doc,'Demo code: 123456. No message was sent.');return}
+   if(st.id===s.otp&&/verify code/i.test(label)){const input=doc.getElementById('verification-code');if(!input||input.value.replace(/\D/g,'')!=='123456'){e.preventDefault();feedback(doc,'Enter the demo code 123456 to continue.');input?.focus();return}}
+   if(st.id===s.mobile&&/send code/i.test(label)){const input=doc.getElementById('mobile-number');if(!input||input.value.replace(/\D/g,'').length!==10){e.preventDefault();feedback(doc,'Enter a 10-digit mobile number.');input?.focus();return}}
+   if(st.id===s.pan&&/^continue$/i.test(label.trim())){const input=doc.getElementById('pan-input');if(!input||!(/^[A-Z]{5}[0-9]{4}[A-Z]$/).test(input.value.toUpperCase())){e.preventDefault();feedback(doc,'Enter a valid demo PAN in the format ABCDE0000A.');input?.focus();return}}
+   if(st.id===s.review&&/^edit$/i.test(label.trim())){e.preventDefault();const buttons=Array.from(doc.querySelectorAll('button')).filter(function(b){return b.textContent.trim()==='Edit'});st.returnReview=true;go([s.mobile,s.business,s.pan][buttons.indexOf(c)]||s.pan,st.flow);return}
+   if(st.id===s.role&&c.matches('[role="radio"]')){e.preventDefault();st.mode=c.id==='role-grower'?'grower':'buyer';doc.querySelectorAll('[role="radio"]').forEach(function(card){const active=card===c;card.setAttribute('aria-checked',String(active));card.style.borderColor=active?'#18543c':'#9ca3af';card.style.background=active?'#e2ede6':'white'});const button=Array.from(doc.querySelectorAll('button')).find(function(b){return /continue as/i.test(b.textContent)});if(button)button.textContent='Continue as '+(st.mode==='grower'?'Grower':'Buyer');return}
+   if(st.id===s.confirmPlan&&c.matches('[data-purpose^="payment-option-"]')){e.preventDefault();doc.querySelectorAll('[data-purpose^="payment-option-"]').forEach(function(button){const active=button===c;button.style.background=active?'#18543c':'#e5ebe6';button.style.color=active?'white':'#17251e';button.setAttribute('aria-pressed',String(active))});return}
+   if(st.id===s.business&&/^continue$/i.test(label.trim())){const fields=['trading-name','business-address','pin-code'].map(function(id){return doc.getElementById(id)});const bad=fields.find(function(input){return !input||!input.value.trim()})||(!/^\d{6}$/.test(fields[2].value.trim())?fields[2]:null);if(bad){e.preventDefault();feedback(doc,'Enter your trading name, address and a 6-digit PIN code.');bad.focus();return}}
+   if(st.id===s.plans&&c.matches('[data-purpose^="plan-card-"]')){e.preventDefault();doc.querySelectorAll('[data-purpose^="plan-card-"][role="button"]').forEach(function(card){card.setAttribute('aria-pressed',String(card===c));card.style.borderColor=card===c?'#184d3b':'#e4e8e5';card.style.borderWidth=card===c?'2px':'1px'});st.plan=c.dataset.purpose.includes('annual')?'Annual':'Monthly';return}
+   if(target){e.preventDefault();if(st.returnReview&&((st.id===s.business&&target===s.pan)||(st.id===s.pan&&target===s.review))){st.returnReview=false;go(s.review,st.flow)}else go(target,st.id===s.role?(st.mode==='grower'?'grower':'buyer'):st.flow)}
+   else if(c.type==='submit'){e.preventDefault();next()}
   },true);
   doc.addEventListener('submit',function(e){e.preventDefault();next()},true)
  }catch(e){}
