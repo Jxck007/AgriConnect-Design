@@ -1,4 +1,4 @@
-import { cpSync, copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 
@@ -15,8 +15,18 @@ const output = join(root, 'dist');
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 cpSync(join(root, 'public'), output, { recursive: true });
-copyFileSync(join(root, 'public', 'index.html'), join(output, 'gallery.html'));
 const manifest = JSON.parse(readFileSync(join(root, 'prototype', 'manifest.json'), 'utf8'));
+const gallerySource = readFileSync(join(root, 'public', 'index.html'), 'utf8');
+const galleryStart = gallerySource.indexOf('const screens=');
+const galleryEnd = gallerySource.indexOf(',search=', galleryStart);
+if (galleryStart < 0 || galleryEnd < 0) throw new Error('Could not find the screen list in the generated gallery.');
+const galleryScreens = JSON.parse(gallerySource.slice(galleryStart + 'const screens='.length, galleryEnd));
+const includedScreenIds = new Set(manifest.screens.map((screen) => screen.id));
+const visibleGalleryScreens = galleryScreens.filter((screen) => includedScreenIds.has(screen.id));
+const gallery = gallerySource.slice(0, galleryStart)
+  + 'const screens=' + JSON.stringify(visibleGalleryScreens)
+  + gallerySource.slice(galleryEnd);
+writeFileSync(join(output, 'gallery.html'), gallery);
 const screens = manifest.screens.map((screen) => ({
   ...screen,
   html: readFileSync(join(root, 'prototype', 'screens', screen.filename), 'utf8')

@@ -1,7 +1,7 @@
 {
   "source": "Google Stitch",
   "projectId": "5120463157422704762",
-  "count": 79,
+  "count": 78,
   "screens": [
     {
       "title": "Edit Bid",
@@ -485,13 +485,6 @@
       "filename": "incoming-bids-a42199e7.html",
       "width": 780,
       "height": 1952
-    },
-    {
-      "title": "12 - Bank Details - AgriConnect",
-      "id": "30eedb168ea84283913badec963624c5",
-      "filename": "12-bank-details-agriconnect-30eedb16.html",
-      "width": 780,
-      "height": 1768
     },
     {
       "title": "Withdraw Bid",
