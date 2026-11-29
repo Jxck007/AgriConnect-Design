@@ -70,7 +70,7 @@ function draw(){
  $('journey').textContent=f.name;$('title').textContent=x.title.replace(/ - AgriConnect$/,'');
  $('count').textContent=(i+1)+' / '+f.steps.length;$('bar').style.width=((i+1)/f.steps.length*100)+'%';
  $('back').disabled=navigationStack.length===0;$('next').textContent=i===f.steps.length-1?'Restart ↻':'Continue →';
- if(frame.dataset.id!==x.id){frame.dataset.id=x.id;frame.title=x.title;frame.srcdoc=x.html}
+ if(frame.dataset.id!==x.id){frame.dataset.id=x.id;frame.title=x.title;frame.style.visibility='hidden';frame.srcdoc=x.html}
  document.querySelectorAll('.item').forEach(function(b){if(b.dataset.screen===st.id)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
  document.querySelectorAll('.group').forEach(function(d){d.open=d.dataset.flow===st.flow})
 }
@@ -228,6 +228,7 @@ function action(label,path){
 }
 function attach(){
  try{const doc=frame.contentDocument;if(!doc||doc.documentElement.dataset.wired)return;doc.documentElement.dataset.wired='1';if(typeof enhance==='function'&&enhance(doc))return;document.body.classList.remove('interactive-view');
+  const polish=doc.createElement('style');polish.textContent=`button,[role=button],input,select,textarea{touch-action:manipulation}button,[role=button]{transition:background-color 120ms ease,color 120ms ease,box-shadow 120ms ease}button:active,[role=button]:active{filter:brightness(.92)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role=button]:focus-visible{outline:3px solid #24558a;outline-offset:2px}button{min-height:48px}main{animation:agri-enter 260ms cubic-bezier(.2,0,0,1) both}@keyframes agri-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){main{animation:none}button,[role=button]{transition:none}}`;doc.head.append(polish);
   renderTrade(doc);
   if(st.id===s.pref){const updateRole=()=>{doc.querySelectorAll('input[name="trade_role"]').forEach(input=>{const label=input.closest('label'),mark=label?.lastElementChild;if(!label||!mark)return;label.style.border=input.checked?'2px solid #16573c':'1px solid #d6d3d1';label.style.background=input.checked?'#e7f2eb':'white';mark.style.cssText='width:24px;height:24px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;'+(input.checked?'background:#16573c;color:white':'background:white;border:1px solid #a8a29e');mark.innerHTML=input.checked?'✓':''})};doc.addEventListener('change',updateRole);updateRole()}
   if(st.id===s.ready){doc.querySelectorAll('p').forEach(el=>{if(el.textContent.includes('Trading preference ·'))el.textContent='Trading preference · '+(answers[s.pref]?.trade_role==='both'?'Buy and sell':st.mode==='grower'?'Sell produce':'Buy produce')})}
@@ -242,6 +243,7 @@ function attach(){
   if(st.id===s.pref)doc.querySelector('input[name=trade_role]:checked')?.dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}));
   if(st.id===s.placeBid&&st.showOwnBid){const qty=doc.getElementById('quantity-input'),rate=doc.getElementById('price-input');if(qty&&rate){qty.value=trade.quantity;rate.value=trade.rate;qty.dispatchEvent(new doc.defaultView.Event('input',{bubbles:true}));rate.dispatchEvent(new doc.defaultView.Event('input',{bubbles:true}))}}
   if(st.id===s.withdraw&&st.showOwnBid){const main=doc.querySelector('main');if(main)main.innerHTML='<div style="padding:24px 20px;font-family:system-ui"><h2 style="font-size:22px;font-weight:700">Withdraw bid?</h2><p>Fresh Nashik Tomatoes · '+fmt(trade.quantity)+' kg at ₹'+fmt(trade.rate)+' / kg</p><p>This removes your demo bid from the negotiation.</p><div style="display:grid;gap:10px;margin-top:24px"><button type="button" style="min-height:48px;border:0;border-radius:12px;background:#a52a31;color:white;font-weight:700">Confirm withdrawal</button><button type="button" style="min-height:48px;border:1px solid #005b3f;border-radius:12px;background:white;color:#005b3f;font-weight:700">Keep bid active</button></div></div>'}
+  doc.addEventListener('input',function(e){const input=e.target;if(!input.matches('input:not([type=file]),textarea,select'))return;const fields=Array.from(doc.querySelectorAll('input:not([type=file]),textarea,select'));const key=input.id||input.name||String(fields.indexOf(input));answers[st.id]??={};if(input.type!=='radio'&&input.type!=='checkbox')answers[st.id][key]=input.value});
   doc.addEventListener('change',function(e){const input=e.target;if(!input.matches('input,textarea,select'))return;const fields=Array.from(doc.querySelectorAll('input:not([type=file]),textarea,select'));const key=input.id||input.name||String(fields.indexOf(input));answers[st.id]??={};if(input.type!=='file')answers[st.id][key]=(input.type==='radio'||input.type==='checkbox')?(input.checked?input.value:null):input.value;if(st.id===s.pan&&input.type==='file'){const file=input.files?.[0];if(file&&(file.size>10*1024*1024||!(/\.(pdf|jpe?g|png)$/i).test(file.name))){input.value='';const status=doc.getElementById(input.id+'-status');if(status)status.textContent='No file selected';feedback(doc,'Choose a PDF, JPG or PNG file under 10 MB.');return}if(input.id==='aadhaar-upload')st.aadhaarName=file?.name||'';if(input.id==='pan-upload')st.panName=file?.name||''}if(st.id===s.pref&&input.name==='trade_role')st.mode=input.value==='grower'?'grower':'buyer';});
   doc.addEventListener('click',function(e){const c=e.target.closest('button,a,[role="button"],[role="radio"],input[type="radio"],input[type="submit"]');if(!c)return;const label=c.getAttribute('aria-label')||c.title||c.innerText||c.value||'',path=c.closest('[data-path]')?.getAttribute('data-path')||'',target=action(label,path);
    if(/^(go )?back$|^cancel$/i.test(label.trim())){e.preventDefault();e.stopImmediatePropagation();back();return}
@@ -268,7 +270,7 @@ function attach(){
   doc.addEventListener('submit',function(e){e.preventDefault();next()},true)
  }catch(e){}
 }
-frame.addEventListener('load',attach);
+frame.addEventListener('load',function(){attach();frame.style.visibility='visible'});
  $('open').addEventListener('click',function(){$('picker').showModal()});$('done').addEventListener('click',function(){$('picker').close()});
  $('back').addEventListener('click',back);
  $('next').addEventListener('click',next);
