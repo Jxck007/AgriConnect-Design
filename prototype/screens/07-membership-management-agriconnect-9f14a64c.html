@@ -19,12 +19,12 @@
             sans: ['Manrope', 'sans-serif'],
           },
           colors: {
-            'app-bg': '#f9faf6',
-            'app-forest': '#174f38',
-            'app-forest-hover': '#113c2b',
-            'app-text-main': '#1b2220',
-            'app-text-muted': '#58625e',
-            'app-text-subtle': '#636c67',
+            'app-bg': '#edfdf3',
+            'app-forest': '#087653',
+            'app-forest-hover': '#065c40',
+            'app-text-main': '#1b1c18',
+            'app-text-muted': '#526058',
+            'app-text-subtle': '#526058',
           }
         }
       }
@@ -33,7 +33,7 @@
 <!-- Base Document Styles -->
 <style data-purpose="base-styles">
     body {
-      background-color: #f0f2ee;
+      background-color: #edfdf3;
       margin: 0;
       padding: 0;
       font-family: 'Manrope', sans-serif;
@@ -43,12 +43,12 @@
 </head>
 <body class="flex items-center justify-center min-h-screen">
 <!-- Mobile iOS Frame Container (390px x 844px) -->
-<main class="w-[390px] h-[100dvh] bg-[#f9faf6] flex flex-col justify-between px-6 pt-12 pb-8 relative overflow-hidden shadow-2xl">
+<main class="w-[390px] h-[100dvh] bg-[#edfdf3] flex flex-col justify-between px-5 pt-12 pb-8 relative overflow-hidden shadow-2xl">
 <!-- BEGIN: TopNavigationAndContent -->
 <div class="flex flex-col w-full" data-purpose="top-content-wrapper">
 <!-- BEGIN: NavigationBar -->
 <nav class="pt-2 pb-6" data-purpose="screen-navigation">
-<button aria-label="Go back" class="text-[#1e4839] hover:opacity-75 transition-opacity p-1 -ml-1 inline-flex items-center justify-center cursor-pointer" type="button">
+<button aria-label="Go back" class="w-10 h-10 border border-[#d8e8df] rounded-full bg-white text-[#087653] hover:bg-[#e7f7ed] transition-colors -ml-1 inline-flex items-center justify-center cursor-pointer" type="button">
 <!-- Back Chevron Icon -->
 <svg class="w-4 h-4 stroke-[2.25]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
 <polyline points="15 18 9 12 15 6"></polyline>
@@ -58,24 +58,24 @@
 <!-- END: NavigationBar -->
 <!-- BEGIN: HeaderSection -->
 <header class="mt-2 mb-6" data-purpose="page-header">
-<h1 class="text-[27px] font-bold text-[#1b2220] tracking-tight leading-tight">
+<h1 class="text-[24px] font-bold text-[#1b1c18] tracking-tight leading-tight">
           Membership active
         </h1>
-<p class="text-[14.5px] font-medium text-[#5c6861] mt-2.5 leading-relaxed">
+<p class="text-[14.5px] font-medium text-[#526058] mt-2.5 leading-relaxed">
           Your selected membership is ready to use.
         </p>
 </header>
 <!-- END: HeaderSection -->
 <!-- BEGIN: MembershipInfoCard -->
 <section data-purpose="membership-summary-card">
-<div class="bg-white rounded-[18px] p-5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] border border-neutral-100/80">
-<h2 class="text-[17px] font-semibold text-[#1c2420] tracking-tight mb-4">
+<div class="bg-white rounded-2xl p-5 border border-[#d8e8df]">
+<h2 class="text-[17px] font-semibold text-[#1b1c18] tracking-tight mb-4">
             Current membership
           </h2>
 <dl class="space-y-3 text-[13.5px]">
-<div class="flex items-center justify-between gap-4 border-t border-[#edf1ed] pt-3"><dt class="text-[#68756f]">Plan</dt><dd class="font-semibold text-[#1c2420]">Annual membership</dd></div>
-<div class="flex items-center justify-between gap-4 border-t border-[#edf1ed] pt-3"><dt class="text-[#68756f]">Status</dt><dd class="font-semibold text-[#174f38]">Active</dd></div>
-<div class="flex items-center justify-between gap-4 border-t border-[#edf1ed] pt-3"><dt class="text-[#68756f]">Renewal</dt><dd class="font-semibold text-right text-[#1c2420]">Shown in account</dd></div>
+<div class="flex items-center justify-between gap-4 border-t border-[#d8e8df] pt-3"><dt class="text-[#526058]">Plan</dt><dd class="font-semibold text-[#1b1c18]">Annual membership</dd></div>
+<div class="flex items-center justify-between gap-4 border-t border-[#d8e8df] pt-3"><dt class="text-[#526058]">Status</dt><dd class="font-semibold text-[#087653]">Active</dd></div>
+<div class="flex items-center justify-between gap-4 border-t border-[#d8e8df] pt-3"><dt class="text-[#526058]">Renewal</dt><dd class="font-semibold text-right text-[#1b1c18]">Shown in account</dd></div>
 </dl>
 </div>
 </section>
@@ -85,11 +85,11 @@
 <!-- BEGIN: FooterActionSection -->
 <footer class="w-full flex flex-col" data-purpose="bottom-actions">
 <!-- Account renewal information line -->
-<p class="text-[13px] font-medium text-[#55625c] mb-6">
+<p class="text-[13px] font-medium text-[#526058] mb-6">
         Next renewal date · shown from your account
       </p>
 <!-- Primary Action Button -->
-<button class="w-full bg-[#1b4d3a] hover:bg-[#153f2f] active:scale-[0.99] text-white text-[15px] font-medium py-3.5 px-4 rounded-xl shadow-sm text-left pl-5 transition-all cursor-pointer" data-purpose="view-activity-button" type="button">
+<button class="w-full h-[52px] bg-[#087653] hover:bg-[#065c40] active:scale-[0.99] text-white text-[15px] font-semibold px-4 rounded-xl text-center transition-all cursor-pointer" data-purpose="view-activity-button" type="button">
         View membership activity
       </button>
 </footer>

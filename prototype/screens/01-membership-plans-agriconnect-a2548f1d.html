@@ -19,12 +19,12 @@
           },
           colors: {
             brand: {
-              primary: '#184d3b',
-              accent: '#1e5d48',
-              surface: '#fbfbf8',
-              banner: '#e5eee7',
-              subtle: '#626d67',
-              border: '#e4e8e5',
+              primary: '#087653',
+              accent: '#065c40',
+              surface: '#edfdf3',
+              banner: '#e7f7ed',
+              subtle: '#526058',
+              border: '#d8e8df',
             }
           }
         }
@@ -35,7 +35,7 @@
 <style data-purpose="base-layout">
     body {
       font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f4f5f1;
+      background-color: #edfdf3;
       -webkit-font-smoothing: antialiased;
     }
   </style>
@@ -54,12 +54,12 @@
 <body class="flex items-center justify-center min-h-screen p-0 sm:p-4">
 <!-- BEGIN: MobileDeviceContainer -->
 <!-- Constrained precisely to 390x844 dimensions matching iOS viewport specifications -->
-<div class="relative w-[390px] h-[844px] bg-[#fbfcf8] flex flex-col justify-between overflow-hidden shadow-2xl sm:rounded-[44px] border border-gray-100">
+<div class="relative w-[390px] h-[844px] bg-[#edfdf3] flex flex-col justify-between overflow-hidden shadow-2xl sm:rounded-[32px] border border-[#d8e8df]">
 <!-- Top Content Area -->
 <div class="px-6 pt-12 flex-1 flex flex-col overflow-y-auto no-scrollbar">
 <!-- BEGIN: NavigationHeader -->
 <nav class="mb-8" data-purpose="screen-navigation">
-<button aria-label="Go back" class="p-1 -ml-1 text-[#1c4d3b] hover:opacity-75 transition-opacity" type="button">
+<button aria-label="Go back" class="w-10 h-10 -ml-1 border border-[#d8e8df] rounded-full bg-white text-[#087653] flex items-center justify-center hover:bg-[#e7f7ed] transition-colors" type="button">
 <!-- Back arrow chevron -->
 <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
 <path d="M15.75 19.5L8.25 12l7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -69,8 +69,8 @@
 <!-- END: NavigationHeader -->
 <!-- BEGIN: TitleSection -->
 <section class="mb-7" data-purpose="heading-section">
-<h1 class="text-[28px] font-bold text-gray-900 tracking-tight leading-tight mb-2">Membership</h1>
-<p class="text-[15px] font-normal leading-relaxed text-[#5f6c65]">
+<h1 class="text-[24px] font-bold text-[#1b1c18] tracking-tight leading-tight mb-2">Membership</h1>
+<p class="text-[15px] font-medium leading-relaxed text-[#526058]">
           Choose a membership for your Buyer and Grower account.
         </p>
 </section>
@@ -78,26 +78,26 @@
 <!-- BEGIN: MembershipPlansSelection -->
 <div class="flex flex-col gap-3" data-purpose="plan-selection-group">
 <!-- Option 1: Monthly Membership (Selected state) -->
-<article aria-pressed="true" class="relative bg-white border-2 border-[#184d3b] rounded-2xl p-[18px] flex items-center justify-between cursor-pointer transition-all shadow-sm" data-purpose="plan-card-monthly" role="button" tabindex="0">
+<article aria-pressed="true" class="relative bg-[#e7f7ed] border-2 border-[#087653] rounded-2xl p-4 flex items-center justify-between cursor-pointer transition-all" data-purpose="plan-card-monthly" role="button" tabindex="0">
 <div>
-<h2 class="text-[16px] font-bold text-gray-900 leading-snug mb-0.5">Monthly membership</h2>
-<p class="text-[14px] text-[#6b7770]">Price to be confirmed</p>
+<h2 class="text-[16px] font-bold text-[#1b1c18] leading-snug mb-0.5">Monthly membership</h2>
+<p class="text-[14px] text-[#526058]">Price to be confirmed</p>
 </div>
 <!-- Chevron Indicator -->
-<div class="text-[#3b4b43] pl-2">
+<div class="text-[#087653] pl-2">
 <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
 <path d="M8.25 4.5l7.5 7.5-7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg>
 </div>
 </article>
 <!-- Option 2: Annual Membership -->
-<article aria-pressed="false" class="relative bg-white border border-[#e4e8e5] rounded-2xl p-[18px] flex items-center justify-between cursor-pointer hover:border-gray-300 transition-all" data-purpose="plan-card-annual" role="button" tabindex="0">
+<article aria-pressed="false" class="relative bg-white border border-[#d8e8df] rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-[#087653] transition-all" data-purpose="plan-card-annual" role="button" tabindex="0">
 <div>
-<h2 class="text-[16px] font-bold text-gray-900 leading-snug mb-0.5">Annual membership</h2>
-<p class="text-[14px] text-[#6b7770]">Price to be confirmed</p>
+<h2 class="text-[16px] font-bold text-[#1b1c18] leading-snug mb-0.5">Annual membership</h2>
+<p class="text-[14px] text-[#526058]">Price to be confirmed</p>
 </div>
 <!-- Chevron Indicator -->
-<div class="text-[#3b4b43] pl-2">
+<div class="text-[#087653] pl-2">
 <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
 <path d="M8.25 4.5l7.5 7.5-7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg>
@@ -107,12 +107,12 @@
 <!-- END: MembershipPlansSelection -->
 <!-- Microcopy Note -->
 <div class="mt-3.5 mb-3 px-0.5" data-purpose="simulation-disclaimer">
-<p class="text-[13px] text-[#55635c] leading-normal font-medium">
+<p class="text-[13px] text-[#526058] leading-normal font-medium">
           Payment is simulated · no amount is charged.
         </p>
 </div>
 <!-- BEGIN: MascotIllustrationSection -->
-<section class="w-full h-36 bg-[#e5ece5] rounded-2xl flex items-center justify-center overflow-hidden mb-5" data-purpose="mascot-display-banner">
+<section class="w-full h-36 bg-[#e7f7ed] rounded-2xl border border-[#d8e8df] flex items-center justify-center overflow-hidden mb-5" data-purpose="mascot-display-banner">
 <!-- Scalable SVG Illustration of Sprout Mascot holding VIP Membership card -->
 <div class="mascot-float relative w-28 h-28 flex items-center justify-center">
 <svg class="w-full h-full drop-shadow-sm" fill="none" viewbox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -164,7 +164,7 @@
 </div>
 <!-- BEGIN: BottomCTA -->
 <footer class="px-6 pb-9 pt-2" data-purpose="screen-footer-actions">
-<button class="w-full bg-[#184d3b] hover:bg-[#123e2f] active:scale-[0.99] text-white font-semibold text-[16px] py-[15px] px-6 rounded-2xl shadow-sm text-center transition-all duration-150 flex items-center justify-center" data-purpose="submit-review-btn" type="button">
+<button class="w-full h-[52px] bg-[#087653] hover:bg-[#065c40] active:scale-[0.99] text-white font-semibold text-[15px] px-6 rounded-xl text-center transition-all duration-150 flex items-center justify-center" data-purpose="submit-review-btn" type="button">
         Review membership
       </button>
 </footer>
@@ -183,14 +183,14 @@
         card.addEventListener('click', () => {
           // Reset styling on all cards
           cards.forEach(c => {
-            c.classList.remove('border-2', 'border-[#184d3b]', 'shadow-sm');
-            c.classList.add('border', 'border-[#e4e8e5]');
+            c.classList.remove('border-2', 'border-[#087653]', 'bg-[#e7f7ed]', 'shadow-sm');
+            c.classList.add('border', 'border-[#d8e8df]', 'bg-white');
             c.setAttribute('aria-pressed', 'false');
           });
 
           // Apply selected styling to chosen card
-          card.classList.remove('border', 'border-[#e4e8e5]');
-          card.classList.add('border-2', 'border-[#184d3b]', 'shadow-sm');
+          card.classList.remove('border', 'border-[#d8e8df]', 'bg-white');
+          card.classList.add('border-2', 'border-[#087653]', 'bg-[#e7f7ed]');
           card.setAttribute('aria-pressed', 'true');
         });
       });

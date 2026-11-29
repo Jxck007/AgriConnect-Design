@@ -9,12 +9,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --canvas: #fbfbf8;
-      --ink: #172019;
-      --muted: #667169;
-      --line: #dde5df;
-      --brand: #1b4d3e;
-      --brand-soft: #edf3ee;
+      --canvas: #edfdf3;
+      --ink: #1b1c18;
+      --muted: #526058;
+      --line: #d8e8df;
+      --brand: #087653;
+      --brand-soft: #e7f7ed;
       --amber: #a96d16;
       --amber-soft: #fff6df;
     }
@@ -23,7 +23,7 @@
     body {
       display: flex;
       justify-content: center;
-      background: #eef2ed;
+      background: #edfdf3;
       color: var(--ink);
       font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -41,19 +41,19 @@
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 32px 24px 16px;
+      padding: 32px 20px 16px;
       scrollbar-width: none;
     }
     .content::-webkit-scrollbar { display: none; }
     .back-button {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       margin: 0 0 18px -8px;
       display: grid;
       place-items: center;
-      border: 0;
-      border-radius: 10px;
-      background: transparent;
+      border: 1px solid #d8e8df;
+      border-radius: 9999px;
+      background: #fff;
       color: var(--brand);
       cursor: pointer;
     }
@@ -72,7 +72,7 @@
     }
     h1 {
       margin: 0;
-      font-size: 27px;
+      font-size: 24px;
       line-height: 1.12;
       letter-spacing: -0.04em;
     }
@@ -135,8 +135,8 @@
       justify-content: space-between;
       gap: 12px;
       padding: 13px 14px;
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
       background: #fff;
       color: var(--ink);
       text-align: left;
@@ -146,7 +146,7 @@
     .plan-card:active { transform: scale(0.992); }
     .plan-card.selected {
       border: 2px solid var(--brand);
-      background: #fcfdfb;
+      background: #e7f7ed;
       padding: 12.5px 13.5px;
     }
     .plan-copy { min-width: 0; }
@@ -182,7 +182,7 @@
     .shared-card .plan-detail { max-width: 275px; }
     .footer {
       flex: none;
-      padding: 10px 24px 24px;
+      padding: 10px 20px 24px;
       border-top: 1px solid rgba(221, 229, 223, 0.72);
       background: var(--canvas);
     }
