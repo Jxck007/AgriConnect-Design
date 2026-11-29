@@ -79,53 +79,54 @@
 </div>
 <!-- END: ProgressAndStep -->
 <!-- BEGIN: HeaderText -->
-<section class="mt-6" data-purpose="page-title-section">
+<section class="mt-4" data-purpose="page-title-section">
 <h1 class="text-[28px] leading-tight font-extrabold text-[#111827] tracking-tight">
           Identity verification
         </h1>
 <p class="mt-2 text-[15px] leading-relaxed text-gray-600 font-normal">
-          Enter your PAN and attach a clear Aadhaar image or PDF.
+          Enter your PAN number and upload your Aadhaar document.
         </p>
 </section>
 <!-- END: HeaderText -->
 <!-- BEGIN: FormFields -->
-<form class="mt-7 flex flex-col gap-6" data-purpose="verification-form" onsubmit="event.preventDefault();">
-<!-- PAN Input Group -->
-<div class="flex flex-col">
-<label class="text-xs font-extrabold uppercase tracking-wider text-[#111827] mb-2" for="pan-input">
-            PAN
-          </label>
-<input aria-label="PAN Number" class="w-full h-13 px-4 py-3 bg-white border border-gray-300 rounded-xl text-base text-gray-900 font-medium focus:ring-2 focus:ring-[#18533a] focus:border-[#18533a] outline-none" id="pan-input" name="pan" placeholder="ABCDE0000A" type="text" value="ABCDE0000A"/>
+<form class="mt-4 flex flex-col gap-4" data-purpose="verification-form" onsubmit="event.preventDefault();">
+<!-- PAN details: manual entry plus optional document -->
+<section class="flex flex-col gap-2.5" data-purpose="pan-section">
+<div>
+<h2 class="text-sm font-bold text-gray-900 tracking-tight">PAN details</h2>
+<p class="text-xs leading-relaxed text-gray-600 mt-0.5">Enter your PAN number manually or upload a copy.</p>
 </div>
-<!-- BEGIN: AadhaarUploadBox -->
-<div class="w-full border border-dashed border-gray-400 rounded-2xl py-7 px-5 flex flex-col items-center justify-center bg-transparent text-center" data-purpose="document-upload-container">
-<!-- Document Icon Container -->
-<div class="w-12 h-12 rounded-xl bg-[#e6f0eb] flex items-center justify-center text-[#18533a] mb-3">
-<svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<div class="flex flex-col">
+<label class="text-xs font-bold text-gray-800 mb-1.5" for="pan-input">PAN number</label>
+<input aria-label="PAN Number" autocomplete="off" autocapitalize="characters" class="w-full px-4 py-3 bg-white border border-gray-300 rounded-xl text-base text-gray-900 font-medium focus:ring-2 focus:ring-[#18533a] focus:border-[#18533a] outline-none" id="pan-input" maxlength="10" name="pan" placeholder="ABCDE0000A" type="text" value="ABCDE0000A"/>
+</div>
+<div class="w-full border border-dashed border-gray-300 rounded-xl py-3 px-4 flex flex-col items-center justify-center bg-white text-center" data-purpose="pan-upload-container">
+<h3 class="text-sm font-bold text-gray-900 leading-snug">Upload PAN card <span class="font-normal text-gray-500">(optional)</span></h3>
+<p class="text-xs text-gray-600 mt-1 mb-2.5">PDF, JPG or PNG · up to 10 MB</p>
+<input accept=".pdf,image/jpeg,image/png" class="sr-only" id="pan-upload" type="file"/>
+<label class="cursor-pointer inline-flex min-h-11 items-center justify-center px-5 py-2 bg-white border border-gray-200 rounded-lg text-sm font-semibold text-[#18533a] shadow-sm hover:bg-gray-50 active:scale-95 transition-transform" for="pan-upload">Choose PAN file</label>
+<span class="text-xs text-gray-500 mt-2 font-normal" id="pan-upload-status" aria-live="polite">No file selected</span>
+</div>
+</section>
+<!-- Aadhaar details: a separate document section -->
+<section class="flex flex-col gap-2.5" data-purpose="aadhaar-section">
+<div>
+<h2 class="text-sm font-bold text-gray-900 tracking-tight">Aadhaar details</h2>
+<p class="text-xs leading-relaxed text-gray-600 mt-0.5">Upload a clear Aadhaar image or PDF.</p>
+</div>
+<div class="w-full border border-dashed border-gray-300 rounded-xl py-3 px-4 flex flex-col items-center justify-center bg-white text-center" data-purpose="aadhaar-upload-container">
+<div class="w-10 h-10 rounded-xl bg-[#e6f0eb] flex items-center justify-center text-[#18533a] mb-2" aria-hidden="true">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
 <path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" stroke-linecap="round" stroke-linejoin="round"></path>
 <path d="M9 13.5h6m-6 3h4" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg>
 </div>
-<!-- Document Box Title -->
-<h2 class="text-base font-bold text-gray-900 leading-snug">
-            Aadhaar document
-          </h2>
-<!-- File Constraints -->
-<p class="text-xs text-gray-600 mt-1 mb-4 font-normal">
-            PDF or image · up to 10 MB
-          </p>
-<!-- Hidden File Input for Interactivity -->
-<input accept=".pdf,image/*" class="hidden" id="aadhaar-upload" type="file"/>
-<!-- Choose Document Button -->
-<label class="cursor-pointer inline-flex items-center justify-center px-6 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-[#18533a] shadow-sm hover:bg-gray-50 active:scale-95 transition-transform" for="aadhaar-upload">
-            Choose document
-          </label>
-<!-- Document Attached Status -->
-<span class="text-xs text-gray-500 mt-3 font-normal">
-            No document attached
-          </span>
+<h3 class="text-sm font-bold text-gray-900 leading-snug">Upload Aadhaar document</h3>
+<p class="text-xs text-gray-600 mt-1 mb-2.5">PDF, JPG or PNG · up to 10 MB</p>
+<input accept=".pdf,image/jpeg,image/png" class="sr-only" id="aadhaar-upload" type="file"/>
+<label class="cursor-pointer inline-flex min-h-11 items-center justify-center px-5 py-2 bg-white border border-gray-200 rounded-lg text-sm font-semibold text-[#18533a] shadow-sm hover:bg-gray-50 active:scale-95 transition-transform" for="aadhaar-upload">Choose Aadhaar file</label>
+<span class="text-xs text-gray-500 mt-2 font-normal" id="aadhaar-upload-status" aria-live="polite">No file attached</span>
 </div>
-<!-- END: AadhaarUploadBox -->
 </form>
 <!-- END: FormFields -->
 </div>
@@ -138,4 +139,12 @@
 <!-- END: BottomCTA -->
 </main>
 <!-- END: MobileDeviceContainer -->
+<script>
+  document.querySelectorAll('[data-purpose="verification-form"] input[type="file"]').forEach(function(input) {
+    input.addEventListener('change', function() {
+      var status = document.getElementById(input.id + '-status');
+      if (status && input.files && input.files[0]) status.textContent = input.files[0].name;
+    });
+  });
+</script>
 </body></html>
