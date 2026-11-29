@@ -55,11 +55,13 @@ function flow(){return journeys.find(function(x){return x.id===st.flow})||flows[
 function screen(){return byId.get(st.id)||screens[0]}
 function makePicker(){
  const root=$('lists');
+ const available=new Set([s.welcome,s.signin,s.language,s.pref,s.intro,s.mobile,s.otp,s.business,s.pan,s.review,s.pending,s.ready,s.buyer,s.grower,s.market,s.lot,s.placeBid,s.bidReview,s.activeBids,s.bidDetail,s.withdraw,s.inventory,s.add,s.media,s.publish,s.listing,s.update,s.incoming,s.reviewBid,s.counter,s.offer,s.deal,s.unlocked,s.activeDeals,s.plans,s.confirmPlan,s.processing,s.payPending,s.failed,s.success,s.manage,s.account,s.role,s.profile,s.prefs,s.languagePrefs,s.notifications,s.help,s.signout]);
  journeys.forEach(function(f){
+  if(f.id==='all'||!f.steps.some(function(id){return available.has(id)}))return;
   const d=document.createElement('details');d.className='group';d.dataset.flow=f.id;
   const summary=document.createElement('summary');summary.textContent=f.name;
   const items=document.createElement('div');items.className='items';
-  f.steps.forEach(function(id){const x=byId.get(id);if(!x)return;const b=document.createElement('button');b.type='button';b.className='item';b.textContent=x.title.replace(/ - AgriConnect$/,'');b.dataset.screen=id;b.dataset.flow=f.id;b.addEventListener('click',function(){go(id,f.id);$('picker').close()});items.append(b)});
+  f.steps.forEach(function(id){const x=byId.get(id);if(!x||!available.has(id))return;const b=document.createElement('button');b.type='button';b.className='item';b.textContent=x.title.replace(/ - AgriConnect$/,'');b.dataset.screen=id;b.dataset.flow=f.id;b.addEventListener('click',function(){go(id,f.id);$('picker').close()});items.append(b)});
   d.append(summary,items);root.append(d)
  })
 }
@@ -92,7 +94,7 @@ function go(id,flowId,push){
  if(push!==false){try{history.pushState({id:st.id,flow:st.flow},'','#'+st.id)}catch(e){}}
  draw()
 }
-function back(){const previous=navigationStack.pop();if(previous){go(previous.id,previous.flow,false);try{history.replaceState(previous,'','#'+previous.id)}catch(e){}}}
+function back(){const previous=navigationStack.pop();if(previous){go(previous.id,previous.flow,false);try{history.replaceState(previous,'','#'+previous.id)}catch(e){}}else if(st.id!==s.welcome){const fallback=typeof demo!=='undefined'&&(demo.role==='grower')?s.grower:s.buyer;go(fallback,'all')}}
 function next(){const f=flow(),i=f.steps.indexOf(st.id);if(i<0||i>=f.steps.length-1){go(f.steps[0],f.id);return}go(f.steps[i+1],f.id)}
 function action(label,path){
  const t=(path+' '+label).toLowerCase().replace(/\s+/g,' ').trim(),id=st.id,has=function(re){return re.test(t)};
@@ -104,6 +106,7 @@ function action(label,path){
  if(id===s.pref&&has(/continue/))return s.intro;
  if(id===s.intro){if(has(/continue to verification/))return s.mobile;if(has(/browse produce/))return s.buyer}
  if(id===s.mobile&&has(/send code|try again/))return s.otp;
+ if(id===s.mobile&&has(/trouble receiving/))return s.unavailable;
  if(id===s.otp&&has(/verify code/))return st.returning?s.ready:s.business;
  if(id===s.invalid){if(has(/try again/))return s.otp;if(has(/change mobile/))return s.mobile}
  if(id===s.unavailable){if(has(/try again|change mobile/))return s.mobile}
@@ -224,7 +227,7 @@ function action(label,path){
  return null
 }
 function attach(){
- try{const doc=frame.contentDocument;if(!doc||doc.documentElement.dataset.wired)return;doc.documentElement.dataset.wired='1';
+ try{const doc=frame.contentDocument;if(!doc||doc.documentElement.dataset.wired)return;doc.documentElement.dataset.wired='1';if(typeof enhance==='function'&&enhance(doc))return;document.body.classList.remove('interactive-view');
   renderTrade(doc);
   const saved=answers[st.id]||{};
   if(st.id===s.confirmPlan||st.id===s.success){doc.querySelectorAll('h3,p,span').forEach(function(el){if(el.children.length===0&&/^(Annual|Monthly) membership/i.test(el.textContent.trim()))el.textContent=el.textContent.replace(/^(Annual|Monthly)/i,st.plan||'Monthly')})}
@@ -232,13 +235,14 @@ function attach(){
   doc.querySelectorAll('input:not([type=file]),textarea,select').forEach(function(input,index){const key=input.id||input.name||String(index);if(Object.prototype.hasOwnProperty.call(saved,key)){if(input.type==='radio'||input.type==='checkbox')input.checked=saved[key]===input.value;else input.value=saved[key]}});
   if(st.id===s.placeBid&&st.showOwnBid){const qty=doc.getElementById('quantity-input'),rate=doc.getElementById('price-input');if(qty&&rate){qty.value=trade.quantity;rate.value=trade.rate;qty.dispatchEvent(new doc.defaultView.Event('input',{bubbles:true}));rate.dispatchEvent(new doc.defaultView.Event('input',{bubbles:true}))}}
   if(st.id===s.withdraw&&st.showOwnBid){const main=doc.querySelector('main');if(main)main.innerHTML='<div style="padding:24px 20px;font-family:system-ui"><h2 style="font-size:22px;font-weight:700">Withdraw bid?</h2><p>Fresh Nashik Tomatoes · '+fmt(trade.quantity)+' kg at ₹'+fmt(trade.rate)+' / kg</p><p>This removes your demo bid from the negotiation.</p><div style="display:grid;gap:10px;margin-top:24px"><button type="button" style="min-height:48px;border:0;border-radius:12px;background:#a52a31;color:white;font-weight:700">Confirm withdrawal</button><button type="button" style="min-height:48px;border:1px solid #005b3f;border-radius:12px;background:white;color:#005b3f;font-weight:700">Keep bid active</button></div></div>'}
-  doc.addEventListener('change',function(e){const input=e.target;if(!input.matches('input,textarea,select'))return;const fields=Array.from(doc.querySelectorAll('input:not([type=file]),textarea,select'));const key=input.id||input.name||String(fields.indexOf(input));answers[st.id]??={};if(input.type!=='file')answers[st.id][key]=(input.type==='radio'||input.type==='checkbox')?(input.checked?input.value:null):input.value;if(st.id===s.pan&&input.id==='aadhaar-upload')st.aadhaarName=input.files?.[0]?.name||'';if(st.id===s.pref&&input.name==='trade_role')st.mode=input.value==='grower'?'grower':'buyer';});
+  doc.addEventListener('change',function(e){const input=e.target;if(!input.matches('input,textarea,select'))return;const fields=Array.from(doc.querySelectorAll('input:not([type=file]),textarea,select'));const key=input.id||input.name||String(fields.indexOf(input));answers[st.id]??={};if(input.type!=='file')answers[st.id][key]=(input.type==='radio'||input.type==='checkbox')?(input.checked?input.value:null):input.value;if(st.id===s.pan&&input.type==='file'){const file=input.files?.[0];if(file&&(file.size>10*1024*1024||!(/\.(pdf|jpe?g|png)$/i).test(file.name))){input.value='';const status=doc.getElementById(input.id+'-status');if(status)status.textContent='No file selected';feedback(doc,'Choose a PDF, JPG or PNG file under 10 MB.');return}if(input.id==='aadhaar-upload')st.aadhaarName=file?.name||'';if(input.id==='pan-upload')st.panName=file?.name||''}if(st.id===s.pref&&input.name==='trade_role')st.mode=input.value==='grower'?'grower':'buyer';});
   doc.addEventListener('click',function(e){const c=e.target.closest('button,a,[role="button"],[role="radio"],input[type="radio"],input[type="submit"]');if(!c)return;const label=c.getAttribute('aria-label')||c.title||c.innerText||c.value||'',path=c.closest('[data-path]')?.getAttribute('data-path')||'',target=action(label,path);
    if(/^(go )?back$|^cancel$/i.test(label.trim())){e.preventDefault();e.stopImmediatePropagation();back();return}
    if(st.id===s.otp&&/resend code/i.test(label)){e.preventDefault();feedback(doc,'Demo code: 123456. No message was sent.');return}
+   if(st.id===s.business&&/current location/i.test(label)){e.preventDefault();feedback(doc,'For this demo, enter your trading area manually.');return}
    if(st.id===s.otp&&/verify code/i.test(label)){const input=doc.getElementById('verification-code');if(!input||input.value.replace(/\D/g,'')!=='123456'){e.preventDefault();feedback(doc,'Enter the demo code 123456 to continue.');input?.focus();return}}
    if(st.id===s.mobile&&/send code/i.test(label)){const input=doc.getElementById('mobile-number');if(!input||input.value.replace(/\D/g,'').length!==10){e.preventDefault();feedback(doc,'Enter a 10-digit mobile number.');input?.focus();return}}
-   if(st.id===s.pan&&/^continue$/i.test(label.trim())){const input=doc.getElementById('pan-input');if(!input||!(/^[A-Z]{5}[0-9]{4}[A-Z]$/).test(input.value.toUpperCase())){e.preventDefault();feedback(doc,'Enter a valid demo PAN in the format ABCDE0000A.');input?.focus();return}}
+   if(st.id===s.pan&&/^continue$/i.test(label.trim())){const input=doc.getElementById('pan-input');if((!input||!(/^[A-Z]{5}[0-9]{4}[A-Z]$/).test(input.value.toUpperCase()))&&!st.panName){e.preventDefault();feedback(doc,'Enter a demo PAN such as ABCDE0000A or choose a PAN file.');input?.focus();return}}
    if(st.id===s.activeBids&&/view status/i.test(label)){st.showOwnBid=true;trade.showOwnBid=true;saveTrade()}
    if(st.id===s.activeBids&&/review.*respond/i.test(label)){st.showOwnBid=false;trade.showOwnBid=false;saveTrade()}
    if(st.id===s.placeBid&&target===s.bidReview){const q=Number(doc.getElementById('quantity-input')?.value),rate=Number(doc.getElementById('price-input')?.value);if(!Number.isFinite(q)||q<=0||q>trade.remaining||!Number.isFinite(rate)||rate<=0){e.preventDefault();e.stopImmediatePropagation();feedback(doc,'Enter a positive rate and a quantity within available stock.');return}trade.quantity=q;trade.rate=rate;trade.accepted=false;trade.stock=trade.remaining;trade.status='draft';saveTrade()}

@@ -35,6 +35,7 @@ const screens = manifest.screens.map((screen) => ({
 const html = readFileSync(join(root, 'prototype', 'index.template.html'), 'utf8')
   .replace('__CSS__', () => readFileSync(join(root, 'prototype', 'prototype.css'), 'utf8'))
   .replace('__SCREENS__', () => JSON.stringify({ screens }).replaceAll('<', '\\u003c'))
+  .replace('__INTERACTIVE__', () => readFileSync(join(root, 'prototype', 'interactive.js'), 'utf8').replace('__INTERACTIVE_CSS__', () => readFileSync(join(root, 'prototype', 'interactive.css'), 'utf8')))
   .replace('__JS__', () => readFileSync(join(root, 'prototype', 'prototype.js'), 'utf8'));
 writeFileSync(join(root, 'prototype', 'index.html'), html);
 writeFileSync(join(output, 'index.html'), html);
